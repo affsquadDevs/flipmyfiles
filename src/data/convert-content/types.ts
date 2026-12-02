@@ -6,6 +6,7 @@
 //   {fromUses}             — source format's common uses, joined
 //   {toStrength} {toStrengths} — target format's strengths, joined
 //   {fromDescFirst} {toDescFirst} — first sentence of each format's description
+//   {browserLimit} {serverLimit} {pixelLimit} — file and browser image size limits
 
 export interface FormatText {
   description: string;
@@ -46,9 +47,11 @@ export interface FaqTemplates {
   privacyQ: string;
   privacyMediaA: string;
   privacyNonMediaA: string;
+  privacyLargeImageA: string;
   maxSizeQ: string;
   maxSizeMediaA: string;
   maxSizeNonMediaA: string;
+  maxSizeLargeImageA: string;
 }
 
 export interface ConvertContent {

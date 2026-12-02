@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
+import { LIMITS } from '@/config/limits.config';
 
 type ToolState = 'idle' | 'ready' | 'processing' | 'done' | 'error';
 type Intensity = 'low' | 'medium' | 'high';
@@ -43,6 +44,7 @@ function buildUniqualizerArgs(inputFile: string, outputFile: string, intensity: 
 
 export default function VideoUniqualizerTool() {
   const t = useTranslations('uniqualizer');
+  const common = useTranslations('common');
   const inputRef = useRef<HTMLInputElement>(null);
   const [state, setState] = useState<ToolState>('idle');
   const [file, setFile] = useState<File | null>(null);
@@ -60,8 +62,8 @@ export default function VideoUniqualizerTool() {
       setState('error');
       return;
     }
-    if (f.size > 250 * 1024 * 1024) {
-      setError('File too large. Maximum size is 250 MB.');
+    if (f.size > LIMITS.maxBrowserFileSize) {
+      setError(common('fileTooLarge', { limit: LIMITS.maxBrowserFileSizeLabel }));
       setState('error');
       return;
     }
@@ -69,7 +71,7 @@ export default function VideoUniqualizerTool() {
     setState('ready');
     setError(null);
     setResult(null);
-  }, []);
+  }, [common]);
 
   const handleDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();

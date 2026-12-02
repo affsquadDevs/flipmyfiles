@@ -1,4 +1,4 @@
-import { LIMITS, ALLOWED_MIME_TYPES } from '@/config/limits.config';
+import { ALLOWED_MIME_TYPES } from '@/config/limits.config';
 
 export interface ValidationResult {
   valid: boolean;
@@ -6,15 +6,6 @@ export interface ValidationResult {
 }
 
 export function validateFile(file: File): ValidationResult {
-  // Check file size
-  if (file.size > LIMITS.maxFileSize) {
-    const sizeMB = (file.size / (1024 * 1024)).toFixed(1);
-    return {
-      valid: false,
-      error: `File is too large (${sizeMB}MB). Maximum size is ${LIMITS.maxFileSizeLabel}.`,
-    };
-  }
-
   // Check file size is not 0
   if (file.size === 0) {
     return {

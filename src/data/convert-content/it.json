@@ -30,9 +30,11 @@
     "privacyQ": "I miei file sono sicuri e privati?",
     "privacyMediaA": "Sì. Le conversioni video e audio vengono elaborate interamente nel tuo browser utilizzando la tecnologia WebAssembly. Il tuo file non viene mai caricato sui nostri server. La conversione avviene localmente sul tuo dispositivo, garantendo la massima privacy.",
     "privacyNonMediaA": "Sì. I file caricati per la conversione vengono elaborati nella memoria del server ed eliminati immediatamente dopo che il file convertito è stato restituito al tuo browser. Non memorizziamo, copiamo né analizziamo i tuoi file. Tutti i trasferimenti sono crittografati tramite HTTPS.",
+    "privacyLargeImageA": "Le immagini più grandi vengono convertite sul dispositivo. I file più piccoli vengono elaborati nella memoria del server.",
     "maxSizeQ": "Qual è la dimensione massima del file per la conversione?",
-    "maxSizeMediaA": "La dimensione massima del file è di 250 MB per file. Questo limite si applica a tutti i tipi di formato. Per i file video e audio, la velocità di conversione dipende dalla potenza di elaborazione del tuo dispositivo, poiché la conversione viene eseguita nel tuo browser.",
-    "maxSizeNonMediaA": "La dimensione massima del file è di 250 MB per file. Questo limite si applica a tutti i tipi di formato. La maggior parte delle conversioni si completa in pochi secondi per file di dimensioni tipiche."
+    "maxSizeMediaA": "La dimensione massima è di {browserLimit} per file. La conversione avviene nel browser e la velocità dipende dal dispositivo.",
+    "maxSizeNonMediaA": "Puoi caricare file fino a {serverLimit} per questa conversione.",
+    "maxSizeLargeImageA": "Questo convertitore accetta immagini fino a {browserLimit}. I file fino a {serverLimit} vengono caricati per la conversione. Le immagini più grandi vengono convertite sul dispositivo. Limite delle immagini nel browser: {pixelLimit} megapixel."
   },
   "introFallback": "Convertire {from} in {to} trasforma il tuo file da {fromName} a {toName}. I file {from} sono comunemente usati per {fromUses}, mentre {to} è più adatto quando hai bisogno di {toStrength}. Converti in {to} quando un'applicazione o una piattaforma lo richiede, oppure quando i suoi punti di forza si adattano al tuo progetto meglio di {from}. Carica il tuo file {from} qui sopra per convertirlo in pochi secondi, senza software da installare e senza account richiesto.",
   "formats": {

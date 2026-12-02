@@ -37,7 +37,8 @@
       "button": "Téléverser et convertir",
       "aria": "Zone de dépôt : glissez-déposez votre fichier ici ou appuyez sur Entrée pour parcourir",
       "chooseFile": "Choisir un fichier à convertir",
-      "maxSize": "Taille maximale : 250 Mo"
+      "maxSize": "Taille maximale : {limit}",
+      "limitNote": "Sur le serveur : {serverLimit} · Dans le navigateur : {browserLimit}"
     },
     "chooseFormat": "Choisir le format de sortie",
     "cta": {
@@ -46,7 +47,7 @@
       "button": "Téléverser et convertir"
     },
     "ctaButton": "Commencer la conversion — Gratuit",
-    "ctaSubtext": "Sans inscription · Max 250 Mo",
+    "ctaSubtext": "Sans inscription",
     "openSourceSpotlight": {
       "badge": "FlipMyFiles · Open Source",
       "title": "Entièrement Open Source. Aucun traitement serveur. 100% sécurisé.",
@@ -61,7 +62,7 @@
       "title": "Déposez votre fichier {format} ici",
       "subtitle": "ou cliquez pour parcourir depuis votre appareil",
       "button": "Choisir un fichier",
-      "supports": "Compatible {format} · Max. 250 Mo",
+      "supports": "Compatible {format} · Max. {limit}",
       "aria": "Zone de dépôt : glissez-déposez votre fichier {format} ici ou appuyez sur Entrée pour parcourir"
     },
     "convertBtn": "Convertir en {format}",
@@ -69,7 +70,8 @@
     "tools": "Outils",
     "privacy": {
       "browser": "🔒 Converti entièrement dans votre navigateur — votre fichier ne quitte jamais votre appareil.",
-      "server": "🔒 Les fichiers sont traités en toute sécurité et supprimés immédiatement après la conversion."
+      "server": "🔒 Les fichiers sont traités en toute sécurité et supprimés immédiatement après la conversion.",
+      "auto": "🔒 Les images plus volumineuses restent sur votre appareil."
     },
     "whatIs": "Qu'est-ce que le format {format} ?",
     "whyConvert": "Pourquoi convertir {from} en {to} ?",
@@ -79,6 +81,8 @@
     "securityTitle": "Confidentialité et sécurité",
     "securityBrowser": "Cette conversion est entièrement effectuée dans votre navigateur grâce à WebAssembly. Votre fichier n'est jamais envoyé à nos serveurs — confidentialité totale garantie.",
     "securityServer": "Votre fichier est transmis via HTTPS et traité uniquement dans la mémoire du serveur. Il n'est jamais écrit sur disque et est supprimé immédiatement après le renvoi du fichier converti.",
+    "securityAuto": "Les images plus volumineuses sont converties sur votre appareil. Les fichiers plus petits sont traités dans la mémoire du serveur.",
+    "largeImageLimit": "Limite d’image dans le navigateur : {pixelLimit} mégapixels.",
     "steps": {
       "uploadTitle": "Téléversez votre fichier {format}",
       "uploadBody": "Glissez-déposez votre fichier {format} dans la zone de téléversement ci-dessus, ou cliquez pour ouvrir l'explorateur de fichiers.",
@@ -92,7 +96,7 @@
       "fast": "Rapide",
       "free": "Gratuit",
       "noSignup": "Sans inscription",
-      "maxSize": "Max. 250 Mo"
+      "maxSize": "Max. {limit}"
     },
     "howToConvertOnline": "Comment convertir {from} en {to} en ligne",
     "freeSecure": "Gratuit, rapide et sans compte."
@@ -140,7 +144,7 @@
     "formatsSupported": "Formats pris en charge",
     "freeForever": "Gratuit pour toujours",
     "signupsRequired": "Inscriptions requises",
-    "maxFileSize": "Taille max. de fichier"
+    "maxFileSize": "Taille max. dans le navigateur"
   },
   "faq": {
     "title": "Questions fréquentes",
@@ -154,9 +158,9 @@
     "q4": "Que se passe-t-il avec mes fichiers après la conversion ?",
     "a4": "Les conversions côté serveur (images, documents, archives) sont traitées en mémoire et supprimées immédiatement après le renvoi du résultat à votre navigateur. Les fichiers vidéo et audio sont convertis entièrement dans votre navigateur et ne sont jamais envoyés à nos serveurs.",
     "q5": "Quelle est la taille maximale de fichier que je peux téléverser ?",
-    "a5": "La limite de taille de fichier actuelle est de 250 Mo par fichier. Cela s'applique à tous les types de fichiers. Pour les vidéos et audios, la vitesse de conversion dépend de votre appareil, car le traitement se fait dans le navigateur.",
+    "a5": "Le serveur accepte les fichiers jusqu’à {serverLimit}. Votre navigateur peut traiter jusqu’à {browserLimit} pour les conversions vidéo et audio et pour les images plus volumineuses converties entre JPG, PNG et WebP.",
     "q6": "Pourquoi certaines conversions se font-elles dans le navigateur ?",
-    "a6": "Les conversions vidéo et audio utilisent FFmpeg compilé en WebAssembly, qui s'exécute directement dans votre navigateur. Cela signifie que ces fichiers ne quittent jamais votre appareil, offrant une couche de confidentialité supplémentaire. Les conversions d'images et de documents sont traitées côté serveur pour un traitement plus rapide."
+    "a6": "Les conversions vidéo et audio utilisent FFmpeg dans votre navigateur. Vous pouvez aussi convertir les images plus volumineuses entre JPG, PNG et WebP sur votre appareil. Les fichiers traités dans le navigateur restent sur votre appareil."
   },
   "tools": {
     "badge": "Gratuit · Sans compte · Résultats instantanés",
@@ -172,7 +176,7 @@
       "formatsSupported": "Formats pris en charge",
       "categories": "Catégories de fichiers",
       "signupRequired": "Inscription requise",
-      "maxFileSize": "Taille max. de fichier"
+      "maxFileSize": "Taille max. dans le navigateur"
     },
     "categories": {
       "images": "Images",
@@ -247,7 +251,7 @@
     "badge": "Gratuit · Privé · Dans le navigateur",
     "title": "À propos de",
     "titleHighlight": "FlipMyFiles",
-    "subtitle": "Un outil de conversion de fichiers gratuit et basé sur le navigateur, conçu pour la rapidité, la confidentialité et la simplicité. Sans compte. Sans logiciel. Sans limites.",
+    "subtitle": "Un outil de conversion de fichiers gratuit et basé sur le navigateur, conçu pour la rapidité, la confidentialité et la simplicité. Sans compte. Sans logiciel.",
     "intro": "FlipMyFiles est un outil de conversion de fichiers basé sur le navigateur, conçu pour aider les utilisateurs à convertir des images, vidéos, fichiers audio et documents entre des formats courants. Le service est gratuit et ne nécessite pas de compte ni d'inscription.",
     "mission": {
       "title": "Notre mission",
@@ -266,7 +270,7 @@
       "audio": "Audio : MP3, WAV, OGG, FLAC, AAC, WMA et M4A",
       "documents": "Documents : DOCX, PDF, TXT, CSV et XLSX",
       "archives": "Archives : ZIP, TAR et GZ",
-      "processing": "Les conversions vidéo et audio sont entièrement traitées dans votre navigateur grâce à la technologie WebAssembly, ce qui signifie que ces fichiers ne quittent jamais votre appareil. Les conversions d'images et de documents sont traitées sur le serveur et les données sont supprimées immédiatement après la fin de la conversion."
+      "processing": "Les conversions vidéo et audio utilisent FFmpeg dans votre navigateur. Vous pouvez aussi convertir les images plus volumineuses entre JPG, PNG et WebP sur votre appareil. Les fichiers qui nécessitent un traitement sur le serveur, comme les documents et les images plus petites, sont convertis en mémoire puis supprimés. Nous utilisons Sharp pour les images."
     },
     "privacy": {
       "title": "Confidentialité et gestion des fichiers",
@@ -282,7 +286,7 @@
     "limitations": {
       "title": "Limitations",
       "intro": "Nous croyons en la transparence sur ce que le service peut et ne peut pas faire :",
-      "point1": "La taille maximale de téléversement est de 250 Mo par fichier",
+      "point1": "Le téléversement sur le serveur est limité à {serverLimit} par fichier. Les conversions dans le navigateur acceptent jusqu’à {browserLimit}, selon le format et l’appareil.",
       "point2": "Certaines combinaisons de formats peuvent produire des résultats variables selon l'encodage ou la complexité du fichier source",
       "point3": "La vitesse de conversion vidéo et audio dépend de la puissance de traitement de votre appareil, car ces conversions s'exécutent dans le navigateur",
       "point4": "Les conversions de documents (comme DOCX en PDF) gèrent bien le contenu textuel mais peuvent ne pas préserver les mises en forme complexes, les objets incorporés ou les polices personnalisées",
@@ -328,7 +332,7 @@
     "steps": {
       "step": "ÉTAPE",
       "s1title": "Téléversez votre fichier",
-      "s1desc": "Glissez-déposez votre fichier dans la zone de téléversement, ou cliquez pour parcourir votre appareil. Vous pouvez téléverser des images, vidéos, fichiers audio, documents et archives jusqu'à 250 Mo.",
+      "s1desc": "Glissez-déposez votre fichier dans la zone de téléversement, ou cliquez pour parcourir votre appareil.",
       "s2title": "Choisissez le format de sortie",
       "s2desc": "Sélectionnez le format vers lequel vous souhaitez convertir dans le menu déroulant. Les options disponibles s'affichent selon le type de fichier en entrée. Certains convertisseurs proposent des réglages optionnels de qualité ou de compression.",
       "s3title": "Téléchargez le résultat",
@@ -340,7 +344,7 @@
       "browser": {
         "title": "Dans le navigateur (vidéo et audio)",
         "badge": "Votre appareil",
-        "desc": "Les conversions vidéo et audio s'exécutent entièrement dans votre navigateur grâce à FFmpeg compilé en WebAssembly (WASM). Vos fichiers ne sont jamais téléversés sur nos serveurs — toute la conversion se passe localement sur votre appareil.",
+        "desc": "Les conversions vidéo et audio utilisent FFmpeg dans votre navigateur. Vous pouvez aussi convertir les images plus volumineuses entre JPG, PNG et WebP sur votre appareil.",
         "p1": "Les fichiers restent sur votre appareil en permanence",
         "p2": "Fonctionne hors ligne une fois le convertisseur chargé",
         "p3": "La vitesse de conversion dépend du matériel de votre appareil",
@@ -349,7 +353,7 @@
       "server": {
         "title": "Côté serveur (images et documents)",
         "badge": "Nos serveurs",
-        "desc": "Les conversions d'images et de documents sont traitées sur nos serveurs avec Sharp pour les images et des bibliothèques spécialisées pour les documents. Les fichiers sont gérés en mémoire et supprimés immédiatement après la livraison du fichier converti.",
+        "desc": "Les fichiers qui nécessitent un traitement sur le serveur, comme les documents et les images plus petites, sont convertis en mémoire puis supprimés. Nous utilisons Sharp pour les images.",
         "p1": "Traitement en mémoire — jamais écrit sur disque",
         "p2": "Tous les transferts chiffrés via HTTPS",
         "p3": "Données du fichier supprimées après le téléchargement",
@@ -361,7 +365,7 @@
       "q1": "Dois-je créer un compte ?",
       "a1": "Non. FlipMyFiles ne nécessite pas d'inscription ni de connexion. Vous pouvez commencer à convertir des fichiers immédiatement sans créer de compte.",
       "q2": "Quelle est la taille maximale de fichier ?",
-      "a2": "La taille maximale de téléversement est de 250 Mo par fichier. Pour les fichiers vidéo et audio traités dans le navigateur, cette limite est déterminée par la mémoire disponible sur votre appareil.",
+      "a2": "Le serveur accepte les fichiers jusqu’à {serverLimit}. Votre navigateur peut traiter jusqu’à {browserLimit} pour les conversions vidéo et audio et pour les images plus volumineuses converties entre JPG, PNG et WebP.",
       "q3": "Combien de temps dure la conversion ?",
       "a3": "Les conversions d'images et de documents sont généralement effectuées en quelques secondes. Les conversions vidéo et audio s'exécutent dans votre navigateur et dépendent de la taille du fichier et de la puissance de traitement de votre appareil — les fichiers plus volumineux peuvent prendre plus de temps.",
       "q4": "Mes fichiers sont-ils stockés après la conversion ?",
@@ -390,6 +394,8 @@
     "browseTools": "Parcourir les outils"
   },
   "common": {
+    "fileTooLarge": "Le fichier est trop volumineux. Taille maximale : {limit}.",
+    "fileTypeMismatch": "Choisissez un fichier {format} pour ce convertisseur.",
     "skipToContent": "Aller au contenu",
     "languageSwitcher": "Langue",
     "readPct": "{pct}% lu"
@@ -421,7 +427,7 @@
     "trust1": "Aucun stockage de fichiers",
     "trust2": "Toutes les métadonnées supprimées",
     "trust3": "Sans inscription",
-    "trust4": "Max. 250 Mo",
+    "trust4": "Images et PDF : {serverLimit} · Vidéo et audio : {browserLimit}",
     "privacyNote": "Les images et les PDFs sont traités sur nos serveurs et immédiatement supprimés. Les vidéos et fichiers audio sont entièrement traités dans votre navigateur.",
     "dropTitle": "Déposez votre fichier ici",
     "dropSubtitle": "Images, PDFs, vidéos et fichiers audio pris en charge",
@@ -468,7 +474,7 @@
     "trust1": "Traité dans le navigateur",
     "trust2": "Jamais téléversé",
     "trust3": "Modifications invisibles",
-    "trust4": "Max. 250 Mo",
+    "trust4": "Max. {limit}",
     "privacyNote": "Votre vidéo est entièrement traitée dans votre navigateur avec WebAssembly. Elle ne quitte jamais votre appareil.",
     "dropTitle": "Déposez votre vidéo ici",
     "dropSubtitle": "MP4, MOV, AVI, MKV, WebM pris en charge",

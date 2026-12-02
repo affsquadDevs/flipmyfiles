@@ -3,6 +3,7 @@ import { convertFile } from '@/lib/conversion';
 import { checkRateLimit } from '@/lib/rateLimit';
 import { incrementConversions } from '@/lib/stats';
 import { LIMITS } from '@/config/limits.config';
+import { readServerUpload, streamConversionDownload } from '@/lib/conversion/server-upload';
 
 export const runtime = 'nodejs';
 
@@ -19,25 +20,13 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const formData = await request.formData();
-    const file = formData.get('file') as File | null;
-    const outputFormat = formData.get('outputFormat') as string | null;
-    const optionsStr = formData.get('options') as string | null;
-
-    if (!file) {
-      return NextResponse.json({ error: 'No file provided' }, { status: 400 });
-    }
-
-    if (!outputFormat) {
+    const upload = await readServerUpload(request);
+    if (upload instanceof Response) return upload;
+    const { file, formData } = upload;
+    const outputFormat = formData.get('outputFormat');
+    const optionsStr = formData.get('options');
+    if (typeof outputFormat !== 'string' || !outputFormat) {
       return NextResponse.json({ error: 'No output format specified' }, { status: 400 });
-    }
-
-    // Check file size
-    if (file.size > LIMITS.maxFileSize) {
-      return NextResponse.json(
-        { error: `File too large. Maximum size is ${LIMITS.maxFileSizeLabel}.` },
-        { status: 400 }
-      );
     }
 
     // Detect input format from filename
@@ -48,9 +37,10 @@ export async function POST(request: NextRequest) {
 
     // Parse options
     let options = {};
-    if (optionsStr) {
+    if (typeof optionsStr === 'string' && optionsStr) {
       try {
-        options = JSON.parse(optionsStr);
+        const parsed = JSON.parse(optionsStr);
+        if (typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)) options = parsed;
       } catch {
         // ignore invalid options
       }
@@ -65,14 +55,7 @@ export async function POST(request: NextRequest) {
     incrementConversions();
 
     // Return the converted file
-    return new NextResponse(new Uint8Array(result.buffer), {
-      status: 200,
-      headers: {
-        'Content-Type': result.mimeType,
-        'Content-Disposition': `attachment; filename="${result.filename}"`,
-        'Content-Length': result.buffer.length.toString(),
-      },
-    });
+    return streamConversionDownload(result.buffer, result.mimeType, result.filename);
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Conversion failed';
     return NextResponse.json({ error: message }, { status: 500 });

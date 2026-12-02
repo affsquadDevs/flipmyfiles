@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import sharp from 'sharp';
 import { checkRateLimit } from '@/lib/rateLimit';
 import { LIMITS } from '@/config/limits.config';
+import { readServerUpload, streamConversionDownload } from '@/lib/conversion/server-upload';
 
 export const runtime = 'nodejs';
 
@@ -67,13 +68,9 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const formData = await request.formData();
-    const file = formData.get('file') as File | null;
-
-    if (!file) return NextResponse.json({ error: 'No file provided' }, { status: 400 });
-    if (file.size > LIMITS.maxFileSize) {
-      return NextResponse.json({ error: `File too large. Maximum is ${LIMITS.maxFileSizeLabel}.` }, { status: 400 });
-    }
+    const upload = await readServerUpload(request);
+    if (upload instanceof Response) return upload;
+    const { file } = upload;
 
     const ext = file.name.split('.').pop()?.toLowerCase() || '';
     const arrayBuffer = await file.arrayBuffer();
@@ -102,14 +99,7 @@ export async function POST(request: NextRequest) {
     const baseName = file.name.replace(/\.[^.]+$/, '');
     const outputFilename = `${baseName}_clean.${outputExt}`;
 
-    return new NextResponse(new Uint8Array(resultBuffer), {
-      status: 200,
-      headers: {
-        'Content-Type': mimeType,
-        'Content-Disposition': `attachment; filename="${outputFilename}"`,
-        'Content-Length': resultBuffer.length.toString(),
-      },
-    });
+    return streamConversionDownload(resultBuffer, mimeType, outputFilename);
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Failed to erase metadata';
     return NextResponse.json({ error: message }, { status: 500 });

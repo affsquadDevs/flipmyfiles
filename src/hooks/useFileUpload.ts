@@ -1,8 +1,10 @@
 'use client';
 
 import { useState, useCallback } from 'react';
+import { useTranslations } from 'next-intl';
 import { validateFile, getFileExtension, formatFileSize } from '@/lib/validators';
 import { normalizeExtension } from '@/lib/formats';
+import { getConversionFileLimit } from '@/lib/conversion/processing';
 
 export type UploadState =
   | 'idle'
@@ -22,34 +24,42 @@ export interface UploadedFile {
   format: string;
 }
 
-export function useFileUpload() {
+export function useFileUpload({ from, to }: { from?: string; to?: string } = {}) {
+  const t = useTranslations('common');
   const [state, setState] = useState<UploadState>('idle');
   const [uploadedFile, setUploadedFile] = useState<UploadedFile | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const processFile = useCallback((file: File) => {
-    const validation = validateFile(file);
-    if (!validation.valid) {
+    const extension = normalizeExtension(getFileExtension(file.name));
+    if (from && extension !== normalizeExtension(from)) {
       setState('invalid');
-      setError(validation.error || 'Invalid file');
+      setError(t('fileTypeMismatch', { format: from }));
       setUploadedFile(null);
       return;
     }
 
-    const ext = getFileExtension(file.name);
-    const normalized = normalizeExtension(ext);
+    const limit = getConversionFileLimit(extension, to);
+    const validation = validateFile(file);
+    const tooLarge = file.size > limit.size;
+    if (tooLarge || !validation.valid) {
+      setState('invalid');
+      setError(tooLarge ? t('fileTooLarge', { limit: limit.label }) : validation.error || 'Invalid file');
+      setUploadedFile(null);
+      return;
+    }
 
     setUploadedFile({
       file,
       name: file.name,
       size: file.size,
       sizeFormatted: formatFileSize(file.size),
-      extension: normalized,
-      format: normalized.toUpperCase(),
+      extension,
+      format: extension.toUpperCase(),
     });
     setState('file-selected');
     setError(null);
-  }, []);
+  }, [from, to, t]);
 
   const handleFiles = useCallback((files: FileList | File[]) => {
     const fileArray = Array.from(files);

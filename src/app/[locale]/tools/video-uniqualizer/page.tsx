@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
+import { LIMITS } from '@/config/limits.config';
 import { routing } from '@/i18n/routing';
 import { buildAlternates, localeUrl, OG_IMAGE } from '@/lib/seo';
 import VideoUniqualizerTool from '@/components/tools/VideoUniqualizerTool';
@@ -72,7 +73,7 @@ function PageContent() {
             <span className="flex items-center gap-1.5"><span>🎬</span><span>{t('trust1')}</span></span>
             <span className="flex items-center gap-1.5"><span>🔒</span><span>{t('trust2')}</span></span>
             <span className="flex items-center gap-1.5"><span>👁️</span><span>{t('trust3')}</span></span>
-            <span className="flex items-center gap-1.5"><span>📦</span><span>{t('trust4')}</span></span>
+            <span className="flex items-center gap-1.5"><span>📦</span><span>{t('trust4', { limit: LIMITS.maxBrowserFileSizeLabel })}</span></span>
           </div>
         </div>
       </section>

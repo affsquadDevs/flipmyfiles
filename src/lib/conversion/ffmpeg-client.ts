@@ -200,35 +200,3 @@ export async function convertMediaClientSide(
   const blob = new Blob([dataBytes as BlobPart], { type: mimeMap[outputExt] || 'application/octet-stream' });
   return { blob, filename };
 }
-
-// Format detection helpers
-const VIDEO_FORMATS = new Set(['mp4', 'avi', 'mov', 'mkv', 'webm', 'flv', 'wmv']);
-const AUDIO_FORMATS = new Set(['mp3', 'wav', 'ogg', 'flac', 'aac', 'wma', 'm4a']);
-
-export function isVideoFormat(format: string): boolean {
-  return VIDEO_FORMATS.has(format.toLowerCase());
-}
-
-export function isAudioFormat(format: string): boolean {
-  return AUDIO_FORMATS.has(format.toLowerCase());
-}
-
-export function isMediaFormat(format: string): boolean {
-  return isVideoFormat(format) || isAudioFormat(format);
-}
-
-export function isClientSideConversion(inputFormat: string, outputFormat: string): boolean {
-  const inLower = inputFormat.toLowerCase();
-  const outLower = outputFormat.toLowerCase();
-
-  // Video -> Video
-  if (isVideoFormat(inLower) && isVideoFormat(outLower)) return true;
-  // Video -> Audio (extraction)
-  if (isVideoFormat(inLower) && isAudioFormat(outLower)) return true;
-  // Audio -> Audio
-  if (isAudioFormat(inLower) && isAudioFormat(outLower)) return true;
-  // Video -> GIF
-  if (isVideoFormat(inLower) && outLower === 'gif') return true;
-
-  return false;
-}

@@ -12,6 +12,8 @@ import DownloadReady from '@/components/conversion/DownloadReady';
 import ConversionError from '@/components/conversion/ConversionError';
 import TrustBar from '@/components/shared/TrustBar';
 import { getCompatibleOutputFormats } from '@/lib/formats';
+import { LIMITS } from '@/config/limits.config';
+import { getConversionFileLimit } from '@/lib/conversion/processing';
 
 export default function DropZone() {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -28,7 +30,6 @@ export default function DropZone() {
     reset: resetUpload,
     setConverting,
     setCompleted,
-    setErrorState,
   } = useFileUpload();
 
   const {
@@ -58,7 +59,9 @@ export default function DropZone() {
   };
 
   const compatibleFormats = uploadedFile
-    ? getCompatibleOutputFormats(uploadedFile.format)
+    ? getCompatibleOutputFormats(uploadedFile.format).filter(
+        output => uploadedFile.size <= getConversionFileLimit(uploadedFile.format, output).size,
+      )
     : [];
 
   // Idle / dragging state
@@ -158,7 +161,7 @@ export default function DropZone() {
               </div>
 
               <p className="text-xs text-gray-500">
-                {t('dropzone.maxSize')}
+                {t('dropzone.limitNote', { serverLimit: LIMITS.maxServerFileSizeLabel, browserLimit: LIMITS.maxBrowserFileSizeLabel })}
               </p>
             </div>
             <input
