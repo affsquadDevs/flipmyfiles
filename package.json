@@ -7,7 +7,7 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
-    "test:adsense": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test scripts/test-adsense.mjs"
+    "test:adsense": "node --test scripts/test-adsense.mjs"
   },
   "dependencies": {
     "@ffmpeg/core": "^0.12.6",
