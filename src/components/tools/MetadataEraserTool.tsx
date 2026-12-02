@@ -3,6 +3,7 @@
 import { useState, useRef, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import { LIMITS } from '@/config/limits.config';
+import { filenameFromAttachment } from '@/lib/conversion/download-name';
 
 type ToolState = 'idle' | 'ready' | 'processing' | 'done' | 'error';
 
@@ -97,12 +98,10 @@ export default function MetadataEraserTool() {
           throw new Error(data.error || 'Failed to erase metadata');
         }
         const blob = await res.blob();
-        const cd = res.headers.get('Content-Disposition');
-        let filename = `${file.name.replace(/\.[^.]+$/, '')}_clean.${ext}`;
-        if (cd) {
-          const m = cd.match(/filename="?([^";\n]+)"?/);
-          if (m) filename = m[1];
-        }
+        const filename = filenameFromAttachment(
+          res.headers.get('Content-Disposition'),
+          `${file.name.replace(/\.[^.]+$/, '')}_clean.${ext}`,
+        );
         setProgress(100);
         setResult({ blob, filename });
         setState('done');

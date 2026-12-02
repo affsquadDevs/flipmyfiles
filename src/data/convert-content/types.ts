@@ -47,11 +47,12 @@ export interface FaqTemplates {
   privacyQ: string;
   privacyMediaA: string;
   privacyNonMediaA: string;
-  privacyLargeImageA: string;
+  privacyLargeFileA: string;
   maxSizeQ: string;
   maxSizeMediaA: string;
   maxSizeNonMediaA: string;
   maxSizeLargeImageA: string;
+  maxSizeLargeFileA: string;
 }
 
 export interface ConvertContent {

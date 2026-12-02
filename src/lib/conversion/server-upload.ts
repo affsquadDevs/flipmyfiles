@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { LIMITS } from '@/config/limits.config';
+import { attachmentHeader } from './download-name';
 
 const MAX_MULTIPART_BYTES = 4_500_000;
 const DOWNLOAD_CHUNK_BYTES = 64 * 1024;
@@ -64,7 +65,7 @@ export function streamConversionDownload(buffer: Buffer, mimeType: string, filen
   return new NextResponse(body, {
     headers: {
       'Content-Type': mimeType,
-      'Content-Disposition': `attachment; filename="${filename}"`,
+      'Content-Disposition': attachmentHeader(filename),
     },
   });
 }

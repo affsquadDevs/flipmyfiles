@@ -17,7 +17,8 @@ const FORMAT_MAP: Record<string, SharpFormat> = {
 export async function convertImage(
   buffer: Buffer,
   outputFormat: string,
-  options: ConversionOptions = {}
+  options: ConversionOptions = {},
+  inputFormat?: string,
 ): Promise<Buffer> {
   const out = outputFormat.toLowerCase();
 
@@ -26,6 +27,10 @@ export async function convertImage(
   if (isBmp(buffer)) {
     const { data, width, height } = decodeBMP(buffer);
     pipeline = sharp(data, { raw: { width, height, channels: 4 } });
+  } else if (inputFormat === 'heic' || inputFormat === 'heif') {
+    const { decodeHeic } = await import('./heic');
+    const { data, width, height } = await decodeHeic(buffer, 50_000_000);
+    pipeline = sharp(Buffer.from(data.buffer, data.byteOffset, data.byteLength), { raw: { width, height, channels: 4 } });
   } else {
     pipeline = sharp(buffer);
   }

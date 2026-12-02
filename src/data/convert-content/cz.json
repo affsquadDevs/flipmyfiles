@@ -536,11 +536,12 @@
     "privacyQ": "Jsou mé soubory v bezpečí a soukromé?",
     "privacyMediaA": "Ano. Převody videa a zvuku jsou zpracovávány zcela ve vašem prohlížeči pomocí technologie WebAssembly. Váš soubor není nikdy nahrán na naše servery. Převod probíhá lokálně na vašem zařízení, což zajišťuje plné soukromí.",
     "privacyNonMediaA": "Ano. Soubory nahrané k převodu jsou zpracovány v paměti serveru a okamžitě po vrácení převedeného souboru do vašeho prohlížeče jsou odstraněny. Vaše soubory neukládáme, nekopírujeme ani neanalyzujeme. Veškeré přenosy jsou šifrovány pomocí HTTPS.",
-    "privacyLargeImageA": "Větší obrázky se převádějí na vašem zařízení. Menší soubory se zpracovávají v paměti serveru.",
+    "privacyLargeFileA": "Větší soubory se převádějí na vašem zařízení. Menší nahrané soubory se zpracovávají v paměti serveru.",
     "maxSizeQ": "Jaká je maximální velikost souboru pro převod?",
     "maxSizeMediaA": "Maximální velikost je {browserLimit} na soubor. Převod probíhá v prohlížeči a jeho rychlost závisí na vašem zařízení.",
     "maxSizeNonMediaA": "Pro tento převod můžete nahrát soubory do {serverLimit}.",
-    "maxSizeLargeImageA": "Tento konvertor přijímá obrázky do {browserLimit}. Soubory do {serverLimit} se nahrají k převodu. Větší obrázky se převedou na vašem zařízení. Limit obrázku v prohlížeči: {pixelLimit} megapixelů."
+    "maxSizeLargeImageA": "Tento konvertor přijímá obrázky do {browserLimit}. Soubory do {serverLimit} se nahrají k převodu. Větší obrázky se převedou na vašem zařízení. Limit obrázku v prohlížeči: {pixelLimit} megapixelů.",
+    "maxSizeLargeFileA": "Tento převodník přijímá soubory do {browserLimit}. Soubory do {serverLimit} se nahrávají k převodu. Větší soubory se převádějí na vašem zařízení."
   },
   "introFallback": "Převod {from} do {to} změní váš soubor z formátu {fromName} na {toName}. Soubory {from} se běžně používají pro {fromUses}, zatímco {to} se lépe hodí, když potřebujete {toStrength}. Převeďte do {to}, když to vyžaduje nějaká aplikace nebo platforma, nebo když jeho silné stránky vyhovují vašemu projektu lépe než {from}. Nahrajte svůj soubor {from} výše a převeďte jej během několika sekund — žádný software k instalaci a není potřeba žádný účet."
 }

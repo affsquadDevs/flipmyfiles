@@ -77,8 +77,8 @@ function PrivacyContent() {
                 They are not saved to disk and are discarded once processing is complete.
               </li>
               <li>
-                <strong>Client-side conversions:</strong> Video and audio conversions and supported large image
-                conversions run in your browser. The files stay on your device.
+                <strong>Client-side conversions:</strong> Video and audio conversions and supported larger
+                images, documents, ebooks, and archives are processed in your browser. The files stay on your device.
               </li>
             </ul>
             <p className="mt-2">

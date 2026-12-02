@@ -3,6 +3,7 @@ import unzipper from 'unzipper';
 import JSZip from 'jszip';
 import { gunzipSync } from 'zlib';
 import { Readable, PassThrough } from 'stream';
+import { supportsLargeBrowserArchive } from './processing';
 
 const ARCHIVE_FORMATS = new Set(['zip', 'tar', 'gz']);
 
@@ -150,6 +151,14 @@ export async function convertArchive(
   const inLower = inputFormat.toLowerCase();
   const outLower = outputFormat.toLowerCase();
   const baseName = originalFilename.replace(/\.[^.]+$/, '');
+
+  if (supportsLargeBrowserArchive(inLower, outLower)) {
+    const { convertPortableArchive } = await import('./archive-portable');
+    const { blob, filename } = await convertPortableArchive(
+      new Blob([Uint8Array.from(buffer)]), inLower, outLower, originalFilename,
+    );
+    return { buffer: Buffer.from(await blob.arrayBuffer()), filename };
+  }
 
   // Archive -> archive: re-package the contents into the target format.
   if (isArchiveFormat(inLower) && isArchiveFormat(outLower)) {

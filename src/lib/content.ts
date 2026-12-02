@@ -9,7 +9,7 @@
 import type { ConvertContent, FormatText } from '@/data/convert-content/types';
 import { localeBundles } from '@/data/convert-content';
 import { LIMITS } from '@/config/limits.config';
-import { supportsBrowserMediaConversion, supportsLargeBrowserImage } from '@/lib/conversion/processing';
+import { getConversionFileLimit, supportsBrowserMediaConversion, supportsLargeBrowserImage } from '@/lib/conversion/processing';
 
 interface FormatInfo {
   fullName: string;
@@ -288,11 +288,12 @@ const EN_FAQS: ConvertContent['faqs'] = {
   privacyQ: 'Are my files safe and private?',
   privacyMediaA: 'Yes. Video and audio conversions are processed entirely in your browser using WebAssembly technology. Your file is never uploaded to our servers. The conversion happens locally on your device, providing full privacy.',
   privacyNonMediaA: 'Yes. Files uploaded for conversion are processed in server memory and discarded immediately after the converted file is returned to your browser. We do not store, copy, or analyze your files. All transfers are encrypted using HTTPS.',
-  privacyLargeImageA: 'Larger images are converted on your device. Smaller uploads are processed in server memory.',
+  privacyLargeFileA: 'Larger files are converted on your device. Smaller uploads are processed in server memory.',
   maxSizeQ: 'What is the maximum file size for conversion?',
   maxSizeMediaA: 'The maximum size is {browserLimit} per file. Conversion runs in your browser and speed depends on your device.',
   maxSizeNonMediaA: 'You can upload files up to {serverLimit} for this conversion.',
   maxSizeLargeImageA: 'This converter accepts images up to {browserLimit}. Files up to {serverLimit} are uploaded for conversion. Larger images are converted on your device. Browser image limit: {pixelLimit} megapixels.',
+  maxSizeLargeFileA: 'This converter accepts files up to {browserLimit}. Files up to {serverLimit} are uploaded for conversion. Larger files are converted on your device.',
 };
 
 const EN_INTRO_FALLBACK =
@@ -408,8 +409,11 @@ export function getDetailedFaqs(from: string, to: string, locale: string = 'en')
 
   const isMedia = supportsBrowserMediaConversion(from, to);
   const isLargeBrowserImage = supportsLargeBrowserImage(from, to);
-  const nonMediaSizeAnswer = isLargeBrowserImage ? q.maxSizeLargeImageA : q.maxSizeNonMediaA;
-  const nonMediaPrivacyAnswer = isLargeBrowserImage ? q.privacyLargeImageA : q.privacyNonMediaA;
+  const limit = getConversionFileLimit(from, to);
+  const hasBrowserFallback = limit.size > LIMITS.maxServerFileSize;
+  const nonMediaSizeAnswer = isLargeBrowserImage ? q.maxSizeLargeImageA
+    : hasBrowserFallback ? q.maxSizeLargeFileA : q.maxSizeNonMediaA;
+  const nonMediaPrivacyAnswer = hasBrowserFallback ? q.privacyLargeFileA : q.privacyNonMediaA;
 
   const vars: Record<string, string> = {
     from: f,
@@ -420,7 +424,7 @@ export function getDetailedFaqs(from: string, to: string, locale: string = 'en')
     toDescFirst: toInfo.description.split('. ').slice(0, 1).join('. '),
     toStrengths: toInfo.strengths.slice(0, 3).join(', '),
     toUses: toInfo.commonUses.slice(0, 3).join(', '),
-    browserLimit: LIMITS.maxBrowserFileSizeLabel,
+    browserLimit: limit.label,
     serverLimit: LIMITS.maxServerFileSizeLabel,
     pixelLimit: String(LIMITS.maxBrowserImagePixels / 1_000_000),
   };

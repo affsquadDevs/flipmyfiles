@@ -71,7 +71,7 @@
     "privacy": {
       "browser": "🔒 Converti entièrement dans votre navigateur — votre fichier ne quitte jamais votre appareil.",
       "server": "🔒 Les fichiers sont traités en toute sécurité et supprimés immédiatement après la conversion.",
-      "auto": "🔒 Les images plus volumineuses restent sur votre appareil."
+      "auto": "🔒 Les fichiers plus volumineux restent sur votre appareil."
     },
     "whatIs": "Qu'est-ce que le format {format} ?",
     "whyConvert": "Pourquoi convertir {from} en {to} ?",
@@ -81,7 +81,7 @@
     "securityTitle": "Confidentialité et sécurité",
     "securityBrowser": "Cette conversion est entièrement effectuée dans votre navigateur grâce à WebAssembly. Votre fichier n'est jamais envoyé à nos serveurs — confidentialité totale garantie.",
     "securityServer": "Votre fichier est transmis via HTTPS et traité uniquement dans la mémoire du serveur. Il n'est jamais écrit sur disque et est supprimé immédiatement après le renvoi du fichier converti.",
-    "securityAuto": "Les images plus volumineuses sont converties sur votre appareil. Les fichiers plus petits sont traités dans la mémoire du serveur.",
+    "securityAuto": "Les fichiers plus volumineux sont convertis sur votre appareil. Les fichiers envoyés sont traités dans la mémoire du serveur.",
     "largeImageLimit": "Limite d’image dans le navigateur : {pixelLimit} mégapixels.",
     "steps": {
       "uploadTitle": "Téléversez votre fichier {format}",
@@ -158,9 +158,9 @@
     "q4": "Que se passe-t-il avec mes fichiers après la conversion ?",
     "a4": "Les conversions côté serveur (images, documents, archives) sont traitées en mémoire et supprimées immédiatement après le renvoi du résultat à votre navigateur. Les fichiers vidéo et audio sont convertis entièrement dans votre navigateur et ne sont jamais envoyés à nos serveurs.",
     "q5": "Quelle est la taille maximale de fichier que je peux téléverser ?",
-    "a5": "Le serveur accepte les fichiers jusqu’à {serverLimit}. Votre navigateur peut traiter jusqu’à {browserLimit} pour les conversions vidéo et audio et pour les images plus volumineuses converties entre JPG, PNG et WebP.",
+    "a5": "Les envois au serveur sont limités à {serverLimit}. Les conversions compatibles dans le navigateur acceptent jusqu’à {browserLimit}. Chaque convertisseur indique sa limite.",
     "q6": "Pourquoi certaines conversions se font-elles dans le navigateur ?",
-    "a6": "Les conversions vidéo et audio utilisent FFmpeg dans votre navigateur. Vous pouvez aussi convertir les images plus volumineuses entre JPG, PNG et WebP sur votre appareil. Les fichiers traités dans le navigateur restent sur votre appareil."
+    "a6": "La vidéo et l’audio restent sur votre appareil. Les images, documents, livres numériques et archives compatibles peuvent aussi être convertis localement."
   },
   "tools": {
     "badge": "Gratuit · Sans compte · Résultats instantanés",
@@ -270,7 +270,7 @@
       "audio": "Audio : MP3, WAV, OGG, FLAC, AAC, WMA et M4A",
       "documents": "Documents : DOCX, PDF, TXT, CSV et XLSX",
       "archives": "Archives : ZIP, TAR et GZ",
-      "processing": "Les conversions vidéo et audio utilisent FFmpeg dans votre navigateur. Vous pouvez aussi convertir les images plus volumineuses entre JPG, PNG et WebP sur votre appareil. Les fichiers qui nécessitent un traitement sur le serveur, comme les documents et les images plus petites, sont convertis en mémoire puis supprimés. Nous utilisons Sharp pour les images."
+      "processing": "La vidéo et l’audio restent sur votre appareil. Les images, documents, livres numériques et archives compatibles peuvent aussi être convertis localement. Les fichiers envoyés au serveur sont traités en mémoire et supprimés après la conversion."
     },
     "privacy": {
       "title": "Confidentialité et gestion des fichiers",
@@ -342,18 +342,18 @@
       "title": "Comment les fichiers sont traités",
       "subtitle": "Les différents types de fichiers utilisent différentes méthodes de conversion pour garantir les meilleurs résultats et la confidentialité.",
       "browser": {
-        "title": "Dans le navigateur (vidéo et audio)",
+        "title": "Dans votre navigateur",
         "badge": "Votre appareil",
-        "desc": "Les conversions vidéo et audio utilisent FFmpeg dans votre navigateur. Vous pouvez aussi convertir les images plus volumineuses entre JPG, PNG et WebP sur votre appareil.",
+        "desc": "La vidéo et l’audio restent sur votre appareil. Les images, documents, livres numériques et archives compatibles peuvent aussi être convertis localement.",
         "p1": "Les fichiers restent sur votre appareil en permanence",
         "p2": "Fonctionne hors ligne une fois le convertisseur chargé",
         "p3": "La vitesse de conversion dépend du matériel de votre appareil",
         "p4": "Aucune restriction de taille de fichier liée à la bande passante du serveur"
       },
       "server": {
-        "title": "Côté serveur (images et documents)",
+        "title": "Sur nos serveurs",
         "badge": "Nos serveurs",
-        "desc": "Les fichiers qui nécessitent un traitement sur le serveur, comme les documents et les images plus petites, sont convertis en mémoire puis supprimés. Nous utilisons Sharp pour les images.",
+        "desc": "Les fichiers envoyés au serveur sont traités en mémoire et supprimés après la conversion.",
         "p1": "Traitement en mémoire — jamais écrit sur disque",
         "p2": "Tous les transferts chiffrés via HTTPS",
         "p3": "Données du fichier supprimées après le téléchargement",
@@ -365,7 +365,7 @@
       "q1": "Dois-je créer un compte ?",
       "a1": "Non. FlipMyFiles ne nécessite pas d'inscription ni de connexion. Vous pouvez commencer à convertir des fichiers immédiatement sans créer de compte.",
       "q2": "Quelle est la taille maximale de fichier ?",
-      "a2": "Le serveur accepte les fichiers jusqu’à {serverLimit}. Votre navigateur peut traiter jusqu’à {browserLimit} pour les conversions vidéo et audio et pour les images plus volumineuses converties entre JPG, PNG et WebP.",
+      "a2": "Les envois au serveur sont limités à {serverLimit}. Les conversions compatibles dans le navigateur acceptent jusqu’à {browserLimit}. Chaque convertisseur indique sa limite.",
       "q3": "Combien de temps dure la conversion ?",
       "a3": "Les conversions d'images et de documents sont généralement effectuées en quelques secondes. Les conversions vidéo et audio s'exécutent dans votre navigateur et dépendent de la taille du fichier et de la puissance de traitement de votre appareil — les fichiers plus volumineux peuvent prendre plus de temps.",
       "q4": "Mes fichiers sont-ils stockés après la conversion ?",

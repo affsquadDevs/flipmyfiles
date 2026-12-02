@@ -3,6 +3,8 @@ import { convertFile } from '@/lib/conversion';
 import { checkRateLimit } from '@/lib/rateLimit';
 import { incrementConversions } from '@/lib/stats';
 import { LIMITS } from '@/config/limits.config';
+import { normalizeExtension } from '@/lib/formats';
+import { getFileExtension } from '@/lib/validators';
 import { readServerUpload, streamConversionDownload } from '@/lib/conversion/server-upload';
 
 export const runtime = 'nodejs';
@@ -30,7 +32,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Detect input format from filename
-    const inputFormat = file.name.split('.').pop()?.toLowerCase() || '';
+    const inputFormat = normalizeExtension(getFileExtension(file.name));
     if (!inputFormat) {
       return NextResponse.json({ error: 'Could not detect input format' }, { status: 400 });
     }

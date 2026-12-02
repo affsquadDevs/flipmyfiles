@@ -1,7 +1,15 @@
 import { LIMITS } from '@/config/limits.config';
 import { getFileExtension } from '@/lib/validators';
+import { normalizeExtension } from '@/lib/formats';
 import type { ConversionOptions } from '@/types/formats';
-import { getConversionFileLimit, supportsBrowserMediaConversion, supportsLargeBrowserImage } from './processing';
+import { filenameFromAttachment } from './download-name';
+import {
+  getConversionFileLimit,
+  supportsBrowserMediaConversion,
+  supportsLargeBrowserArchive,
+  supportsLargeBrowserDocument,
+  supportsLargeBrowserImage,
+} from './processing';
 
 export async function convertFileForDownload(
   file: File,
@@ -9,7 +17,7 @@ export async function convertFileForDownload(
   options: ConversionOptions = {},
   report: (progress: number, message?: string) => void = () => {},
 ): Promise<{ blob: Blob; filename: string }> {
-  const input = getFileExtension(file.name);
+  const input = normalizeExtension(getFileExtension(file.name));
   const output = outputFormat.toLowerCase();
   const limit = getConversionFileLimit(input, output);
 
@@ -24,10 +32,21 @@ export async function convertFileForDownload(
     return convertMediaClientSide(file, output, options, progress => report(15 + Math.round(progress * 0.8)));
   }
 
-  if (file.size > LIMITS.maxServerFileSize && supportsLargeBrowserImage(input, output)) {
-    report(15, 'Processing your image on your device...');
-    const { convertImageClientSide } = await import('./image-client');
-    return convertImageClientSide(file, output, options);
+  if (file.size > LIMITS.maxServerFileSize) {
+    report(15, 'Processing your file on your device...');
+
+    if (supportsLargeBrowserImage(input, output)) {
+      const { convertImageClientSide } = await import('./image-client');
+      return convertImageClientSide(file, output, options);
+    }
+    if (supportsLargeBrowserArchive(input, output)) {
+      const { convertPortableArchive } = await import('./archive-portable');
+      return convertPortableArchive(file, input, output, file.name);
+    }
+    if (supportsLargeBrowserDocument(input, output)) {
+      const { convertDocumentClientSide } = await import('./document-client');
+      return convertDocumentClientSide(file, output);
+    }
   }
 
   report(10, 'Uploading file...');
@@ -47,7 +66,6 @@ export async function convertFileForDownload(
   }
 
   report(70);
-  const disposition = response.headers.get('Content-Disposition');
-  const filename = disposition?.match(/filename="?([^";\n]+)"?/)?.[1] ?? `converted.${output}`;
+  const filename = filenameFromAttachment(response.headers.get('Content-Disposition'), `converted.${output}`);
   return { blob: await response.blob(), filename };
 }

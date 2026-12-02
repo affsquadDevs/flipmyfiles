@@ -8,7 +8,7 @@ A free online file converter for images, video, audio, documents, ebooks, and ar
 
 ## Tech Stack
 
-- **Framework:** Next.js 16 (App Router, Turbopack)
+- **Framework:** Next.js 16 (App Router)
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS v4
 - **Font:** Inter (Google Fonts)
@@ -94,7 +94,8 @@ npm start
 
 ## Notes
 
-- Video and audio conversions run entirely in the browser with a 250 MB file limit. Larger conversions between JPG, PNG, and WebP also stay in the browser, with a 25-megapixel image limit.
+- Video and audio conversions run in the browser. Supported images and archives over 4 MB also stay in the browser, with a 250 MB file limit and a 25-megapixel limit for images.
+- Supported documents and ebooks over 4 MB are processed in a browser worker up to 25 MB.
 - Server conversions accept files up to 4 MB. They process files in memory and discard them after conversion.
 - AdSense publisher ID: `ca-pub-2980943706375055`
 - GTM container: `GTM-WPM68V79`

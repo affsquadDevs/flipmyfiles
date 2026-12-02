@@ -2,6 +2,8 @@ export const LIMITS = {
   maxBrowserFileSize: 250 * 1024 * 1024,
   maxBrowserFileSizeLabel: '250 MB',
   maxBrowserImagePixels: 25_000_000,
+  maxBrowserDocumentFileSize: 25 * 1024 * 1024,
+  maxBrowserDocumentFileSizeLabel: '25 MB',
   // Leave room for multipart headers below Vercel's 4.5 MB request ceiling.
   maxServerFileSize: 4 * 1024 * 1024,
   maxServerFileSizeLabel: '4 MB',
@@ -49,8 +51,8 @@ export const ALLOWED_MIME_TYPES: Record<string, string[]> = {
   // Archives
   'application/zip': ['zip'],
   'application/x-tar': ['tar'],
-  'application/gzip': ['gz'],
-  'application/x-gzip': ['gz'],
+  'application/gzip': ['gz', 'gzip', 'tgz'],
+  'application/x-gzip': ['gz', 'gzip', 'tgz'],
 };
 
 export function getExtensionFromMime(mime: string): string | undefined {

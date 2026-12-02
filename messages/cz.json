@@ -71,7 +71,7 @@
     "privacy": {
       "browser": "🔒 Převedeno zcela ve vašem prohlížeči — váš soubor nikdy neopustí vaše zařízení.",
       "server": "🔒 Soubory jsou zpracovávány bezpečně a ihned po převodu smazány.",
-      "auto": "🔒 Větší obrázky zůstávají na vašem zařízení."
+      "auto": "🔒 Větší soubory zůstávají na vašem zařízení."
     },
     "whatIs": "Co je {format}?",
     "whyConvert": "Proč převádět {from} do {to}?",
@@ -81,7 +81,7 @@
     "securityTitle": "Soukromí a zabezpečení",
     "securityBrowser": "Tento převod probíhá zcela ve vašem prohlížeči pomocí WebAssembly. Váš soubor není nikdy nahrán na naše servery — plné soukromí zaručeno.",
     "securityServer": "Váš soubor je přenesen přes HTTPS a zpracován pouze v paměti serveru. Nikdy není uložen na disk a je okamžitě smazán po vrácení převedeného souboru.",
-    "securityAuto": "Větší obrázky se převádějí na vašem zařízení. Menší soubory se zpracovávají v paměti serveru.",
+    "securityAuto": "Větší soubory se převádějí na vašem zařízení. Menší nahrané soubory se zpracovávají v paměti serveru.",
     "largeImageLimit": "Limit obrázku v prohlížeči: {pixelLimit} megapixelů.",
     "steps": {
       "uploadTitle": "Nahrajte soubor {format}",
@@ -158,9 +158,9 @@
     "q4": "Co se stane s mými soubory po převodu?",
     "a4": "Serverové převody (obrázky, dokumenty, archivy) jsou zpracovány v paměti a okamžitě smazány po vrácení výsledku do vašeho prohlížeče. Video a audio soubory jsou převáděny zcela ve vašem prohlížeči a nikdy nejsou nahrávány na naše servery.",
     "q5": "Jaká je maximální velikost souboru, který mohu nahrát?",
-    "a5": "Na server lze nahrát soubory do {serverLimit}. Prohlížeč zvládne až {browserLimit} při převodu videa, zvuku i větších obrázků mezi formáty JPG, PNG a WebP.",
+    "a5": "Limit pro nahrávání na server je {serverLimit}. Podporované převody v prohlížeči přijímají až {browserLimit}. Každý převodník uvádí platný limit.",
     "q6": "Proč některé převody probíhají v prohlížeči?",
-    "a6": "Převod videa a zvuku používá FFmpeg v prohlížeči. Větší obrázky mezi formáty JPG, PNG a WebP můžete také převádět na svém zařízení. Soubory zpracované v prohlížeči zůstávají na vašem zařízení."
+    "a6": "Video a zvuk zůstávají na vašem zařízení. Podporované obrázky, dokumenty, e-knihy a archivy lze také převádět lokálně."
   },
   "tools": {
     "badge": "Zdarma · Bez účtu · Okamžité výsledky",
@@ -270,7 +270,7 @@
       "audio": "Audio: MP3, WAV, OGG, FLAC, AAC, WMA a M4A",
       "documents": "Dokumenty: DOCX, PDF, TXT, CSV a XLSX",
       "archives": "Archivy: ZIP, TAR a GZ",
-      "processing": "Převod videa a zvuku používá FFmpeg v prohlížeči. Větší obrázky mezi formáty JPG, PNG a WebP můžete také převádět na svém zařízení. Soubory, které vyžadují zpracování na serveru, například dokumenty a menší obrázky, se převádějí v paměti a poté odstraní. Pro obrázky používáme Sharp."
+      "processing": "Video a zvuk zůstávají na vašem zařízení. Podporované obrázky, dokumenty, e-knihy a archivy lze také převádět lokálně. Soubory odeslané na server se zpracovávají v paměti a po převodu se odstraní."
     },
     "privacy": {
       "title": "Soukromí a nakládání se soubory",
@@ -342,18 +342,18 @@
       "title": "Jak jsou soubory zpracovávány",
       "subtitle": "Různé typy souborů používají různé metody převodu pro zajištění nejlepších výsledků a soukromí.",
       "browser": {
-        "title": "V prohlížeči (video a audio)",
+        "title": "Ve vašem prohlížeči",
         "badge": "Vaše zařízení",
-        "desc": "Převod videa a zvuku používá FFmpeg v prohlížeči. Větší obrázky mezi formáty JPG, PNG a WebP můžete také převádět na svém zařízení.",
+        "desc": "Video a zvuk zůstávají na vašem zařízení. Podporované obrázky, dokumenty, e-knihy a archivy lze také převádět lokálně.",
         "p1": "Soubory zůstávají na vašem zařízení po celou dobu",
         "p2": "Funguje offline, jakmile je konvertor načten",
         "p3": "Rychlost převodu závisí na hardwaru vašeho zařízení",
         "p4": "Žádná omezení velikosti souboru kvůli šířce pásma serveru"
       },
       "server": {
-        "title": "Na serveru (obrázky a dokumenty)",
+        "title": "Na našich serverech",
         "badge": "Naše servery",
-        "desc": "Soubory, které vyžadují zpracování na serveru, například dokumenty a menší obrázky, se převádějí v paměti a poté odstraní. Pro obrázky používáme Sharp.",
+        "desc": "Soubory odeslané na server se zpracovávají v paměti a po převodu se odstraní.",
         "p1": "Zpracováno v paměti — nikdy nezapsáno na disk",
         "p2": "Všechny přenosy šifrovány pomocí HTTPS",
         "p3": "Data souboru smazána po stažení",
@@ -365,7 +365,7 @@
       "q1": "Musím si vytvořit účet?",
       "a1": "Ne. FlipMyFiles nevyžaduje registraci ani přihlášení. Můžete okamžitě začít převádět soubory bez vytvoření účtu.",
       "q2": "Jaká je maximální velikost souboru?",
-      "a2": "Na server lze nahrát soubory do {serverLimit}. Prohlížeč zvládne až {browserLimit} při převodu videa, zvuku i větších obrázků mezi formáty JPG, PNG a WebP.",
+      "a2": "Limit pro nahrávání na server je {serverLimit}. Podporované převody v prohlížeči přijímají až {browserLimit}. Každý převodník uvádí platný limit.",
       "q3": "Jak dlouho trvá převod?",
       "a3": "Převody obrázků a dokumentů jsou obvykle dokončeny za pár sekund. Převody videa a audia probíhají ve vašem prohlížeči a závisí na velikosti souboru a výpočetním výkonu vašeho zařízení — větší soubory mohou trvat déle.",
       "q4": "Jsou moje soubory po převodu uloženy?",

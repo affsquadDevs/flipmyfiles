@@ -36,6 +36,7 @@ export default function ConversionPageTemplate({ conversion, related, fromInfo, 
   const limit = getConversionFileLimit(from, to);
   const isBrowserMedia = supportsBrowserMediaConversion(from, to);
   const isBrowserImage = supportsLargeBrowserImage(from, to);
+  const hasBrowserFallback = limit.size > LIMITS.maxServerFileSize;
 
   const {
     state: uploadState,
@@ -247,7 +248,7 @@ export default function ConversionPageTemplate({ conversion, related, fromInfo, 
 
           {/* Privacy note */}
           <p className="mt-4 text-center text-xs text-text-muted">
-            {t(isBrowserImage ? 'privacy.auto' : isBrowserMedia ? 'privacy.browser' : 'privacy.server')}
+            {t(isBrowserMedia ? 'privacy.browser' : hasBrowserFallback ? 'privacy.auto' : 'privacy.server')}
           </p>
         </div>
       </div>
@@ -362,7 +363,7 @@ export default function ConversionPageTemplate({ conversion, related, fromInfo, 
                 <div>
                   <h3 className="font-semibold text-gray-900">{t('securityTitle')}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-text-muted">
-                    {t(isBrowserImage ? 'securityAuto' : isBrowserMedia ? 'securityBrowser' : 'securityServer')}
+                    {t(isBrowserMedia ? 'securityBrowser' : hasBrowserFallback ? 'securityAuto' : 'securityServer')}
                   </p>
                 </div>
               </div>
