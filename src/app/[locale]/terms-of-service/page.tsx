@@ -56,8 +56,8 @@ function TermsContent() {
             <p className="mt-3">
               Server-side conversions process files in memory and do not retain data after the
               conversion is complete. Video and audio conversions take place in the browser.
-              Conversions between JPG, PNG, and WebP also take place in the browser when the file
-              exceeds the server upload limit. Files converted on the device are never uploaded.
+              Supported images, documents, ebooks, and archives are also converted in the browser when the
+              file exceeds the server upload limit. Files converted on the device are never uploaded.
             </p>
           </section>
 
@@ -119,6 +119,7 @@ function TermsContent() {
             <ul className="mt-3 list-disc pl-6 space-y-2">
               <li>Server uploads are limited to {LIMITS.maxServerFileSizeLabel} per file</li>
               <li>In-browser conversions accept up to {LIMITS.maxBrowserFileSizeLabel} per file, depending on the format and device</li>
+              <li>Documents and ebooks converted in the browser are limited to {LIMITS.maxBrowserDocumentFileSizeLabel} per file</li>
               <li>Images converted in the browser are limited to {LIMITS.maxBrowserImagePixels / 1_000_000} megapixels</li>
               <li>Rate limiting is applied to ensure fair access for all users</li>
               <li>Conversion output may vary depending on the complexity and encoding of the source file</li>

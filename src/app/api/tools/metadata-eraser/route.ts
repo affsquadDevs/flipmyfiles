@@ -3,25 +3,28 @@ import sharp from 'sharp';
 import { checkRateLimit } from '@/lib/rateLimit';
 import { LIMITS } from '@/config/limits.config';
 import { readServerUpload, streamConversionDownload } from '@/lib/conversion/server-upload';
+import { convertImage } from '@/lib/conversion/image';
 
 export const runtime = 'nodejs';
 
 const IMAGE_EXTS = new Set(['jpg', 'jpeg', 'png', 'webp', 'gif', 'tiff', 'tif', 'avif', 'bmp']);
 
 async function eraseImageMetadata(buffer: Buffer, ext: string): Promise<{ buffer: Buffer; mimeType: string; outputExt: string }> {
+  if (ext === 'bmp') {
+    return { buffer: await convertImage(buffer, 'png'), mimeType: 'image/png', outputExt: 'png' };
+  }
+
   const FORMAT_MAP: Record<string, 'jpeg' | 'png' | 'webp' | 'gif' | 'tiff' | 'avif'> = {
     jpg: 'jpeg', jpeg: 'jpeg', png: 'png', webp: 'webp',
     gif: 'gif', tiff: 'tiff', tif: 'tiff', avif: 'avif',
-    bmp: 'png', // Sharp doesn't output BMP, use PNG
   };
   const MIME_MAP: Record<string, string> = {
     jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp',
     gif: 'image/gif', tiff: 'image/tiff', tif: 'image/tiff', avif: 'image/avif',
-    bmp: 'image/png',
   };
   const OUT_EXT: Record<string, string> = {
     jpg: 'jpg', jpeg: 'jpg', png: 'png', webp: 'webp',
-    gif: 'gif', tiff: 'tiff', tif: 'tiff', avif: 'avif', bmp: 'png',
+    gif: 'gif', tiff: 'tiff', tif: 'tiff', avif: 'avif',
   };
 
   const format = FORMAT_MAP[ext];

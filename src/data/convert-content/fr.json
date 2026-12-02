@@ -30,11 +30,12 @@
     "privacyQ": "Mes fichiers sont-ils sûrs et confidentiels ?",
     "privacyMediaA": "Oui. Les conversions vidéo et audio sont entièrement traitées dans votre navigateur grâce à la technologie WebAssembly. Votre fichier n'est jamais téléversé sur nos serveurs. La conversion s'effectue localement sur votre appareil, garantissant une confidentialité totale.",
     "privacyNonMediaA": "Oui. Les fichiers téléversés pour conversion sont traités dans la mémoire du serveur et supprimés immédiatement après que le fichier converti a été renvoyé à votre navigateur. Nous ne stockons, ne copions ni n'analysons vos fichiers. Tous les transferts sont chiffrés via HTTPS.",
-    "privacyLargeImageA": "Les images plus volumineuses sont converties sur votre appareil. Les fichiers plus petits sont traités dans la mémoire du serveur.",
+    "privacyLargeFileA": "Les fichiers plus volumineux sont convertis sur votre appareil. Les fichiers envoyés sont traités dans la mémoire du serveur.",
     "maxSizeQ": "Quelle est la taille de fichier maximale pour la conversion ?",
     "maxSizeMediaA": "La taille maximale est de {browserLimit} par fichier. La conversion se fait dans votre navigateur et sa vitesse dépend de votre appareil.",
     "maxSizeNonMediaA": "Vous pouvez téléverser des fichiers jusqu’à {serverLimit} pour cette conversion.",
-    "maxSizeLargeImageA": "Ce convertisseur accepte les images jusqu’à {browserLimit}. Les fichiers jusqu’à {serverLimit} sont envoyés pour être convertis. Les images plus volumineuses sont converties sur votre appareil. Limite d’image dans le navigateur : {pixelLimit} mégapixels."
+    "maxSizeLargeImageA": "Ce convertisseur accepte les images jusqu’à {browserLimit}. Les fichiers jusqu’à {serverLimit} sont envoyés pour être convertis. Les images plus volumineuses sont converties sur votre appareil. Limite d’image dans le navigateur : {pixelLimit} mégapixels.",
+    "maxSizeLargeFileA": "Ce convertisseur accepte les fichiers jusqu’à {browserLimit}. Les fichiers jusqu’à {serverLimit} sont envoyés pour conversion. Les fichiers plus volumineux sont convertis sur votre appareil."
   },
   "introFallback": "La conversion de {from} en {to} transforme votre fichier de {fromName} en {toName}. Les fichiers {from} sont couramment utilisés pour {fromUses}, tandis que le {to} convient mieux lorsque vous avez besoin de {toStrength}. Convertissez en {to} lorsqu'une application ou une plateforme l'exige, ou lorsque ses atouts conviennent mieux à votre projet que le {from}. Téléversez votre fichier {from} ci-dessus pour le convertir en quelques secondes — aucun logiciel à installer et aucun compte requis.",
   "formats": {

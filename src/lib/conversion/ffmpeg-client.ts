@@ -1,39 +1,51 @@
 import { FFmpeg } from '@ffmpeg/ffmpeg';
-import { fetchFile, toBlobURL } from '@ffmpeg/util';
+import { fetchFile } from '@ffmpeg/util';
 
-let ffmpeg: FFmpeg | null = null;
-let loadPromise: Promise<void> | null = null;
+let coreAssets: Promise<[string, string]> | undefined;
+let sharedFFmpeg: Promise<FFmpeg> | undefined;
 
-export async function getFFmpeg(
-  onProgress?: (progress: number) => void
-): Promise<FFmpeg> {
-  if (ffmpeg && ffmpeg.loaded) return ffmpeg;
-
-  if (loadPromise) {
-    await loadPromise;
-    return ffmpeg!;
+async function fetchCoreAsset(url: string, type: string): Promise<Blob> {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Could not load the FFmpeg engine (HTTP ${response.status}). Please try again.`);
   }
+  return new Blob([await response.blob()], { type });
+}
 
-  ffmpeg = new FFmpeg();
-
-  if (onProgress) {
-    ffmpeg.on('progress', ({ progress }) => {
-      onProgress(Math.round(progress * 100));
+async function createFFmpeg(): Promise<FFmpeg> {
+  const baseURL = `${window.location.origin}/ffmpeg`;
+  // Keep the downloaded assets available for fresh workers within this page.
+  coreAssets ??= Promise.all([
+    fetchCoreAsset(`${baseURL}/ffmpeg-core.js`, 'text/javascript'),
+    fetchCoreAsset(`${baseURL}/ffmpeg-core.wasm`, 'application/wasm'),
+  ])
+    .then(([js, wasm]): [string, string] => [URL.createObjectURL(js), URL.createObjectURL(wasm)])
+    .catch((error) => {
+      coreAssets = undefined;
+      throw error;
     });
-  }
+  const [coreURL, wasmURL] = await coreAssets;
+  const ffmpeg = new FFmpeg();
 
-  loadPromise = (async () => {
-    const origin = typeof window !== 'undefined' ? window.location.origin : '';
-    const baseURL = `${origin}/ffmpeg`;
-    await ffmpeg!.load({
+  try {
+    await ffmpeg.load({
       classWorkerURL: `${baseURL}/ffmpeg-worker.js`,
-      coreURL: await toBlobURL(`${baseURL}/ffmpeg-core.js`, 'text/javascript'),
-      wasmURL: await toBlobURL(`${baseURL}/ffmpeg-core.wasm`, 'application/wasm'),
+      coreURL,
+      wasmURL,
     });
-  })();
+    return ffmpeg;
+  } catch (error) {
+    ffmpeg.terminate();
+    throw error;
+  }
+}
 
-  await loadPromise;
-  return ffmpeg;
+export function getFFmpeg(): Promise<FFmpeg> {
+  sharedFFmpeg ??= createFFmpeg().catch((error) => {
+    sharedFFmpeg = undefined;
+    throw error;
+  });
+  return sharedFFmpeg;
 }
 
 export interface FFmpegConversionOptions {
@@ -97,7 +109,7 @@ function buildVideoArgs(
     }
   } else if (isOutputVideo && outLower !== 'gif') {
     // Video-to-video conversion
-    if (options.resolution) {
+    if (options.resolution && outLower !== 'mp4') {
       args.push('-s', options.resolution);
     }
     if (options.videoBitrate) {
@@ -114,7 +126,11 @@ function buildVideoArgs(
 
     // Output format-specific settings
     if (outLower === 'mp4') {
-      args.push('-codec:v', 'libx264', '-preset', 'fast', '-movflags', '+faststart');
+      // Use a pixel format broadly supported by MP4 players. 4:2:0
+      // needs even dimensions, so pad odd-width or odd-height frames.
+      const filters = ['pad=ceil(iw/2)*2:ceil(ih/2)*2'];
+      if (options.resolution) filters.unshift(`scale=${options.resolution.replace('x', ':')}`);
+      args.push('-vf', filters.join(','), '-pix_fmt', 'yuv420p', '-codec:v', 'libx264', '-preset', 'fast', '-movflags', '+faststart');
       if (!options.mute) args.push('-codec:a', 'aac');
     } else if (outLower === 'webm') {
       args.push('-codec:v', 'libvpx', '-codec:a', 'libvorbis');
@@ -157,34 +173,12 @@ export async function convertMediaClientSide(
   options: FFmpegConversionOptions = {},
   onProgress?: (progress: number) => void
 ): Promise<{ blob: Blob; filename: string }> {
-  const ff = await getFFmpeg(onProgress);
-
   const inputExt = getExtension(file.name.split('.').pop() || '');
   const outputExt = getExtension(outputFormat);
   const inputFile = `input.${inputExt}`;
   const outputFile = `output.${outputExt}`;
   const baseName = file.name.replace(/\.[^.]+$/, '');
   const filename = `${baseName}.${outputExt}`;
-
-  // Write input file to FFmpeg's virtual filesystem
-  const fileData = await fetchFile(file);
-  await ff.writeFile(inputFile, fileData);
-
-  // Build and execute FFmpeg command
-  const inputFormat = inputExt;
-  const args = buildVideoArgs(inputFile, outputFile, inputFormat, outputFormat, options);
-
-  const exitCode = await ff.exec(args);
-  if (exitCode !== 0) {
-    throw new Error('FFmpeg conversion failed. The file may be corrupted or the format is not supported.');
-  }
-
-  // Read output
-  const data = await ff.readFile(outputFile);
-
-  // Cleanup
-  await ff.deleteFile(inputFile);
-  await ff.deleteFile(outputFile);
 
   // Determine MIME type
   const mimeMap: Record<string, string> = {
@@ -196,7 +190,27 @@ export async function convertMediaClientSide(
     wma: 'audio/x-ms-wma',
   };
 
-  const dataBytes = data instanceof Uint8Array ? new Uint8Array(data.buffer, data.byteOffset, data.byteLength) : data;
-  const blob = new Blob([dataBytes as BlobPart], { type: mimeMap[outputExt] || 'application/octet-stream' });
-  return { blob, filename };
+  // A fresh worker isolates each job and releases its WASM heap and files
+  // even when a conversion fails.
+  const ff = await createFFmpeg();
+  try {
+    if (onProgress) {
+      ff.on('progress', ({ progress }) => {
+        onProgress(Math.round(Math.min(1, Math.max(0, progress)) * 100));
+      });
+    }
+
+    await ff.writeFile(inputFile, await fetchFile(file));
+    const args = buildVideoArgs(inputFile, outputFile, inputExt, outputFormat, options);
+    const exitCode = await ff.exec(args);
+    if (exitCode !== 0) {
+      throw new Error('FFmpeg conversion failed. The file may be corrupted or the format is not supported.');
+    }
+
+    const data = await ff.readFile(outputFile);
+    const blob = new Blob([data as BlobPart], { type: mimeMap[outputExt] || 'application/octet-stream' });
+    return { blob, filename };
+  } finally {
+    ff.terminate();
+  }
 }

@@ -24,7 +24,7 @@ export async function convertFile(
 
   // Image conversion (server-side via Sharp)
   if (isImageFormat(inputFormat) && isImageFormat(outputFormat)) {
-    const result = await convertImage(buffer, outputFormat, options);
+    const result = await convertImage(buffer, outputFormat, options, inLower);
     return {
       buffer: result,
       mimeType: getImageMimeType(outputFormat),

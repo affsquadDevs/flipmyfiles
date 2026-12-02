@@ -35,6 +35,8 @@ export function normalizeExtension(ext: string): string {
     jpeg: 'jpg',
     tif: 'tiff',
     heif: 'heic',
+    gzip: 'gz',
+    tgz: 'gz',
   };
   const lower = ext.toLowerCase();
   return map[lower] || lower;

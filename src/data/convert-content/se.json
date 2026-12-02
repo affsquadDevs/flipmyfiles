@@ -536,11 +536,12 @@
     "privacyQ": "Är mina filer säkra och privata?",
     "privacyMediaA": "Ja. Video- och ljudkonverteringar bearbetas helt och hållet i din webbläsare med WebAssembly-teknik. Din fil laddas aldrig upp till våra servrar. Konverteringen sker lokalt på din enhet, vilket ger full integritet.",
     "privacyNonMediaA": "Ja. Filer som laddas upp för konvertering bearbetas i serverns minne och raderas omedelbart efter att den konverterade filen har returnerats till din webbläsare. Vi lagrar, kopierar eller analyserar inte dina filer. Alla överföringar krypteras med HTTPS.",
-    "privacyLargeImageA": "Större bilder konverteras på din enhet. Mindre filer behandlas i serverns minne.",
+    "privacyLargeFileA": "Större filer konverteras på din enhet. Mindre uppladdade filer bearbetas i serverns minne.",
     "maxSizeQ": "Vad är den maximala filstorleken för konvertering?",
     "maxSizeMediaA": "Den maximala storleken är {browserLimit} per fil. Konverteringen sker i webbläsaren och hastigheten beror på din enhet.",
     "maxSizeNonMediaA": "Du kan ladda upp filer på upp till {serverLimit} för den här konverteringen.",
-    "maxSizeLargeImageA": "Konverteraren tar emot bilder på upp till {browserLimit}. Filer på upp till {serverLimit} laddas upp för konvertering. Större bilder konverteras på din enhet. Bildgräns i webbläsaren: {pixelLimit} megapixlar."
+    "maxSizeLargeImageA": "Konverteraren tar emot bilder på upp till {browserLimit}. Filer på upp till {serverLimit} laddas upp för konvertering. Större bilder konverteras på din enhet. Bildgräns i webbläsaren: {pixelLimit} megapixlar.",
+    "maxSizeLargeFileA": "Den här konverteraren tar emot filer upp till {browserLimit}. Filer upp till {serverLimit} laddas upp för konvertering. Större filer konverteras på din enhet."
   },
   "introFallback": "Att konvertera {from} till {to} ändrar din fil från {fromName} till {toName}. {from}-filer används ofta för {fromUses}, medan {to} passar bättre när du behöver {toStrength}. Konvertera till {to} när en applikation eller plattform kräver det, eller när dess styrkor passar ditt projekt bättre än {from}. Ladda upp din {from}-fil ovan för att konvertera den på några sekunder – ingen programvara att installera och inget konto krävs."
 }

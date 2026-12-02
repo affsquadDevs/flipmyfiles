@@ -71,7 +71,7 @@
     "privacy": {
       "browser": "🔒 Converted entirely in your browser — your file never leaves your device.",
       "server": "🔒 Files are processed securely and deleted immediately after conversion.",
-      "auto": "🔒 Larger images stay on your device."
+      "auto": "🔒 Larger files stay on your device."
     },
     "whatIs": "What Is {format}?",
     "whyConvert": "Why Convert {from} to {to}?",
@@ -81,7 +81,7 @@
     "securityTitle": "Privacy & Security",
     "securityBrowser": "This conversion is processed entirely in your browser using WebAssembly. Your file is never uploaded to our servers — full privacy guaranteed.",
     "securityServer": "Your file is transmitted over HTTPS and processed in server memory only. It is never saved to disk and is discarded immediately after the converted file is returned to you.",
-    "securityAuto": "Larger images are converted on your device. Smaller uploads are processed in server memory.",
+    "securityAuto": "Larger files are converted on your device. Smaller uploads are processed in server memory.",
     "largeImageLimit": "Browser image limit: {pixelLimit} megapixels.",
     "steps": {
       "uploadTitle": "Upload your {format} file",
@@ -158,9 +158,9 @@
     "q4": "What happens to my files after conversion?",
     "a4": "Server-side conversions (images, documents, archives) are processed in memory and discarded immediately after the result is returned to your browser. Video and audio files are converted entirely within your browser and are never uploaded to our servers.",
     "q5": "What is the maximum file size I can upload?",
-    "a5": "Server uploads accept files up to {serverLimit}. Your browser can process up to {browserLimit} for video and audio conversions and for larger files converted between JPG, PNG, and WebP.",
+    "a5": "Server uploads are limited to {serverLimit}. Supported browser conversions accept up to {browserLimit}. Each converter shows its limit.",
     "q6": "Why do some conversions happen in the browser?",
-    "a6": "Video and audio conversions use FFmpeg in your browser. Larger images can also be converted on your device when switching between JPG, PNG, and WebP. Files processed in the browser stay on your device."
+    "a6": "Video and audio stay on your device. Supported images, documents, ebooks, and archives can also be converted locally."
   },
   "tools": {
     "badge": "Free · No account needed · Instant results",
@@ -270,7 +270,7 @@
       "audio": "Audio: MP3, WAV, OGG, FLAC, AAC, WMA, and M4A",
       "documents": "Documents: DOCX, PDF, TXT, CSV, and XLSX",
       "archives": "Archives: ZIP, TAR, and GZ",
-      "processing": "Video and audio conversions use FFmpeg in your browser. Larger images can also be converted on your device when switching between JPG, PNG, and WebP. Files that need server processing, such as documents or smaller images, are converted in memory and discarded after conversion. We use Sharp for images."
+      "processing": "Video and audio stay on your device. Supported images, documents, ebooks, and archives can also be converted locally. We process uploads in server memory and discard them after conversion."
     },
     "privacy": {
       "title": "Privacy and File Handling",
@@ -342,18 +342,18 @@
       "title": "How Files Are Processed",
       "subtitle": "Different file types use different conversion methods to ensure the best results and privacy.",
       "browser": {
-        "title": "Browser-Based (Video & Audio)",
+        "title": "In Your Browser",
         "badge": "Your Device",
-        "desc": "Video and audio conversions use FFmpeg in your browser. Larger images can also be converted on your device when switching between JPG, PNG, and WebP.",
+        "desc": "Video and audio stay on your device. Supported images, documents, ebooks, and archives can also be converted locally.",
         "p1": "Files stay on your device at all times",
         "p2": "Works offline once the converter is loaded",
         "p3": "Conversion speed depends on your device hardware",
         "p4": "No file size restrictions from server bandwidth"
       },
       "server": {
-        "title": "Server-Side (Images & Documents)",
+        "title": "On Our Servers",
         "badge": "Our Servers",
-        "desc": "Files that need server processing, such as documents or smaller images, are converted in memory and discarded after conversion. We use Sharp for images.",
+        "desc": "We process uploads in server memory and discard them after conversion.",
         "p1": "Processed in memory — never written to disk",
         "p2": "All transfers encrypted with HTTPS",
         "p3": "File data discarded after download",
@@ -365,7 +365,7 @@
       "q1": "Do I need to create an account?",
       "a1": "No. FlipMyFiles does not require registration or login. You can start converting files immediately without creating an account.",
       "q2": "What is the maximum file size?",
-      "a2": "Server uploads accept files up to {serverLimit}. Your browser can process up to {browserLimit} for video and audio conversions and for larger files converted between JPG, PNG, and WebP.",
+      "a2": "Server uploads are limited to {serverLimit}. Supported browser conversions accept up to {browserLimit}. Each converter shows its limit.",
       "q3": "How long does conversion take?",
       "a3": "Image and document conversions are typically completed in under a few seconds. Video and audio conversions run in your browser and depend on file size and your device's processing power — larger files may take longer.",
       "q4": "Are my files stored after conversion?",

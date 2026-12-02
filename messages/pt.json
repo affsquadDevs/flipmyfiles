@@ -71,7 +71,7 @@
     "privacy": {
       "browser": "🔒 Convertido inteiramente no seu navegador — seu arquivo nunca sai do seu dispositivo.",
       "server": "🔒 Os arquivos são processados com segurança e excluídos imediatamente após a conversão.",
-      "auto": "🔒 Imagens maiores ficam no seu dispositivo."
+      "auto": "🔒 Os arquivos maiores ficam no seu dispositivo."
     },
     "whatIs": "O que é {format}?",
     "whyConvert": "Por que converter {from} para {to}?",
@@ -81,7 +81,7 @@
     "securityTitle": "Privacidade e segurança",
     "securityBrowser": "Esta conversão é processada inteiramente no seu navegador usando WebAssembly. Seu arquivo nunca é enviado para nossos servidores — privacidade total garantida.",
     "securityServer": "Seu arquivo é transmitido via HTTPS e processado apenas na memória do servidor. Nunca é salvo em disco e é descartado imediatamente após o arquivo convertido ser retornado.",
-    "securityAuto": "Imagens maiores são convertidas no seu dispositivo. Arquivos menores são processados na memória do servidor.",
+    "securityAuto": "Arquivos maiores são convertidos no seu dispositivo. Arquivos menores são processados na memória do servidor.",
     "largeImageLimit": "Limite de imagem no navegador: {pixelLimit} megapixels.",
     "steps": {
       "uploadTitle": "Envie seu arquivo {format}",
@@ -158,9 +158,9 @@
     "q4": "O que acontece com meus arquivos após a conversão?",
     "a4": "As conversões no servidor (imagens, documentos, arquivos compactados) são processadas na memória e descartadas imediatamente após o resultado ser retornado ao seu navegador. Arquivos de vídeo e áudio são convertidos inteiramente no seu navegador e nunca são enviados para nossos servidores.",
     "q5": "Qual é o tamanho máximo de arquivo que posso enviar?",
-    "a5": "O servidor aceita arquivos de até {serverLimit}. Seu navegador pode processar até {browserLimit} para conversões de vídeo e áudio e para converter imagens maiores entre JPG, PNG e WebP.",
+    "a5": "O limite de envio ao servidor é de {serverLimit}. As conversões compatíveis no navegador aceitam até {browserLimit}. Cada conversor mostra seu limite.",
     "q6": "Por que algumas conversões acontecem no navegador?",
-    "a6": "As conversões de vídeo e áudio usam FFmpeg no navegador. Você também pode converter imagens maiores entre JPG, PNG e WebP no seu dispositivo. Os arquivos processados no navegador ficam no seu dispositivo."
+    "a6": "Vídeos e áudios ficam no seu dispositivo. Imagens, documentos, livros digitais e arquivos compactados compatíveis também podem ser convertidos localmente."
   },
   "tools": {
     "badge": "Gratuito · Sem conta · Resultados instantâneos",
@@ -270,7 +270,7 @@
       "audio": "Áudio: MP3, WAV, OGG, FLAC, AAC, WMA e M4A",
       "documents": "Documentos: DOCX, PDF, TXT, CSV e XLSX",
       "archives": "Arquivos compactados: ZIP, TAR e GZ",
-      "processing": "As conversões de vídeo e áudio usam FFmpeg no navegador. Você também pode converter imagens maiores entre JPG, PNG e WebP no seu dispositivo. Arquivos que precisam de processamento no servidor, como documentos e imagens menores, são convertidos em memória e descartados após a conversão. Usamos Sharp para imagens."
+      "processing": "Vídeos e áudios ficam no seu dispositivo. Imagens, documentos, livros digitais e arquivos compactados compatíveis também podem ser convertidos localmente. Os arquivos enviados ao servidor são processados em memória e descartados após a conversão."
     },
     "privacy": {
       "title": "Privacidade e tratamento de arquivos",
@@ -342,18 +342,18 @@
       "title": "Como os arquivos são processados",
       "subtitle": "Diferentes tipos de arquivo usam diferentes métodos de conversão para garantir os melhores resultados e privacidade.",
       "browser": {
-        "title": "No navegador (vídeo e áudio)",
+        "title": "No seu navegador",
         "badge": "Seu dispositivo",
-        "desc": "As conversões de vídeo e áudio usam FFmpeg no navegador. Você também pode converter imagens maiores entre JPG, PNG e WebP no seu dispositivo.",
+        "desc": "Vídeos e áudios ficam no seu dispositivo. Imagens, documentos, livros digitais e arquivos compactados compatíveis também podem ser convertidos localmente.",
         "p1": "Os arquivos permanecem no seu dispositivo o tempo todo",
         "p2": "Funciona offline após o conversor ser carregado",
         "p3": "A velocidade de conversão depende do hardware do seu dispositivo",
         "p4": "Sem restrições de tamanho de arquivo por largura de banda do servidor"
       },
       "server": {
-        "title": "No servidor (imagens e documentos)",
+        "title": "Nos nossos servidores",
         "badge": "Nossos servidores",
-        "desc": "Arquivos que precisam de processamento no servidor, como documentos e imagens menores, são convertidos em memória e descartados após a conversão. Usamos Sharp para imagens.",
+        "desc": "Os arquivos enviados ao servidor são processados em memória e descartados após a conversão.",
         "p1": "Processado na memória — nunca gravado em disco",
         "p2": "Todas as transferências criptografadas com HTTPS",
         "p3": "Dados do arquivo descartados após o download",
@@ -365,7 +365,7 @@
       "q1": "Preciso criar uma conta?",
       "a1": "Não. O FlipMyFiles não requer cadastro ou login. Você pode começar a converter arquivos imediatamente sem criar uma conta.",
       "q2": "Qual é o tamanho máximo de arquivo?",
-      "a2": "O servidor aceita arquivos de até {serverLimit}. Seu navegador pode processar até {browserLimit} para conversões de vídeo e áudio e para converter imagens maiores entre JPG, PNG e WebP.",
+      "a2": "O limite de envio ao servidor é de {serverLimit}. As conversões compatíveis no navegador aceitam até {browserLimit}. Cada conversor mostra seu limite.",
       "q3": "Quanto tempo leva a conversão?",
       "a3": "As conversões de imagens e documentos normalmente são concluídas em poucos segundos. As conversões de vídeo e áudio são executadas no seu navegador e dependem do tamanho do arquivo e da capacidade de processamento do seu dispositivo — arquivos maiores podem demorar mais.",
       "q4": "Meus arquivos são armazenados após a conversão?",
