@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import FAQAccordion from '@/components/pages/FAQAccordion';
+import { LIMITS } from '@/config/limits.config';
 
 export default function HomeFAQ() {
   const t = useTranslations('faq');
@@ -11,7 +12,13 @@ export default function HomeFAQ() {
     { question: t('q2'), answer: t('a2') },
     { question: t('q3'), answer: t('a3') },
     { question: t('q4'), answer: t('a4') },
-    { question: t('q5'), answer: t('a5') },
+    {
+      question: t('q5'),
+      answer: t('a5', {
+        serverLimit: LIMITS.maxServerFileSizeLabel,
+        browserLimit: LIMITS.maxBrowserFileSizeLabel,
+      }),
+    },
     { question: t('q6'), answer: t('a6') },
   ];
 

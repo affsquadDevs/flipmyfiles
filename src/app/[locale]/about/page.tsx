@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { buildAlternates } from '@/lib/seo';
+import { LIMITS } from '@/config/limits.config';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -108,7 +109,10 @@ function AboutContent() {
               <h2 className="text-xl font-bold text-gray-900">{t('limitations.title')}</h2>
               <p className="mt-3">{t('limitations.intro')}</p>
               <ul className="mt-3 list-disc pl-6 space-y-2">
-                <li>{t('limitations.point1')}</li>
+                <li>{t('limitations.point1', {
+                  serverLimit: LIMITS.maxServerFileSizeLabel,
+                  browserLimit: LIMITS.maxBrowserFileSizeLabel,
+                })}</li>
                 <li>{t('limitations.point2')}</li>
                 <li>{t('limitations.point3')}</li>
                 <li>{t('limitations.point4')}</li>

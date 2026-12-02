@@ -3,6 +3,7 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
 import { routing } from '@/i18n/routing';
 import { buildAlternates } from '@/lib/seo';
+import { LIMITS } from '@/config/limits.config';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -54,8 +55,9 @@ function TermsContent() {
             </p>
             <p className="mt-3">
               Server-side conversions process files in memory and do not retain data after the
-              conversion is complete. Video and audio conversions are performed entirely within the
-              user&apos;s browser and are not transmitted to our servers.
+              conversion is complete. Video and audio conversions take place in the browser.
+              Conversions between JPG, PNG, and WebP also take place in the browser when the file
+              exceeds the server upload limit. Files converted on the device are never uploaded.
             </p>
           </section>
 
@@ -115,7 +117,9 @@ function TermsContent() {
               The Service operates under certain limitations:
             </p>
             <ul className="mt-3 list-disc pl-6 space-y-2">
-              <li>Maximum file size per upload is 250 MB</li>
+              <li>Server uploads are limited to {LIMITS.maxServerFileSizeLabel} per file</li>
+              <li>In-browser conversions accept up to {LIMITS.maxBrowserFileSizeLabel} per file, depending on the format and device</li>
+              <li>Images converted in the browser are limited to {LIMITS.maxBrowserImagePixels / 1_000_000} megapixels</li>
               <li>Rate limiting is applied to ensure fair access for all users</li>
               <li>Conversion output may vary depending on the complexity and encoding of the source file</li>
               <li>Not all format combinations are supported</li>

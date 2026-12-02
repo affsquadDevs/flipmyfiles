@@ -37,7 +37,8 @@
       "button": "Ladda upp och konvertera",
       "aria": "Släppzon: dra och släpp din fil här eller tryck Enter för att bläddra",
       "chooseFile": "Välj fil att konvertera",
-      "maxSize": "Max filstorlek: 250 MB"
+      "maxSize": "Max filstorlek: {limit}",
+      "limitNote": "På servern: {serverLimit} · I webbläsaren: {browserLimit}"
     },
     "chooseFormat": "Välj utdataformat",
     "cta": {
@@ -46,7 +47,7 @@
       "button": "Ladda upp och konvertera"
     },
     "ctaButton": "Börja konvertera — Det är gratis",
-    "ctaSubtext": "Ingen registrering · Max 250 MB",
+    "ctaSubtext": "Ingen registrering",
     "openSourceSpotlight": {
       "badge": "FlipMyFiles · Open Source",
       "title": "Helt Open Source. Ingen serverbearbetning. 100% säkert.",
@@ -61,7 +62,7 @@
       "title": "Släpp din {format}-fil här",
       "subtitle": "eller klicka för att bläddra från din enhet",
       "button": "Välj fil",
-      "supports": "Stöder {format} · Max 250 MB",
+      "supports": "Stöder {format} · Max {limit}",
       "aria": "Släppzon: dra och släpp din {format}-fil här eller tryck Enter för att bläddra"
     },
     "convertBtn": "Konvertera till {format}",
@@ -69,7 +70,8 @@
     "tools": "Verktyg",
     "privacy": {
       "browser": "🔒 Konverteras helt i din webbläsare — din fil lämnar aldrig din enhet.",
-      "server": "🔒 Filer bearbetas säkert och raderas omedelbart efter konvertering."
+      "server": "🔒 Filer bearbetas säkert och raderas omedelbart efter konvertering.",
+      "auto": "🔒 Större bilder stannar på din enhet."
     },
     "whatIs": "Vad är {format}?",
     "whyConvert": "Varför konvertera {from} till {to}?",
@@ -79,6 +81,8 @@
     "securityTitle": "Integritet och säkerhet",
     "securityBrowser": "Den här konverteringen bearbetas helt i din webbläsare med WebAssembly. Din fil laddas aldrig upp till våra servrar — full integritet garanterad.",
     "securityServer": "Din fil överförs via HTTPS och bearbetas endast i serverns minne. Den sparas aldrig på disk och raderas omedelbart efter att den konverterade filen returneras.",
+    "securityAuto": "Större bilder konverteras på din enhet. Mindre filer behandlas i serverns minne.",
+    "largeImageLimit": "Bildgräns i webbläsaren: {pixelLimit} megapixlar.",
     "steps": {
       "uploadTitle": "Ladda upp din {format}-fil",
       "uploadBody": "Dra och släpp din {format}-fil i uppladdningsområdet ovan, eller klicka för att öppna filbläddraren.",
@@ -92,7 +96,7 @@
       "fast": "Snabbt",
       "free": "Gratis",
       "noSignup": "Ingen registrering",
-      "maxSize": "Max 250 MB"
+      "maxSize": "Max {limit}"
     },
     "howToConvertOnline": "Så konverterar du {from} till {to} online",
     "freeSecure": "Gratis, snabbt och utan konto."
@@ -140,7 +144,7 @@
     "formatsSupported": "Format som stöds",
     "freeForever": "Gratis för alltid",
     "signupsRequired": "Registreringar krävs",
-    "maxFileSize": "Max filstorlek"
+    "maxFileSize": "Max filstorlek i webbläsaren"
   },
   "faq": {
     "title": "Vanliga frågor",
@@ -154,9 +158,9 @@
     "q4": "Vad händer med mina filer efter konverteringen?",
     "a4": "Konverteringar på serversidan (bilder, dokument, arkiv) bearbetas i minnet och raderas omedelbart efter att resultatet returneras till din webbläsare. Video- och ljudfiler konverteras helt i din webbläsare och laddas aldrig upp till våra servrar.",
     "q5": "Vad är den maximala filstorleken jag kan ladda upp?",
-    "a5": "Den nuvarande filstorleksgränsen är 250 MB per fil. Detta gäller alla filtyper. För video och ljud beror konverteringshastigheten på din enhet eftersom bearbetningen sker i webbläsaren.",
+    "a5": "Du kan ladda upp filer på upp till {serverLimit} till servern. Webbläsaren kan hantera upp till {browserLimit} vid konvertering av video och ljud samt större bilder mellan JPG, PNG och WebP.",
     "q6": "Varför sker vissa konverteringar i webbläsaren?",
-    "a6": "Video- och ljudkonverteringar använder FFmpeg kompilerat till WebAssembly, som körs direkt i din webbläsare. Det innebär att dessa filer aldrig lämnar din enhet, vilket ger ett extra lager av integritetsskydd. Bild- och dokumentkonverteringar hanteras på serversidan för snabbare bearbetning."
+    "a6": "Video och ljud konverteras med FFmpeg i webbläsaren. Du kan också konvertera större bilder mellan JPG, PNG och WebP på din enhet. Filer som behandlas i webbläsaren stannar på din enhet."
   },
   "tools": {
     "badge": "Gratis · Inget konto · Omedelbara resultat",
@@ -172,7 +176,7 @@
       "formatsSupported": "Format som stöds",
       "categories": "Filkategorier",
       "signupRequired": "Registrering krävs",
-      "maxFileSize": "Max filstorlek"
+      "maxFileSize": "Max filstorlek i webbläsaren"
     },
     "categories": {
       "images": "Bilder",
@@ -247,7 +251,7 @@
     "badge": "Gratis · Privat · Webbläsarbaserat",
     "title": "Om",
     "titleHighlight": "FlipMyFiles",
-    "subtitle": "Ett gratis, webbläsarbaserat filkonverteringsverktyg byggt för snabbhet, integritet och enkelhet. Inget konto. Ingen mjukvara. Inga begränsningar.",
+    "subtitle": "Ett gratis, webbläsarbaserat filkonverteringsverktyg byggt för snabbhet, integritet och enkelhet. Inget konto. Ingen mjukvara.",
     "intro": "FlipMyFiles är ett webbläsarbaserat filkonverteringsverktyg utformat för att hjälpa användare att konvertera bilder, videor, ljudfiler och dokument mellan vanliga format. Tjänsten är gratis och kräver inget konto eller ingen registrering.",
     "mission": {
       "title": "Vårt uppdrag",
@@ -266,7 +270,7 @@
       "audio": "Ljud: MP3, WAV, OGG, FLAC, AAC, WMA och M4A",
       "documents": "Dokument: DOCX, PDF, TXT, CSV och XLSX",
       "archives": "Arkiv: ZIP, TAR och GZ",
-      "processing": "Video- och ljudkonverteringar bearbetas helt i din webbläsare med WebAssembly-teknik, vilket innebär att dessa filer aldrig lämnar din enhet. Bild- och dokumentkonverteringar bearbetas på servern och data raderas omedelbart efter att konverteringen är klar."
+      "processing": "Video och ljud konverteras med FFmpeg i webbläsaren. Du kan också konvertera större bilder mellan JPG, PNG och WebP på din enhet. Filer som behöver bearbetas på servern, till exempel dokument och mindre bilder, konverteras i minnet och raderas efteråt. Vi använder Sharp för bilder."
     },
     "privacy": {
       "title": "Integritet och filhantering",
@@ -282,7 +286,7 @@
     "limitations": {
       "title": "Begränsningar",
       "intro": "Vi tror på transparens om vad tjänsten kan och inte kan göra:",
-      "point1": "Den maximala uppladdningsstorleken är 250 MB per fil",
+      "point1": "Uppladdningar till servern är begränsade till {serverLimit} per fil. Konvertering i webbläsaren stöder filer upp till {browserLimit}, beroende på format och enhet.",
       "point2": "Vissa formatkombinationer kan ge varierande resultat beroende på källfilens kodning eller komplexitet",
       "point3": "Konverteringshastigheten för video och ljud beror på din enhets processorkraft eftersom konverteringarna körs i webbläsaren",
       "point4": "Dokumentkonverteringar (som DOCX till PDF) hanterar textinnehåll väl men kanske inte bevarar komplex formatering, inbäddade objekt eller anpassade teckensnitt",
@@ -328,7 +332,7 @@
     "steps": {
       "step": "STEG",
       "s1title": "Ladda upp din fil",
-      "s1desc": "Dra och släpp din fil i uppladdningsområdet, eller klicka för att bläddra på din enhet. Du kan ladda upp bilder, videor, ljudfiler, dokument och arkiv upp till 250 MB.",
+      "s1desc": "Dra och släpp din fil i uppladdningsområdet, eller klicka för att bläddra på din enhet.",
       "s2title": "Välj utdataformat",
       "s2desc": "Välj det format du vill konvertera till från rullgardinsmenyn. Tillgängliga alternativ visas baserat på din indatafiltyp. Vissa konverterare erbjuder valfria kvalitets- eller kompressionsinställningar.",
       "s3title": "Ladda ner resultatet",
@@ -340,7 +344,7 @@
       "browser": {
         "title": "I webbläsaren (video och ljud)",
         "badge": "Din enhet",
-        "desc": "Video- och ljudkonverteringar körs helt i din webbläsare med FFmpeg kompilerat till WebAssembly (WASM). Dina filer laddas aldrig upp till våra servrar — hela konverteringen sker lokalt på din enhet.",
+        "desc": "Video och ljud konverteras med FFmpeg i webbläsaren. Du kan också konvertera större bilder mellan JPG, PNG och WebP på din enhet.",
         "p1": "Filer stannar på din enhet hela tiden",
         "p2": "Fungerar offline när konverteraren väl är laddad",
         "p3": "Konverteringshastigheten beror på din enhets hårdvara",
@@ -349,7 +353,7 @@
       "server": {
         "title": "På servern (bilder och dokument)",
         "badge": "Våra servrar",
-        "desc": "Bild- och dokumentkonverteringar bearbetas på våra servrar med Sharp för bilder och specialiserade bibliotek för dokument. Filer hanteras i minnet och raderas omedelbart efter leverans av den konverterade filen.",
+        "desc": "Filer som behöver bearbetas på servern, till exempel dokument och mindre bilder, konverteras i minnet och raderas efteråt. Vi använder Sharp för bilder.",
         "p1": "Bearbetas i minnet — skrivs aldrig till disk",
         "p2": "Alla överföringar krypterade med HTTPS",
         "p3": "Fildata raderas efter nedladdning",
@@ -361,7 +365,7 @@
       "q1": "Behöver jag skapa ett konto?",
       "a1": "Nej. FlipMyFiles kräver ingen registrering eller inloggning. Du kan börja konvertera filer direkt utan att skapa ett konto.",
       "q2": "Vad är den maximala filstorleken?",
-      "a2": "Den maximala uppladdningsstorleken är 250 MB per fil. För video- och ljudfiler som bearbetas i webbläsaren bestäms denna gräns av det tillgängliga minnet på din enhet.",
+      "a2": "Du kan ladda upp filer på upp till {serverLimit} till servern. Webbläsaren kan hantera upp till {browserLimit} vid konvertering av video och ljud samt större bilder mellan JPG, PNG och WebP.",
       "q3": "Hur lång tid tar konverteringen?",
       "a3": "Bild- och dokumentkonverteringar är vanligtvis klara på några sekunder. Video- och ljudkonverteringar körs i din webbläsare och beror på filstorlek och din enhets processorkraft — större filer kan ta längre tid.",
       "q4": "Lagras mina filer efter konverteringen?",
@@ -390,6 +394,8 @@
     "browseTools": "Bläddra bland verktyg"
   },
   "common": {
+    "fileTooLarge": "Filen är för stor. Maximal filstorlek: {limit}.",
+    "fileTypeMismatch": "Välj en {format}-fil för den här konverteraren.",
     "skipToContent": "Hoppa till innehåll",
     "languageSwitcher": "Språk",
     "readPct": "{pct}% läst"
@@ -421,7 +427,7 @@
     "trust1": "Ingen fillagring",
     "trust2": "Rensar all metadata",
     "trust3": "Ingen registrering krävs",
-    "trust4": "Max 250 MB",
+    "trust4": "Bilder och PDF: {serverLimit} · Video och ljud: {browserLimit}",
     "privacyNote": "Bilder och PDF-filer behandlas på våra servrar och raderas omedelbart. Video och ljud behandlas helt i din webbläsare.",
     "dropTitle": "Släpp din fil här",
     "dropSubtitle": "Stöder bilder, PDF, video och ljud",
@@ -468,7 +474,7 @@
     "trust1": "Behandlas i webbläsaren",
     "trust2": "Laddas aldrig upp",
     "trust3": "Osynliga ändringar",
-    "trust4": "Max 250 MB",
+    "trust4": "Max {limit}",
     "privacyNote": "Din video behandlas helt i din webbläsare med WebAssembly. Den lämnar aldrig din enhet.",
     "dropTitle": "Släpp din video här",
     "dropSubtitle": "MP4, MOV, AVI, MKV, WebM stöds",

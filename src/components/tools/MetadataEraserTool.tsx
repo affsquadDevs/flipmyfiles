@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
+import { LIMITS } from '@/config/limits.config';
 
 type ToolState = 'idle' | 'ready' | 'processing' | 'done' | 'error';
 
@@ -31,6 +32,7 @@ const SUPPORTED_ALL = new Set([...IMAGE_EXTS, ...PDF_EXTS, ...VIDEO_EXTS, ...AUD
 
 export default function MetadataEraserTool() {
   const t = useTranslations('metadataEraser');
+  const common = useTranslations('common');
   const inputRef = useRef<HTMLInputElement>(null);
   const [state, setState] = useState<ToolState>('idle');
   const [file, setFile] = useState<File | null>(null);
@@ -47,8 +49,11 @@ export default function MetadataEraserTool() {
       setState('error');
       return;
     }
-    if (f.size > 250 * 1024 * 1024) {
-      setError('File too large. Maximum size is 250 MB.');
+    const isServer = IMAGE_EXTS.has(ext) || PDF_EXTS.has(ext);
+    const size = isServer ? LIMITS.maxServerFileSize : LIMITS.maxBrowserFileSize;
+    const label = isServer ? LIMITS.maxServerFileSizeLabel : LIMITS.maxBrowserFileSizeLabel;
+    if (f.size > size) {
+      setError(common('fileTooLarge', { limit: label }));
       setState('error');
       return;
     }
@@ -56,7 +61,7 @@ export default function MetadataEraserTool() {
     setState('ready');
     setError(null);
     setResult(null);
-  }, []);
+  }, [common]);
 
   const handleDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();
@@ -84,6 +89,9 @@ export default function MetadataEraserTool() {
         setLoadingMsg(t('processingMsg'));
         const res = await fetch('/api/tools/metadata-eraser', { method: 'POST', body: formData });
         setProgress(80);
+        if (res.status === 413) {
+          throw new Error(common('fileTooLarge', { limit: LIMITS.maxServerFileSizeLabel }));
+        }
         if (!res.ok) {
           const data = await res.json().catch(() => ({}));
           throw new Error(data.error || 'Failed to erase metadata');

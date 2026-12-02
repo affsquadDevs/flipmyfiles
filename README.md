@@ -94,7 +94,7 @@ npm start
 
 ## Notes
 
-- Video and audio conversions run entirely in the browser via WebAssembly — files are never uploaded to the server
-- Image and document conversions are processed server-side in memory and discarded immediately after download
+- Video and audio conversions run entirely in the browser with a 250 MB file limit. Larger conversions between JPG, PNG, and WebP also stay in the browser, with a 25-megapixel image limit.
+- Server conversions accept files up to 4 MB. They process files in memory and discard them after conversion.
 - AdSense publisher ID: `ca-pub-2980943706375055`
 - GTM container: `GTM-WPM68V79`

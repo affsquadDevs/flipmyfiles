@@ -73,13 +73,12 @@ function PrivacyContent() {
             </p>
             <ul className="mt-2 list-disc pl-6 space-y-1">
               <li>
-                <strong>Server-side conversions</strong> (images, documents, archives): Files are processed
-                in server memory. They are not saved to disk and are discarded immediately once the
-                converted output is returned to your browser.
+                <strong>Server-side conversions:</strong> Files sent to the server are processed in memory.
+                They are not saved to disk and are discarded once processing is complete.
               </li>
               <li>
-                <strong>Client-side conversions</strong> (video and audio): These files are processed entirely
-                within your browser using WebAssembly technology. They are never transmitted to our servers.
+                <strong>Client-side conversions:</strong> Video and audio conversions and supported large image
+                conversions run in your browser. The files stay on your device.
               </li>
             </ul>
             <p className="mt-2">

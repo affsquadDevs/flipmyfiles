@@ -37,7 +37,8 @@
       "button": "Nahrát a převést",
       "aria": "Zóna přetažení: přetáhněte soubor sem nebo stiskněte Enter pro procházení",
       "chooseFile": "Vyberte soubor k převodu",
-      "maxSize": "Maximální velikost souboru: 250 MB"
+      "maxSize": "Maximální velikost souboru: {limit}",
+      "limitNote": "Na serveru: {serverLimit} · V prohlížeči: {browserLimit}"
     },
     "chooseFormat": "Vyberte výstupní formát",
     "cta": {
@@ -46,7 +47,7 @@
       "button": "Nahrát a převést"
     },
     "ctaButton": "Začít převádět — Je to zdarma",
-    "ctaSubtext": "Bez registrace · Max 250 MB",
+    "ctaSubtext": "Bez registrace",
     "openSourceSpotlight": {
       "badge": "FlipMyFiles · Open Source",
       "title": "Plně Open Source. Bez zpracování na serveru. 100% bezpečné.",
@@ -61,7 +62,7 @@
       "title": "Přetáhněte soubor {format} sem",
       "subtitle": "nebo klikněte pro procházení ze zařízení",
       "button": "Vybrat soubor",
-      "supports": "Podporuje {format} · Max. 250 MB",
+      "supports": "Podporuje {format} · Max. {limit}",
       "aria": "Zóna přetažení: přetáhněte soubor {format} sem nebo stiskněte Enter pro procházení"
     },
     "convertBtn": "Převést do {format}",
@@ -69,7 +70,8 @@
     "tools": "Nástroje",
     "privacy": {
       "browser": "🔒 Převedeno zcela ve vašem prohlížeči — váš soubor nikdy neopustí vaše zařízení.",
-      "server": "🔒 Soubory jsou zpracovávány bezpečně a ihned po převodu smazány."
+      "server": "🔒 Soubory jsou zpracovávány bezpečně a ihned po převodu smazány.",
+      "auto": "🔒 Větší obrázky zůstávají na vašem zařízení."
     },
     "whatIs": "Co je {format}?",
     "whyConvert": "Proč převádět {from} do {to}?",
@@ -79,6 +81,8 @@
     "securityTitle": "Soukromí a zabezpečení",
     "securityBrowser": "Tento převod probíhá zcela ve vašem prohlížeči pomocí WebAssembly. Váš soubor není nikdy nahrán na naše servery — plné soukromí zaručeno.",
     "securityServer": "Váš soubor je přenesen přes HTTPS a zpracován pouze v paměti serveru. Nikdy není uložen na disk a je okamžitě smazán po vrácení převedeného souboru.",
+    "securityAuto": "Větší obrázky se převádějí na vašem zařízení. Menší soubory se zpracovávají v paměti serveru.",
+    "largeImageLimit": "Limit obrázku v prohlížeči: {pixelLimit} megapixelů.",
     "steps": {
       "uploadTitle": "Nahrajte soubor {format}",
       "uploadBody": "Přetáhněte soubor {format} do oblasti nahrávání výše nebo klikněte pro otevření prohlížeče souborů.",
@@ -92,7 +96,7 @@
       "fast": "Rychlé",
       "free": "Zdarma",
       "noSignup": "Bez registrace",
-      "maxSize": "Max. 250 MB"
+      "maxSize": "Max. {limit}"
     },
     "howToConvertOnline": "Jak převést {from} na {to} online",
     "freeSecure": "Zdarma, rychle a bez účtu."
@@ -140,7 +144,7 @@
     "formatsSupported": "Podporovaných formátů",
     "freeForever": "Navždy zdarma",
     "signupsRequired": "Požadovaných registrací",
-    "maxFileSize": "Maximální velikost souboru"
+    "maxFileSize": "Max. velikost v prohlížeči"
   },
   "faq": {
     "title": "Časté otázky",
@@ -154,9 +158,9 @@
     "q4": "Co se stane s mými soubory po převodu?",
     "a4": "Serverové převody (obrázky, dokumenty, archivy) jsou zpracovány v paměti a okamžitě smazány po vrácení výsledku do vašeho prohlížeče. Video a audio soubory jsou převáděny zcela ve vašem prohlížeči a nikdy nejsou nahrávány na naše servery.",
     "q5": "Jaká je maximální velikost souboru, který mohu nahrát?",
-    "a5": "Aktuální limit velikosti souboru je 250 MB na soubor. To platí pro všechny typy souborů. U videa a audia závisí rychlost převodu na vašem zařízení, protože zpracování probíhá v prohlížeči.",
+    "a5": "Na server lze nahrát soubory do {serverLimit}. Prohlížeč zvládne až {browserLimit} při převodu videa, zvuku i větších obrázků mezi formáty JPG, PNG a WebP.",
     "q6": "Proč některé převody probíhají v prohlížeči?",
-    "a6": "Převody videa a audia používají FFmpeg zkompilovaný do WebAssembly, který běží přímo ve vašem prohlížeči. To znamená, že tyto soubory nikdy neopustí vaše zařízení, což poskytuje další vrstvu ochrany soukromí. Převody obrázků a dokumentů jsou zpracovávány na serveru pro rychlejší zpracování."
+    "a6": "Převod videa a zvuku používá FFmpeg v prohlížeči. Větší obrázky mezi formáty JPG, PNG a WebP můžete také převádět na svém zařízení. Soubory zpracované v prohlížeči zůstávají na vašem zařízení."
   },
   "tools": {
     "badge": "Zdarma · Bez účtu · Okamžité výsledky",
@@ -172,7 +176,7 @@
       "formatsSupported": "Podporovaných formátů",
       "categories": "Kategorie souborů",
       "signupRequired": "Registrace nutná",
-      "maxFileSize": "Maximální velikost souboru"
+      "maxFileSize": "Max. velikost v prohlížeči"
     },
     "categories": {
       "images": "Obrázky",
@@ -247,7 +251,7 @@
     "badge": "Zdarma · Soukromé · Prohlížečové",
     "title": "O",
     "titleHighlight": "FlipMyFiles",
-    "subtitle": "Bezplatný konvertor souborů fungující v prohlížeči, vytvořený pro rychlost, soukromí a jednoduchost. Bez účtu. Bez softwaru. Bez omezení.",
+    "subtitle": "Bezplatný konvertor souborů fungující v prohlížeči, vytvořený pro rychlost, soukromí a jednoduchost. Bez účtu. Bez softwaru.",
     "intro": "FlipMyFiles je konvertor souborů fungující v prohlížeči, navržený pro pomoc uživatelům při převodu obrázků, videí, zvukových souborů a dokumentů mezi běžnými formáty. Služba je zdarma a nevyžaduje účet ani registraci.",
     "mission": {
       "title": "Naše mise",
@@ -266,7 +270,7 @@
       "audio": "Audio: MP3, WAV, OGG, FLAC, AAC, WMA a M4A",
       "documents": "Dokumenty: DOCX, PDF, TXT, CSV a XLSX",
       "archives": "Archivy: ZIP, TAR a GZ",
-      "processing": "Převody videa a audia jsou zpracovávány zcela ve vašem prohlížeči pomocí technologie WebAssembly, což znamená, že tyto soubory nikdy neopustí vaše zařízení. Převody obrázků a dokumentů jsou zpracovávány na serveru a data jsou okamžitě smazána po dokončení převodu."
+      "processing": "Převod videa a zvuku používá FFmpeg v prohlížeči. Větší obrázky mezi formáty JPG, PNG a WebP můžete také převádět na svém zařízení. Soubory, které vyžadují zpracování na serveru, například dokumenty a menší obrázky, se převádějí v paměti a poté odstraní. Pro obrázky používáme Sharp."
     },
     "privacy": {
       "title": "Soukromí a nakládání se soubory",
@@ -282,7 +286,7 @@
     "limitations": {
       "title": "Omezení",
       "intro": "Věříme v transparentnost ohledně toho, co služba může a nemůže dělat:",
-      "point1": "Maximální velikost nahrávání je 250 MB na soubor",
+      "point1": "Na server lze nahrát soubory do {serverLimit}. Převody v prohlížeči podporují soubory do {browserLimit} podle formátu a zařízení.",
       "point2": "Některé kombinace formátů mohou přinést různé výsledky v závislosti na kódování nebo složitosti zdrojového souboru",
       "point3": "Rychlost převodu videa a audia závisí na výpočetním výkonu vašeho zařízení, protože tyto převody probíhají v prohlížeči",
       "point4": "Převody dokumentů (jako DOCX do PDF) dobře zpracovávají textový obsah, ale nemusí zachovat složité formátování, vložené objekty nebo vlastní písma",
@@ -328,7 +332,7 @@
     "steps": {
       "step": "KROK",
       "s1title": "Nahrajte soubor",
-      "s1desc": "Přetáhněte soubor do oblasti nahrávání nebo klikněte pro procházení zařízení. Můžete nahrát obrázky, videa, zvukové soubory, dokumenty a archivy do 250 MB.",
+      "s1desc": "Přetáhněte soubor do oblasti nahrávání nebo klikněte pro procházení zařízení.",
       "s2title": "Vyberte výstupní formát",
       "s2desc": "Vyberte formát, do kterého chcete převést, z rozbalovacího menu. Dostupné možnosti se zobrazují na základě typu vstupního souboru. Některé konvertory nabízejí volitelné nastavení kvality nebo komprese.",
       "s3title": "Stáhněte výsledek",
@@ -340,7 +344,7 @@
       "browser": {
         "title": "V prohlížeči (video a audio)",
         "badge": "Vaše zařízení",
-        "desc": "Převody videa a audia probíhají zcela ve vašem prohlížeči pomocí FFmpeg zkompilovaného do WebAssembly (WASM). Vaše soubory nejsou nikdy nahrány na naše servery — celý převod probíhá lokálně na vašem zařízení.",
+        "desc": "Převod videa a zvuku používá FFmpeg v prohlížeči. Větší obrázky mezi formáty JPG, PNG a WebP můžete také převádět na svém zařízení.",
         "p1": "Soubory zůstávají na vašem zařízení po celou dobu",
         "p2": "Funguje offline, jakmile je konvertor načten",
         "p3": "Rychlost převodu závisí na hardwaru vašeho zařízení",
@@ -349,7 +353,7 @@
       "server": {
         "title": "Na serveru (obrázky a dokumenty)",
         "badge": "Naše servery",
-        "desc": "Převody obrázků a dokumentů jsou zpracovávány na našich serverech pomocí knihovny Sharp pro obrázky a specializovaných knihoven pro dokumenty. Soubory jsou zpracovávány v paměti a okamžitě smazány po doručení převedeného souboru.",
+        "desc": "Soubory, které vyžadují zpracování na serveru, například dokumenty a menší obrázky, se převádějí v paměti a poté odstraní. Pro obrázky používáme Sharp.",
         "p1": "Zpracováno v paměti — nikdy nezapsáno na disk",
         "p2": "Všechny přenosy šifrovány pomocí HTTPS",
         "p3": "Data souboru smazána po stažení",
@@ -361,7 +365,7 @@
       "q1": "Musím si vytvořit účet?",
       "a1": "Ne. FlipMyFiles nevyžaduje registraci ani přihlášení. Můžete okamžitě začít převádět soubory bez vytvoření účtu.",
       "q2": "Jaká je maximální velikost souboru?",
-      "a2": "Maximální velikost nahrávání je 250 MB na soubor. U video a audio souborů zpracovávaných v prohlížeči je tento limit řízen dostupnou pamětí vašeho zařízení.",
+      "a2": "Na server lze nahrát soubory do {serverLimit}. Prohlížeč zvládne až {browserLimit} při převodu videa, zvuku i větších obrázků mezi formáty JPG, PNG a WebP.",
       "q3": "Jak dlouho trvá převod?",
       "a3": "Převody obrázků a dokumentů jsou obvykle dokončeny za pár sekund. Převody videa a audia probíhají ve vašem prohlížeči a závisí na velikosti souboru a výpočetním výkonu vašeho zařízení — větší soubory mohou trvat déle.",
       "q4": "Jsou moje soubory po převodu uloženy?",
@@ -390,6 +394,8 @@
     "browseTools": "Procházet nástroje"
   },
   "common": {
+    "fileTooLarge": "Soubor je příliš velký. Maximální velikost: {limit}.",
+    "fileTypeMismatch": "Pro tento konvertor vyberte soubor ve formátu {format}.",
     "skipToContent": "Přeskočit na obsah",
     "languageSwitcher": "Jazyk",
     "readPct": "{pct}% přečteno"
@@ -421,7 +427,7 @@
     "trust1": "Bez ukládání souborů",
     "trust2": "Odstraní veškerá metadata",
     "trust3": "Bez registrace",
-    "trust4": "Max. 250 MB",
+    "trust4": "Obrázky a PDF: {serverLimit} · Video a zvuk: {browserLimit}",
     "privacyNote": "Obrázky a PDF jsou zpracovány na našich serverech a okamžitě smazány. Video a zvuk jsou zpracovány zcela ve vašem prohlížeči.",
     "dropTitle": "Přetáhněte soubor sem",
     "dropSubtitle": "Podporovány obrázky, PDF, videa a zvuk",
@@ -468,7 +474,7 @@
     "trust1": "Zpracováno v prohlížeči",
     "trust2": "Nikdy nahráno",
     "trust3": "Neviditelné změny",
-    "trust4": "Max. 250 MB",
+    "trust4": "Max. {limit}",
     "privacyNote": "Vaše video je zpracováno zcela ve vašem prohlížeči pomocí WebAssembly. Nikdy neopustí vaše zařízení.",
     "dropTitle": "Přetáhněte video sem",
     "dropSubtitle": "Podporovány formáty MP4, MOV, AVI, MKV, WebM",

@@ -13,7 +13,9 @@ import ConversionError from '@/components/conversion/ConversionError';
 import FAQAccordion from '@/components/pages/FAQAccordion';
 import RelatedConversions from '@/components/pages/RelatedConversions';
 import type { ConversionPair } from '@/config/formats.config';
+import { LIMITS } from '@/config/limits.config';
 import type { getFormatInfo, getDetailedFaqs } from '@/lib/content';
+import { getConversionFileLimit, supportsBrowserMediaConversion, supportsLargeBrowserImage } from '@/lib/conversion/processing';
 import { localeUrl, toBcp47 } from '@/lib/seo';
 
 interface Props {
@@ -30,6 +32,10 @@ export default function ConversionPageTemplate({ conversion, related, fromInfo, 
   const inputRef = useRef<HTMLInputElement>(null);
   const t = useTranslations('converter');
   const locale = useLocale();
+  const { from, to } = conversion;
+  const limit = getConversionFileLimit(from, to);
+  const isBrowserMedia = supportsBrowserMediaConversion(from, to);
+  const isBrowserImage = supportsLargeBrowserImage(from, to);
 
   const {
     state: uploadState,
@@ -42,7 +48,7 @@ export default function ConversionPageTemplate({ conversion, related, fromInfo, 
     reset: resetUpload,
     setConverting,
     setCompleted,
-  } = useFileUpload();
+  } = useFileUpload(conversion);
 
   const {
     isConverting,
@@ -69,9 +75,6 @@ export default function ConversionPageTemplate({ conversion, related, fromInfo, 
   };
 
   const onlineTitle = t('howToConvertOnline', { from: conversion.from, to: conversion.to });
-
-  const isClientSide = ['MP4', 'AVI', 'MOV', 'MKV', 'WEBM', 'FLV', 'WMV', 'MP3', 'WAV', 'OGG', 'FLAC', 'AAC', 'WMA', 'M4A'].includes(conversion.from.toUpperCase()) ||
-    ['MP4', 'AVI', 'MOV', 'MKV', 'WEBM', 'FLV', 'WMV', 'MP3', 'WAV', 'OGG', 'FLAC', 'AAC', 'WMA', 'M4A', 'GIF'].includes(conversion.to.toUpperCase());
 
   return (
     <div>
@@ -132,7 +135,7 @@ export default function ConversionPageTemplate({ conversion, related, fromInfo, 
             ].map(({ icon, key }) => (
               <span key={key} className="flex items-center gap-1.5">
                 <span>{icon}</span>
-                <span>{t(`trustBadges.${key}`)}</span>
+                <span>{t(`trustBadges.${key}`, { limit: limit.label })}</span>
               </span>
             ))}
           </div>
@@ -183,7 +186,10 @@ export default function ConversionPageTemplate({ conversion, related, fromInfo, 
                     </svg>
                     {t('dropzone.button')}
                   </button>
-                  <p className="text-xs text-text-muted">{t('dropzone.supports', { format: conversion.from })}</p>
+                  <p className="text-xs text-text-muted">
+                    {t('dropzone.supports', { format: from, limit: limit.label })}
+                    {isBrowserImage && <> · {t('largeImageLimit', { pixelLimit: LIMITS.maxBrowserImagePixels / 1_000_000 })}</>}
+                  </p>
                 </div>
                 <input
                   ref={inputRef}
@@ -241,7 +247,7 @@ export default function ConversionPageTemplate({ conversion, related, fromInfo, 
 
           {/* Privacy note */}
           <p className="mt-4 text-center text-xs text-text-muted">
-            {isClientSide ? t('privacy.browser') : t('privacy.server')}
+            {t(isBrowserImage ? 'privacy.auto' : isBrowserMedia ? 'privacy.browser' : 'privacy.server')}
           </p>
         </div>
       </div>
@@ -356,7 +362,7 @@ export default function ConversionPageTemplate({ conversion, related, fromInfo, 
                 <div>
                   <h3 className="font-semibold text-gray-900">{t('securityTitle')}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-text-muted">
-                    {isClientSide ? t('securityBrowser') : t('securityServer')}
+                    {t(isBrowserImage ? 'securityAuto' : isBrowserMedia ? 'securityBrowser' : 'securityServer')}
                   </p>
                 </div>
               </div>

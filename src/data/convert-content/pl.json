@@ -30,9 +30,11 @@
     "privacyQ": "Czy moje pliki są bezpieczne i prywatne?",
     "privacyMediaA": "Tak. Konwersje wideo i audio są przetwarzane w całości w Twojej przeglądarce z wykorzystaniem technologii WebAssembly. Twój plik nigdy nie jest przesyłany na nasze serwery. Konwersja odbywa się lokalnie na Twoim urządzeniu, zapewniając pełną prywatność.",
     "privacyNonMediaA": "Tak. Pliki przesłane do konwersji są przetwarzane w pamięci serwera i usuwane natychmiast po zwróceniu przekonwertowanego pliku do Twojej przeglądarki. Nie przechowujemy, nie kopiujemy ani nie analizujemy Twoich plików. Wszystkie transfery są szyfrowane za pomocą protokołu HTTPS.",
+    "privacyLargeImageA": "Większe obrazy są konwertowane na Twoim urządzeniu. Mniejsze pliki są przetwarzane w pamięci serwera.",
     "maxSizeQ": "Jaki jest maksymalny rozmiar pliku do konwersji?",
-    "maxSizeMediaA": "Maksymalny rozmiar pliku to 250 MB na plik. Limit ten dotyczy wszystkich typów formatów. W przypadku plików wideo i audio szybkość konwersji zależy od mocy obliczeniowej Twojego urządzenia, ponieważ konwersja odbywa się w Twojej przeglądarce.",
-    "maxSizeNonMediaA": "Maksymalny rozmiar pliku to 250 MB na plik. Limit ten dotyczy wszystkich typów formatów. Większość konwersji kończy się w ciągu kilku sekund w przypadku typowych rozmiarów plików."
+    "maxSizeMediaA": "Maksymalny rozmiar to {browserLimit} na plik. Konwersja odbywa się w przeglądarce, a jej szybkość zależy od urządzenia.",
+    "maxSizeNonMediaA": "Do tej konwersji można przesłać pliki do {serverLimit}.",
+    "maxSizeLargeImageA": "Ten konwerter obsługuje obrazy do {browserLimit}. Pliki do {serverLimit} są przesyłane do konwersji. Większe obrazy są konwertowane na Twoim urządzeniu. Limit obrazu w przeglądarce: {pixelLimit} megapikseli."
   },
   "introFallback": "Konwersja {from} na {to} zmienia Twój plik z formatu {fromName} na {toName}. Pliki {from} są powszechnie używane do takich zastosowań jak {fromUses}, podczas gdy {to} lepiej sprawdza się, gdy potrzebujesz {toStrength}. Konwertuj na {to}, gdy wymaga tego dana aplikacja lub platforma albo gdy jego mocne strony lepiej pasują do Twojego projektu niż {from}. Prześlij swój plik {from} powyżej, aby przekonwertować go w kilka sekund — bez instalowania oprogramowania i bez konieczności zakładania konta.",
   "formats": {

@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { buildAlternates } from '@/lib/seo';
+import { LIMITS } from '@/config/limits.config';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -68,7 +69,13 @@ function HowItWorksContent() {
 
   const faqs = [
     { q: t('faqs.q1'), a: t('faqs.a1') },
-    { q: t('faqs.q2'), a: t('faqs.a2') },
+    {
+      q: t('faqs.q2'),
+      a: t('faqs.a2', {
+        serverLimit: LIMITS.maxServerFileSizeLabel,
+        browserLimit: LIMITS.maxBrowserFileSizeLabel,
+      }),
+    },
     { q: t('faqs.q3'), a: t('faqs.a3') },
     { q: t('faqs.q4'), a: t('faqs.a4') },
     { q: t('faqs.q5'), a: t('faqs.a5') },

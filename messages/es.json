@@ -37,7 +37,8 @@
       "button": "Subir y convertir",
       "aria": "Zona de carga: arrastra y suelta tu archivo aquí o pulsa Enter para explorar",
       "chooseFile": "Elige el archivo a convertir",
-      "maxSize": "Tamaño máximo: 250 MB"
+      "maxSize": "Tamaño máximo: {limit}",
+      "limitNote": "En el servidor: {serverLimit} · En el navegador: {browserLimit}"
     },
     "chooseFormat": "Elige el formato de salida",
     "cta": {
@@ -46,7 +47,7 @@
       "button": "Subir y convertir"
     },
     "ctaButton": "Empezar a convertir — Es gratis",
-    "ctaSubtext": "Sin registro · Máx. 250 MB",
+    "ctaSubtext": "Sin registro",
     "openSourceSpotlight": {
       "badge": "FlipMyFiles · Código Abierto",
       "title": "Totalmente Open Source. Sin procesamiento en servidor. 100% seguro.",
@@ -61,7 +62,7 @@
       "title": "Suelta tu archivo {format} aquí",
       "subtitle": "o haz clic para explorar desde tu dispositivo",
       "button": "Elegir archivo",
-      "supports": "Compatible con {format} · Máx. 250 MB",
+      "supports": "Compatible con {format} · Máx. {limit}",
       "aria": "Zona de carga: arrastra y suelta tu archivo {format} aquí o pulsa Enter para explorar"
     },
     "convertBtn": "Convertir a {format}",
@@ -69,7 +70,8 @@
     "tools": "Herramientas",
     "privacy": {
       "browser": "🔒 Convertido completamente en tu navegador — tu archivo nunca sale de tu dispositivo.",
-      "server": "🔒 Los archivos se procesan de forma segura y se eliminan inmediatamente después de la conversión."
+      "server": "🔒 Los archivos se procesan de forma segura y se eliminan inmediatamente después de la conversión.",
+      "auto": "🔒 Las imágenes más grandes se quedan en tu dispositivo."
     },
     "whatIs": "¿Qué es {format}?",
     "whyConvert": "¿Por qué convertir {from} a {to}?",
@@ -79,6 +81,8 @@
     "securityTitle": "Privacidad y seguridad",
     "securityBrowser": "Esta conversión se procesa completamente en tu navegador usando WebAssembly. Tu archivo nunca se sube a nuestros servidores — privacidad total garantizada.",
     "securityServer": "Tu archivo se transmite por HTTPS y se procesa únicamente en la memoria del servidor. Nunca se guarda en disco y se descarta inmediatamente después de devolverte el archivo convertido.",
+    "securityAuto": "Las imágenes más grandes se convierten en tu dispositivo. Los archivos más pequeños se procesan en la memoria del servidor.",
+    "largeImageLimit": "Límite de imagen en el navegador: {pixelLimit} megapíxeles.",
     "steps": {
       "uploadTitle": "Sube tu archivo {format}",
       "uploadBody": "Arrastra y suelta tu archivo {format} en el área de carga de arriba, o haz clic para abrir el explorador de archivos.",
@@ -92,7 +96,7 @@
       "fast": "Rápido",
       "free": "Gratis",
       "noSignup": "Sin registro",
-      "maxSize": "Máx. 250 MB"
+      "maxSize": "Máx. {limit}"
     },
     "howToConvertOnline": "Cómo convertir {from} a {to} en línea",
     "freeSecure": "Gratis, rápido y sin cuenta."
@@ -140,7 +144,7 @@
     "formatsSupported": "Formatos compatibles",
     "freeForever": "Gratis para siempre",
     "signupsRequired": "Registros requeridos",
-    "maxFileSize": "Tamaño máximo de archivo"
+    "maxFileSize": "Tamaño máx. en el navegador"
   },
   "faq": {
     "title": "Preguntas frecuentes",
@@ -154,9 +158,9 @@
     "q4": "¿Qué ocurre con mis archivos tras la conversión?",
     "a4": "Las conversiones en el servidor (imágenes, documentos, archivos comprimidos) se procesan en memoria y se descartan inmediatamente después de devolver el resultado a tu navegador. Los archivos de vídeo y audio se convierten completamente dentro de tu navegador y nunca se suben a nuestros servidores.",
     "q5": "¿Cuál es el tamaño máximo de archivo que puedo subir?",
-    "a5": "El límite actual de tamaño de archivo es de 250 MB por archivo. Esto aplica a todos los tipos de archivo. Para vídeo y audio, la velocidad de conversión depende de tu dispositivo, ya que el procesamiento ocurre en el navegador.",
+    "a5": "El servidor admite archivos de hasta {serverLimit}. Tu navegador puede procesar hasta {browserLimit} para conversiones de vídeo y audio, y para convertir imágenes más grandes entre JPG, PNG y WebP.",
     "q6": "¿Por qué algunas conversiones se realizan en el navegador?",
-    "a6": "Las conversiones de vídeo y audio usan FFmpeg compilado a WebAssembly, que se ejecuta directamente en tu navegador. Esto significa que esos archivos nunca salen de tu dispositivo, añadiendo una capa adicional de privacidad. Las conversiones de imágenes y documentos se procesan en el servidor para mayor rapidez."
+    "a6": "Las conversiones de vídeo y audio usan FFmpeg en tu navegador. También puedes convertir imágenes más grandes entre JPG, PNG y WebP en tu dispositivo. Los archivos procesados en el navegador se quedan en tu dispositivo."
   },
   "tools": {
     "badge": "Gratis · Sin cuenta · Resultados instantáneos",
@@ -172,7 +176,7 @@
       "formatsSupported": "Formatos compatibles",
       "categories": "Categorías de archivos",
       "signupRequired": "Registro requerido",
-      "maxFileSize": "Tamaño máximo de archivo"
+      "maxFileSize": "Tamaño máx. en el navegador"
     },
     "categories": {
       "images": "Imágenes",
@@ -247,7 +251,7 @@
     "badge": "Gratis · Privado · Basado en el navegador",
     "title": "Acerca de",
     "titleHighlight": "FlipMyFiles",
-    "subtitle": "Una herramienta gratuita de conversión de archivos basada en el navegador, diseñada para ser rápida, privada y sencilla. Sin cuenta. Sin software. Sin límites.",
+    "subtitle": "Una herramienta gratuita de conversión de archivos basada en el navegador, diseñada para ser rápida, privada y sencilla. Sin cuenta. Sin software.",
     "intro": "FlipMyFiles es una herramienta de conversión de archivos basada en el navegador, diseñada para ayudar a los usuarios a convertir imágenes, vídeos, archivos de audio y documentos entre formatos comunes. El servicio es gratuito y no requiere cuenta ni registro.",
     "mission": {
       "title": "Nuestra misión",
@@ -266,7 +270,7 @@
       "audio": "Audio: MP3, WAV, OGG, FLAC, AAC, WMA y M4A",
       "documents": "Documentos: DOCX, PDF, TXT, CSV y XLSX",
       "archives": "Archivos comprimidos: ZIP, TAR y GZ",
-      "processing": "Las conversiones de vídeo y audio se procesan completamente en tu navegador usando tecnología WebAssembly, lo que significa que esos archivos nunca salen de tu dispositivo. Las conversiones de imágenes y documentos se procesan en el servidor y los datos se descartan inmediatamente después de completar la conversión."
+      "processing": "Las conversiones de vídeo y audio usan FFmpeg en tu navegador. También puedes convertir imágenes más grandes entre JPG, PNG y WebP en tu dispositivo. Los archivos que requieren procesamiento en el servidor, como documentos e imágenes más pequeñas, se convierten en memoria y se eliminan al terminar. Usamos Sharp para las imágenes."
     },
     "privacy": {
       "title": "Privacidad y gestión de archivos",
@@ -282,7 +286,7 @@
     "limitations": {
       "title": "Limitaciones",
       "intro": "Creemos en ser transparentes sobre lo que el servicio puede y no puede hacer:",
-      "point1": "El tamaño máximo de subida es de 250 MB por archivo",
+      "point1": "El límite de subida al servidor es de {serverLimit} por archivo. Las conversiones en el navegador admiten hasta {browserLimit}, según el formato y el dispositivo.",
       "point2": "Algunas combinaciones de formatos pueden producir resultados variables según la codificación o complejidad del archivo de origen",
       "point3": "La velocidad de conversión de vídeo y audio depende de la potencia de procesamiento de tu dispositivo, ya que esas conversiones se ejecutan en el navegador",
       "point4": "Las conversiones de documentos (como DOCX a PDF) gestionan bien el contenido de texto, pero puede que no preserven formatos complejos, objetos incrustados o fuentes personalizadas",
@@ -328,7 +332,7 @@
     "steps": {
       "step": "PASO",
       "s1title": "Sube tu archivo",
-      "s1desc": "Arrastra y suelta tu archivo en el área de carga o haz clic para explorar tu dispositivo. Puedes subir imágenes, vídeos, archivos de audio, documentos y archivos comprimidos de hasta 250 MB.",
+      "s1desc": "Arrastra y suelta tu archivo en el área de carga o haz clic para explorar tu dispositivo.",
       "s2title": "Elige el formato de salida",
       "s2desc": "Selecciona el formato al que quieres convertir desde el menú desplegable. Las opciones disponibles se muestran según el tipo de archivo de entrada. Algunos conversores ofrecen opciones opcionales de calidad o compresión.",
       "s3title": "Descarga el resultado",
@@ -340,7 +344,7 @@
       "browser": {
         "title": "En el navegador (vídeo y audio)",
         "badge": "Tu dispositivo",
-        "desc": "Las conversiones de vídeo y audio se ejecutan completamente en tu navegador usando FFmpeg compilado a WebAssembly (WASM). Tus archivos nunca se suben a nuestros servidores — toda la conversión ocurre localmente en tu dispositivo.",
+        "desc": "Las conversiones de vídeo y audio usan FFmpeg en tu navegador. También puedes convertir imágenes más grandes entre JPG, PNG y WebP en tu dispositivo.",
         "p1": "Los archivos permanecen en tu dispositivo en todo momento",
         "p2": "Funciona sin conexión una vez que el conversor está cargado",
         "p3": "La velocidad de conversión depende del hardware de tu dispositivo",
@@ -349,7 +353,7 @@
       "server": {
         "title": "En el servidor (imágenes y documentos)",
         "badge": "Nuestros servidores",
-        "desc": "Las conversiones de imágenes y documentos se procesan en nuestros servidores usando la biblioteca Sharp para imágenes y bibliotecas especializadas para documentos. Los archivos se gestionan en memoria y se descartan inmediatamente después de entregar el archivo convertido.",
+        "desc": "Los archivos que requieren procesamiento en el servidor, como documentos e imágenes más pequeñas, se convierten en memoria y se eliminan al terminar. Usamos Sharp para las imágenes.",
         "p1": "Procesado en memoria — nunca escrito en disco",
         "p2": "Todas las transferencias cifradas con HTTPS",
         "p3": "Datos del archivo descartados después de la descarga",
@@ -361,7 +365,7 @@
       "q1": "¿Necesito crear una cuenta?",
       "a1": "No. FlipMyFiles no requiere registro ni inicio de sesión. Puedes empezar a convertir archivos inmediatamente sin crear una cuenta.",
       "q2": "¿Cuál es el tamaño máximo de archivo?",
-      "a2": "El tamaño máximo de subida es de 250 MB por archivo. Para archivos de vídeo y audio procesados en el navegador, este límite está determinado por la memoria disponible en tu dispositivo.",
+      "a2": "El servidor admite archivos de hasta {serverLimit}. Tu navegador puede procesar hasta {browserLimit} para conversiones de vídeo y audio, y para convertir imágenes más grandes entre JPG, PNG y WebP.",
       "q3": "¿Cuánto tarda la conversión?",
       "a3": "Las conversiones de imágenes y documentos suelen completarse en pocos segundos. Las conversiones de vídeo y audio se ejecutan en tu navegador y dependen del tamaño del archivo y la potencia de tu dispositivo — los archivos más grandes pueden tardar más.",
       "q4": "¿Se almacenan mis archivos tras la conversión?",
@@ -390,6 +394,8 @@
     "browseTools": "Ver herramientas"
   },
   "common": {
+    "fileTooLarge": "El archivo es demasiado grande. Tamaño máximo: {limit}.",
+    "fileTypeMismatch": "Elige un archivo {format} para este conversor.",
     "skipToContent": "Ir al contenido",
     "languageSwitcher": "Idioma",
     "readPct": "{pct}% leído"
@@ -421,7 +427,7 @@
     "trust1": "Sin almacenamiento de archivos",
     "trust2": "Elimina todos los metadatos",
     "trust3": "Sin registro",
-    "trust4": "Máx. 250 MB",
+    "trust4": "Imágenes y PDF: {serverLimit} · Vídeo y audio: {browserLimit}",
     "privacyNote": "Las imágenes y los PDFs se procesan en nuestros servidores y se eliminan inmediatamente. El vídeo y el audio se procesan completamente en tu navegador.",
     "dropTitle": "Suelta tu archivo aquí",
     "dropSubtitle": "Compatible con imágenes, PDFs, vídeos y audio",
@@ -468,7 +474,7 @@
     "trust1": "Procesado en el navegador",
     "trust2": "Nunca se sube",
     "trust3": "Cambios invisibles",
-    "trust4": "Máx. 250 MB",
+    "trust4": "Máx. {limit}",
     "privacyNote": "Tu vídeo se procesa completamente en tu navegador con WebAssembly. Nunca abandona tu dispositivo.",
     "dropTitle": "Suelta tu vídeo aquí",
     "dropSubtitle": "Compatible con MP4, MOV, AVI, MKV, WebM",

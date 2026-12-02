@@ -40,7 +40,7 @@ function ToolsContent() {
     { value: formatCount, label: t('stats.formatsSupported') },
     { value: categories.length, label: t('stats.categories') },
     { value: '0', label: t('stats.signupRequired') },
-    { value: LIMITS.maxFileSizeLabel, label: t('stats.maxFileSize') },
+    { value: LIMITS.maxBrowserFileSizeLabel, label: t('stats.maxFileSize') },
   ];
 
   return (

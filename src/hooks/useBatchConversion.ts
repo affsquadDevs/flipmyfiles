@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from 'react';
 import type { BatchFile } from '@/components/upload/BatchFileList';
+import { convertFileForDownload } from '@/lib/conversion/client';
 
 export function useBatchConversion() {
   const [files, setFiles] = useState<BatchFile[]>([]);
@@ -35,41 +36,7 @@ export function useBatchConversion() {
       );
 
       try {
-        const inputExt = file.extension;
-
-        // Check if client-side
-        const { isClientSideConversion, convertMediaClientSide } = await import(
-          '@/lib/conversion/ffmpeg-client'
-        );
-
-        let blob: Blob;
-        let filename: string;
-
-        if (isClientSideConversion(inputExt, outputFormat)) {
-          const result = await convertMediaClientSide(file.file, outputFormat);
-          blob = result.blob;
-          filename = result.filename;
-        } else {
-          // Server-side
-          const formData = new FormData();
-          formData.append('file', file.file);
-          formData.append('outputFormat', outputFormat.toLowerCase());
-
-          const response = await fetch('/api/convert', {
-            method: 'POST',
-            body: formData,
-          });
-
-          if (!response.ok) {
-            const data = await response.json().catch(() => ({}));
-            throw new Error(data.error || 'Conversion failed');
-          }
-
-          blob = await response.blob();
-          const baseName = file.name.replace(/\.[^.]+$/, '');
-          filename = `${baseName}.${outputFormat.toLowerCase()}`;
-        }
-
+        const { blob, filename } = await convertFileForDownload(file.file, outputFormat);
         results.push({ blob, filename });
         setFiles(prev =>
           prev.map(f =>

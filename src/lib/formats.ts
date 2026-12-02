@@ -22,7 +22,7 @@ export function detectCategory(extension: string): string {
 export function getCompatibleOutputFormats(inputFormat: string): string[] {
   const input = inputFormat.toUpperCase();
   return allConversions
-    .filter(c => c.from === input)
+    .filter(c => c.from.toUpperCase() === input)
     .map(c => c.to);
 }
 

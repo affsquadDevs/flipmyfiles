@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import AnimatedCounter from '@/components/shared/AnimatedCounter';
 import { allConversions } from '@/config/formats.config';
+import { LIMITS } from '@/config/limits.config';
 
 const formatCount = new Set(allConversions.flatMap(({ from, to }) => [from, to])).size;
 
@@ -11,7 +12,7 @@ export default function StatsBanner() {
     { value: formatCount, suffix: '', label: t('formatsSupported') },
     { value: 100, suffix: '%', label: t('freeForever') },
     { value: 0, suffix: '', label: t('signupsRequired') },
-    { value: 250, suffix: 'MB', label: t('maxFileSize') },
+    { value: LIMITS.maxBrowserFileSize / (1024 * 1024), suffix: ' MB', label: t('maxFileSize') },
   ];
 
   return (
