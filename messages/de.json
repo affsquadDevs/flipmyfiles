@@ -9,7 +9,7 @@
     "closeMenu": "Menü schließen"
   },
   "footer": {
-    "description": "Kostenloser Online-Dateikonverter mit Unterstützung für über 100 Formate. Keine Registrierung erforderlich. Deine Dateien werden sicher verarbeitet und niemals gespeichert.",
+    "description": "Kostenloser Online-Dateikonverter. Keine Registrierung erforderlich. Deine Dateien werden sicher verarbeitet und niemals gespeichert.",
     "links": "Links",
     "followUs": "Folge uns",
     "rights": "Alle Rechte vorbehalten.",
@@ -23,7 +23,8 @@
     "termsOfService": "Nutzungsbedingungen"
   },
   "home": {
-    "badge": "100% kostenlos · Keine Registrierung · 100+ Formate",
+    "metaTitle": "Kostenloser Online-Dateikonverter",
+    "badge": "100% kostenlos · Keine Registrierung",
     "hero": {
       "title": "Konvertiere jede Datei,",
       "titleHighlight": "sofort",
@@ -93,7 +94,7 @@
       "noSignup": "Keine Registrierung",
       "maxSize": "Max. 250 MB"
     },
-    "online": "Online",
+    "howToConvertOnline": "So konvertierst du {from} online in {to}",
     "freeSecure": "Kostenlos, schnell und ohne Konto."
   },
   "howItWorks": {
@@ -102,7 +103,7 @@
     "step1": {
       "label": "Schritt 1",
       "title": "Datei hochladen",
-      "description": "Ziehe deine Datei per Drag & Drop herein oder klicke zum Durchsuchen. Wir unterstützen über 100 Dateiformate."
+      "description": "Ziehe deine Datei hierher oder klicke, um sie auszuwählen."
     },
     "step2": {
       "label": "Schritt 2",
@@ -159,9 +160,9 @@
   },
   "tools": {
     "badge": "Kostenlos · Kein Konto · Sofortige Ergebnisse",
-    "title": "Alle",
-    "titleHighlight": "Konverter",
-    "subtitle": "Entdecke über 100 Dateiformat-Konverter für Bilder, Video, Audio, Dokumente und Archive. Wähle ein Tool und konvertiere deine Datei in Sekunden.",
+    "title": "Alle Tools",
+    "titleHighlight": "zur Dateikonvertierung",
+    "subtitle": "Konvertiere Bilder, Videos, Audio, Dokumente, E-Books und Archive kostenlos online. Kein Konto nötig.",
     "allCategory": "Alle",
     "searchPlaceholder": "Konvertierungen suchen…",
     "noResults": "Keine Konverter in dieser Kategorie.",
@@ -181,6 +182,22 @@
       "archives": "Archive"
     },
     "categoryPage": {
+      "titles": {
+        "image": "Bildkonverter",
+        "video": "Videokonverter",
+        "audio": "Audiokonverter",
+        "document": "Dokumentkonverter",
+        "ebook": "E-Book-Konverter",
+        "archive": "Archivkonverter"
+      },
+      "descriptions": {
+        "image": "Konvertiere Bilder kostenlos online. Hier findest du Konverter für JPG, PNG, WebP, HEIC, AVIF, SVG und weitere Bildformate.",
+        "video": "Wandle MOV, AVI oder MKV in MP4 um, erstelle GIFs aus MP4-Videos oder extrahiere den Ton. Die Konvertierung läuft im Browser.",
+        "audio": "Konvertiere WAV, FLAC, OGG und weitere Audioformate. Wähle ein Zielformat wie MP3 oder WAV und wandle die Datei im Browser um.",
+        "document": "Konvertiere Word-Dokumente in PDF oder TXT und wechsle zwischen CSV und XLSX. Kostenlose Tools für Dokumente und Tabellen.",
+        "ebook": "Wandle EPUB-E-Books zum einfachen Teilen in PDF um oder extrahiere den Text als TXT-Datei. Kein Konto nötig.",
+        "archive": "Konvertiere Archive kostenlos online zwischen ZIP, TAR und GZ. Wähle das Ausgangsformat und das gewünschte Zielformat."
+      },
       "converters": "Konverter",
       "noConversions": "In dieser Kategorie sind noch keine Konvertierungen verfügbar. Schau bald wieder vorbei!"
     },

@@ -9,7 +9,7 @@
     "closeMenu": "Fermer le menu"
   },
   "footer": {
-    "description": "Convertisseur de fichiers en ligne gratuit prenant en charge plus de 100 formats. Sans inscription. Vos fichiers sont traités en toute sécurité et ne sont jamais stockés.",
+    "description": "Convertisseur de fichiers en ligne gratuit. Sans inscription. Vos fichiers sont traités en toute sécurité et ne sont jamais stockés.",
     "links": "Liens",
     "followUs": "Suivez-nous",
     "rights": "Tous droits réservés.",
@@ -23,7 +23,8 @@
     "termsOfService": "Conditions d'utilisation"
   },
   "home": {
-    "badge": "100% Gratuit · Sans inscription · 100+ formats",
+    "metaTitle": "Convertisseur de fichiers en ligne gratuit",
+    "badge": "100% Gratuit · Sans inscription",
     "hero": {
       "title": "Convertissez n'importe quel fichier,",
       "titleHighlight": "instantanément",
@@ -93,7 +94,7 @@
       "noSignup": "Sans inscription",
       "maxSize": "Max. 250 Mo"
     },
-    "online": "En ligne",
+    "howToConvertOnline": "Comment convertir {from} en {to} en ligne",
     "freeSecure": "Gratuit, rapide et sans compte."
   },
   "howItWorks": {
@@ -102,7 +103,7 @@
     "step1": {
       "label": "Étape 1",
       "title": "Téléversez votre fichier",
-      "description": "Glissez-déposez votre fichier ou cliquez pour parcourir. Nous prenons en charge plus de 100 formats de fichiers."
+      "description": "Glissez-déposez votre fichier ou cliquez pour le sélectionner."
     },
     "step2": {
       "label": "Étape 2",
@@ -159,9 +160,9 @@
   },
   "tools": {
     "badge": "Gratuit · Sans compte · Résultats instantanés",
-    "title": "Tous les",
-    "titleHighlight": "convertisseurs",
-    "subtitle": "Parcourez plus de 100 convertisseurs de formats de fichiers pour les images, vidéos, audios, documents et archives. Choisissez un outil et convertissez votre fichier en quelques secondes.",
+    "title": "Tous les outils",
+    "titleHighlight": "de conversion de fichiers",
+    "subtitle": "Convertissez gratuitement en ligne vos images, vidéos, fichiers audio, documents, livres numériques et archives. Sans compte.",
     "allCategory": "Tous",
     "searchPlaceholder": "Rechercher des conversions…",
     "noResults": "Aucun convertisseur dans cette catégorie.",
@@ -181,6 +182,22 @@
       "archives": "Archives"
     },
     "categoryPage": {
+      "titles": {
+        "image": "Convertisseurs d’images",
+        "video": "Convertisseurs vidéo",
+        "audio": "Convertisseurs audio",
+        "document": "Convertisseurs de documents",
+        "ebook": "Convertisseurs de livres numériques",
+        "archive": "Convertisseurs d’archives"
+      },
+      "descriptions": {
+        "image": "Convertissez vos images gratuitement en ligne. Trouvez des outils pour les formats JPG, PNG, WebP, HEIC, AVIF, SVG et plus encore.",
+        "video": "Convertissez MOV, AVI ou MKV en MP4, créez un GIF à partir d’une vidéo MP4 ou extrayez le son. Tout se passe dans votre navigateur.",
+        "audio": "Convertissez vos fichiers WAV, FLAC, OGG et autres formats audio. Choisissez un format de sortie, comme MP3 ou WAV, dans votre navigateur.",
+        "document": "Convertissez des documents Word en PDF ou TXT et passez de CSV à XLSX ou inversement. Outils gratuits pour documents et feuilles de calcul.",
+        "ebook": "Convertissez vos livres EPUB en PDF pour les partager facilement ou exportez le texte dans un fichier TXT. Sans compte.",
+        "archive": "Convertissez vos archives entre ZIP, TAR et GZ gratuitement en ligne. Sélectionnez les formats d’origine et de destination."
+      },
       "converters": "Convertisseurs",
       "noConversions": "Aucune conversion disponible dans cette catégorie pour l'instant. Revenez bientôt !"
     },

@@ -9,7 +9,7 @@
     "closeMenu": "Cerrar menú"
   },
   "footer": {
-    "description": "Convertidor de archivos online gratuito que admite más de 100 formatos. Sin registro. Tus archivos se procesan de forma segura y nunca se almacenan.",
+    "description": "Convertidor de archivos online gratuito. Sin registro. Tus archivos se procesan de forma segura y nunca se almacenan.",
     "links": "Enlaces",
     "followUs": "Síguenos",
     "rights": "Todos los derechos reservados.",
@@ -23,7 +23,8 @@
     "termsOfService": "Términos de servicio"
   },
   "home": {
-    "badge": "100% gratis · Sin registro · Más de 100 formatos",
+    "metaTitle": "Convertidor de archivos online gratis",
+    "badge": "100% gratis · Sin registro",
     "hero": {
       "title": "Convierte cualquier archivo,",
       "titleHighlight": "al instante",
@@ -93,7 +94,7 @@
       "noSignup": "Sin registro",
       "maxSize": "Máx. 250 MB"
     },
-    "online": "Online",
+    "howToConvertOnline": "Cómo convertir {from} a {to} en línea",
     "freeSecure": "Gratis, rápido y sin cuenta."
   },
   "howItWorks": {
@@ -102,7 +103,7 @@
     "step1": {
       "label": "Paso 1",
       "title": "Sube tu archivo",
-      "description": "Arrastra y suelta tu archivo o haz clic para explorar. Admitimos más de 100 formatos de archivo."
+      "description": "Arrastra y suelta tu archivo o haz clic para seleccionarlo."
     },
     "step2": {
       "label": "Paso 2",
@@ -159,9 +160,9 @@
   },
   "tools": {
     "badge": "Gratis · Sin cuenta · Resultados instantáneos",
-    "title": "Todas las",
-    "titleHighlight": "herramientas",
-    "subtitle": "Explora más de 100 conversores de formatos de archivo para imágenes, vídeo, audio, documentos y archivos comprimidos. Elige una herramienta y convierte tu archivo en segundos.",
+    "title": "Todas las herramientas",
+    "titleHighlight": "de conversión de archivos",
+    "subtitle": "Convierte imágenes, vídeos, audio, documentos, libros electrónicos y archivos comprimidos gratis online. Sin crear una cuenta.",
     "allCategory": "Todos",
     "searchPlaceholder": "Buscar conversiones…",
     "noResults": "No hay conversores en esta categoría.",
@@ -181,6 +182,22 @@
       "archives": "Archivos comprimidos"
     },
     "categoryPage": {
+      "titles": {
+        "image": "Conversores de imágenes",
+        "video": "Conversores de vídeo",
+        "audio": "Conversores de audio",
+        "document": "Conversores de documentos",
+        "ebook": "Conversores de libros electrónicos",
+        "archive": "Conversores de archivos comprimidos"
+      },
+      "descriptions": {
+        "image": "Convierte imágenes gratis online. Encuentra conversores para JPG, PNG, WebP, HEIC, AVIF, SVG y otros formatos de imagen.",
+        "video": "Convierte MOV, AVI o MKV a MP4, crea GIF a partir de vídeos MP4 o extrae el audio. La conversión se realiza en tu navegador.",
+        "audio": "Convierte WAV, FLAC, OGG y otros formatos de audio. Elige un formato de salida como MP3 o WAV y convierte el archivo en tu navegador.",
+        "document": "Convierte documentos Word a PDF o TXT, o cambia entre CSV y XLSX. Herramientas gratuitas para documentos y hojas de cálculo.",
+        "ebook": "Convierte libros EPUB a PDF para compartirlos fácilmente o extrae su contenido a un archivo TXT. Sin crear una cuenta.",
+        "archive": "Convierte archivos entre ZIP, TAR y GZ gratis online. Elige el formato de origen y el de destino para empezar."
+      },
       "converters": "Conversores",
       "noConversions": "No hay conversiones disponibles en esta categoría todavía. ¡Vuelve pronto!"
     },

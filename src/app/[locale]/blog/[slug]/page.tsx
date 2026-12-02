@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { useTranslations, useLocale } from 'next-intl';
@@ -10,7 +9,10 @@ import RelatedPosts from '@/components/blog/RelatedPosts';
 import ReadingProgressBar from '@/components/ui/ReadingProgressBar';
 import FaqAccordion from '@/components/blog/FaqAccordion';
 import { routing } from '@/i18n/routing';
-import { SITE_URL, buildAlternates, localeUrl, toBcp47, clampMeta } from '@/lib/seo';
+import { Link } from '@/i18n/navigation';
+import { SITE_URL, OG_IMAGE, buildAlternates, localeUrl, toBcp47, clampMeta } from '@/lib/seo';
+
+export const dynamicParams = false;
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
@@ -28,30 +30,31 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return { title: 'Not Found' };
 
   const path = `/blog/${post.slug}`;
+  const title = post.metaTitle ?? `${post.title} — FlipMyFiles`;
   const description = clampMeta(post.metaDescription ?? post.excerpt);
 
   return {
-    title: post.metaTitle ?? `${post.title} — FlipMyFiles`,
+    title,
     description,
     keywords: post.keywords,
     alternates: buildAlternates(locale, path),
     openGraph: {
       type: 'article',
       siteName: 'FlipMyFiles',
-      title: post.metaTitle ?? post.title,
+      title,
       description,
       url: localeUrl(locale, path),
       publishedTime: post.date,
       modifiedTime: post.dateModified ?? post.date,
       tags: post.keywords,
-      ...(post.coverImage && {
-        images: [{
-          url: `https://flipmyfiles.com${post.coverImage}`,
+      images: post.coverImage
+        ? [{
+          url: `${SITE_URL}${post.coverImage}`,
           width: 1536,
           height: 1024,
           alt: post.coverImageAlt ?? post.title,
-        }],
-      }),
+        }]
+        : [OG_IMAGE],
     },
   };
 }
@@ -61,13 +64,16 @@ function parseInline(text: string) {
   const parts: React.ReactNode[] = [];
   let last = 0;
   let match: RegExpExecArray | null;
-  let i = 0;
   while ((match = linkRegex.exec(text)) !== null) {
     if (match.index > last) parts.push(text.slice(last, match.index));
+    const [, label, href] = match;
+    // Articles store links to this site without the locale prefix.
+    const internalPath = href.startsWith(`${SITE_URL}/`) ? href.slice(SITE_URL.length) : href;
+    const className = 'text-primary underline underline-offset-2 hover:text-primary-dark';
     parts.push(
-      <Link key={i++} href={match[2]} className="text-primary underline underline-offset-2 hover:text-primary-dark">
-        {match[1]}
-      </Link>
+      internalPath.startsWith('/') && !internalPath.startsWith('//')
+        ? <Link key={match.index} href={internalPath} className={className}>{label}</Link>
+        : <a key={match.index} href={href} className={className}>{label}</a>
     );
     last = match.index + match[0].length;
   }
@@ -205,7 +211,10 @@ function BlogContent({ post, related }: { post: BlogPost; related: BlogPost[] })
   // post so the structured data matches the translated, locale-prefixed page.
   const coverUrl = post.coverImage ? `${SITE_URL}${post.coverImage}` : undefined;
   const articleUrl = localeUrl(locale, `/blog/${post.slug}`);
-  const schemas = (post.schemas ?? []).map((schema) => {
+  const visibleSchemas = (post.schemas ?? []).filter(
+    schema => schema['@type'] !== 'FAQPage' || faqs.length > 0,
+  );
+  const schemas = visibleSchemas.map((schema) => {
     const s = schema as Record<string, unknown>;
     switch (s['@type']) {
       case 'BlogPosting':
@@ -232,17 +241,16 @@ function BlogContent({ post, related }: { post: BlogPost; related: BlogPost[] })
           ],
         };
       case 'FAQPage':
-        return faqs.length > 0
-          ? {
-              ...s,
-              inLanguage: toBcp47(locale),
-              mainEntity: faqs.map((f) => ({
-                '@type': 'Question',
-                name: f.q,
-                acceptedAnswer: { '@type': 'Answer', text: f.a },
-              })),
-            }
-          : s;
+        return {
+          ...s,
+          '@id': `${articleUrl}#faq`,
+          inLanguage: toBcp47(locale),
+          mainEntity: faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        };
       default:
         return schema;
     }
@@ -254,7 +262,7 @@ function BlogContent({ post, related }: { post: BlogPost; related: BlogPost[] })
         <script
           key={i}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
         />
       ))}
       <ReadingProgressBar slug={post.slug} />
@@ -286,9 +294,9 @@ function BlogContent({ post, related }: { post: BlogPost; related: BlogPost[] })
               {post.category}
             </span>
             <span className="text-xs text-gray-500">{post.readTime}</span>
-            <span className="text-xs text-gray-500">
-              {new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-            </span>
+            <time dateTime={post.date} className="text-xs text-gray-500">
+              {new Date(post.date).toLocaleDateString(toBcp47(locale), { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
+            </time>
           </div>
 
           <h1 className="mt-4 text-3xl font-bold text-white sm:text-4xl lg:text-5xl">

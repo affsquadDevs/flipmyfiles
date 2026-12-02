@@ -9,7 +9,7 @@
     "closeMenu": "Zavřít menu"
   },
   "footer": {
-    "description": "Bezplatný online konvertor souborů s podporou více než 100 formátů. Registrace není nutná. Vaše soubory jsou zpracovávány bezpečně a nikdy nejsou ukládány.",
+    "description": "Bezplatný online konvertor souborů. Registrace není nutná. Vaše soubory jsou zpracovávány bezpečně a nikdy nejsou ukládány.",
     "links": "Odkazy",
     "followUs": "Sledujte nás",
     "rights": "Všechna práva vyhrazena.",
@@ -23,7 +23,8 @@
     "termsOfService": "Podmínky použití"
   },
   "home": {
-    "badge": "100% Zdarma · Bez registrace · 100+ formátů",
+    "metaTitle": "Bezplatný online konvertor souborů",
+    "badge": "100% Zdarma · Bez registrace",
     "hero": {
       "title": "Převeďte jakýkoli soubor,",
       "titleHighlight": "okamžitě",
@@ -93,7 +94,7 @@
       "noSignup": "Bez registrace",
       "maxSize": "Max. 250 MB"
     },
-    "online": "Online",
+    "howToConvertOnline": "Jak převést {from} na {to} online",
     "freeSecure": "Zdarma, rychle a bez účtu."
   },
   "howItWorks": {
@@ -102,7 +103,7 @@
     "step1": {
       "label": "Krok 1",
       "title": "Nahrajte soubor",
-      "description": "Přetáhněte soubor nebo klikněte pro procházení. Podporujeme více než 100 formátů souborů."
+      "description": "Přetáhněte soubor nebo klikněte a vyberte jej."
     },
     "step2": {
       "label": "Krok 2",
@@ -159,9 +160,9 @@
   },
   "tools": {
     "badge": "Zdarma · Bez účtu · Okamžité výsledky",
-    "title": "Všechny",
-    "titleHighlight": "nástroje pro převod",
-    "subtitle": "Procházejte více než 100 konvertorů formátů souborů pro obrázky, video, audio, dokumenty a archivy. Vyberte nástroj a převeďte soubor během několika sekund.",
+    "title": "Všechny nástroje",
+    "titleHighlight": "pro převod souborů",
+    "subtitle": "Převádějte obrázky, videa, zvuk, dokumenty, e-knihy a archivy zdarma online. Bez registrace.",
     "allCategory": "Vše",
     "searchPlaceholder": "Hledat převody…",
     "noResults": "V této kategorii nejsou žádné konvertory.",
@@ -181,6 +182,22 @@
       "archives": "Archivy"
     },
     "categoryPage": {
+      "titles": {
+        "image": "Konvertory obrázků",
+        "video": "Konvertory videa",
+        "audio": "Konvertory zvuku",
+        "document": "Konvertory dokumentů",
+        "ebook": "Konvertory e-knih",
+        "archive": "Konvertory archivů"
+      },
+      "descriptions": {
+        "image": "Převádějte obrázky zdarma online. Najdete tu konvertory pro JPG, PNG, WebP, HEIC, AVIF, SVG a další obrazové formáty.",
+        "video": "Převeďte MOV, AVI nebo MKV na MP4, vytvořte GIF z videa MP4 nebo extrahujte zvuk. Převod probíhá v prohlížeči.",
+        "audio": "Převádějte WAV, FLAC, OGG a další zvukové formáty. Vyberte výstupní formát, například MP3 nebo WAV, a převeďte soubor v prohlížeči.",
+        "document": "Převádějte dokumenty Word na PDF nebo TXT a soubory CSV na XLSX či naopak. Nástroje pro dokumenty a tabulky jsou zdarma.",
+        "ebook": "Převeďte e-knihu EPUB na PDF pro snadné sdílení nebo uložte text do souboru TXT. Bez registrace.",
+        "archive": "Převádějte archivy mezi ZIP, TAR a GZ zdarma online. Vyberte vstupní a výstupní formát a začněte."
+      },
       "converters": "Konvertory",
       "noConversions": "V této kategorii zatím nejsou žádné převody. Brzy se vrátí!"
     },

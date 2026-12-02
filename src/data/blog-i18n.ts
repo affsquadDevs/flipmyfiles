@@ -41,8 +41,8 @@ export async function getBlogPostsForLocale(locale: string): Promise<BlogPost[]>
       title: t.title ?? post.title,
       excerpt: t.excerpt ?? post.excerpt,
       content: t.content ?? post.content,
-      ...(t.metaTitle && { metaTitle: t.metaTitle }),
-      ...(t.metaDescription && { metaDescription: t.metaDescription }),
+      metaTitle: t.metaTitle ?? (t.title ? undefined : post.metaTitle),
+      metaDescription: t.metaDescription ?? (t.excerpt ? undefined : post.metaDescription),
     };
   });
 }

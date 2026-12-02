@@ -1,4 +1,5 @@
-import { setRequestLocale } from 'next-intl/server';
+import type { Metadata } from 'next';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
 import HomeHero from '@/components/pages/HomeHero';
 import PopularConversions from '@/components/pages/PopularConversions';
@@ -7,11 +8,34 @@ import SupportedFormats from '@/components/pages/SupportedFormats';
 import SecuritySection from '@/components/pages/SecuritySection';
 import HomeFAQ from '@/components/pages/HomeFAQ';
 import StatsBanner from '@/components/pages/StatsBanner';
-import { Link } from '@/i18n/navigation';
 import HomeProjectSpotlight from '@/components/pages/HomeProjectSpotlight';
+import { routing } from '@/i18n/routing';
+import { buildAlternates, localeUrl, OG_IMAGE, SITE_URL, toBcp47 } from '@/lib/seo';
 
 interface Props {
   params: Promise<{ locale: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'home' });
+  const title = `${t('metaTitle')} — FlipMyFiles`;
+  const description = t('hero.subtitle');
+
+  return {
+    title,
+    description,
+    alternates: buildAlternates(locale),
+    openGraph: {
+      title,
+      description,
+      url: localeUrl(locale),
+      siteName: 'FlipMyFiles',
+      type: 'website',
+      locale: toBcp47(locale),
+      images: [OG_IMAGE],
+    },
+  };
 }
 
 function HomeContent() {
@@ -56,5 +80,23 @@ function HomeContent() {
 export default async function Home({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <HomeContent />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            '@id': `${SITE_URL}/#website`,
+            url: `${SITE_URL}/`,
+            name: 'FlipMyFiles',
+            inLanguage: routing.locales.map(toBcp47),
+            publisher: { '@id': `${SITE_URL}/#organization` },
+          }),
+        }}
+      />
+      <HomeContent />
+    </>
+  );
 }

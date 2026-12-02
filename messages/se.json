@@ -9,7 +9,7 @@
     "closeMenu": "Stäng meny"
   },
   "footer": {
-    "description": "Gratis filkonverterare online med stöd för över 100 format. Ingen registrering krävs. Dina filer bearbetas säkert och lagras aldrig.",
+    "description": "Gratis filkonverterare online. Ingen registrering krävs. Dina filer bearbetas säkert och lagras aldrig.",
     "links": "Länkar",
     "followUs": "Följ oss",
     "rights": "Alla rättigheter förbehållna.",
@@ -23,7 +23,8 @@
     "termsOfService": "Användarvillkor"
   },
   "home": {
-    "badge": "100% Gratis · Ingen registrering · 100+ format",
+    "metaTitle": "Gratis filkonverterare online",
+    "badge": "100% Gratis · Ingen registrering",
     "hero": {
       "title": "Konvertera vilken fil som helst,",
       "titleHighlight": "direkt",
@@ -93,7 +94,7 @@
       "noSignup": "Ingen registrering",
       "maxSize": "Max 250 MB"
     },
-    "online": "Online",
+    "howToConvertOnline": "Så konverterar du {from} till {to} online",
     "freeSecure": "Gratis, snabbt och utan konto."
   },
   "howItWorks": {
@@ -102,7 +103,7 @@
     "step1": {
       "label": "Steg 1",
       "title": "Ladda upp din fil",
-      "description": "Dra och släpp din fil eller klicka för att bläddra. Vi stöder över 100 filformat."
+      "description": "Dra och släpp din fil eller klicka för att välja den."
     },
     "step2": {
       "label": "Steg 2",
@@ -159,9 +160,9 @@
   },
   "tools": {
     "badge": "Gratis · Inget konto · Omedelbara resultat",
-    "title": "Alla",
-    "titleHighlight": "konverteringsverktyg",
-    "subtitle": "Bläddra bland över 100 filformatskonverterare för bilder, video, ljud, dokument och arkiv. Välj ett verktyg och konvertera din fil på några sekunder.",
+    "title": "Alla verktyg",
+    "titleHighlight": "för filkonvertering",
+    "subtitle": "Konvertera bilder, videor, ljudfiler, dokument, e-böcker och arkiv gratis online. Inget konto behövs.",
     "allCategory": "Alla",
     "searchPlaceholder": "Sök konverteringar…",
     "noResults": "Inga konverterare i den här kategorin.",
@@ -181,6 +182,22 @@
       "archives": "Arkiv"
     },
     "categoryPage": {
+      "titles": {
+        "image": "Bildkonverterare",
+        "video": "Videokonverterare",
+        "audio": "Ljudkonverterare",
+        "document": "Dokumentkonverterare",
+        "ebook": "E-bokskonverterare",
+        "archive": "Arkivkonverterare"
+      },
+      "descriptions": {
+        "image": "Konvertera bilder gratis online. Hitta verktyg för JPG, PNG, WebP, HEIC, AVIF, SVG och andra bildformat.",
+        "video": "Konvertera MOV, AVI eller MKV till MP4, skapa GIF-filer från MP4-videor eller extrahera ljudet. Allt sker i webbläsaren.",
+        "audio": "Konvertera WAV, FLAC, OGG och andra ljudformat. Välj ett utdataformat som MP3 eller WAV och konvertera direkt i webbläsaren.",
+        "document": "Konvertera Word-dokument till PDF eller TXT och växla mellan CSV och XLSX. Gratis verktyg för dokument och kalkylblad.",
+        "ebook": "Konvertera EPUB-böcker till PDF för att dela dem enkelt, eller spara texten i en TXT-fil. Inget konto behövs.",
+        "archive": "Konvertera arkiv mellan ZIP, TAR och GZ gratis online. Välj källformat och målformat för att komma igång."
+      },
       "converters": "Konverterare",
       "noConversions": "Inga konverteringar tillgängliga i den här kategorin ännu. Kom tillbaka snart!"
     },

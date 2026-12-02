@@ -3,10 +3,12 @@ import { notFound } from 'next/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { categories, getConversionsByCategory } from '@/config/formats.config';
+import { categories, getConversionsByCategory, type FormatCategory } from '@/config/formats.config';
 import { ConversionAppIcon } from '@/components/shared/ConversionAppIcon';
 import { routing } from '@/i18n/routing';
-import { buildAlternates, localeUrl, OG_IMAGE, clampMeta } from '@/lib/seo';
+import { buildAlternates, localeUrl, OG_IMAGE } from '@/lib/seo';
+
+export const dynamicParams = false;
 
 interface Props {
   params: Promise<{ locale: string; category: string }>;
@@ -23,22 +25,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cat = categories.find(c => c.id === category);
   if (!cat) return { title: 'Not Found' };
 
-  // English keeps its existing copy; other locales use the already-translated
-  // category name + "Converters" label + the free/no-account badge.
-  let title: string;
-  let description: string;
-  if (locale === routing.defaultLocale) {
-    title = `${cat.name} Conversion Tools — FlipMyFiles`;
-    description = `${cat.description} with FlipMyFiles. Free online ${cat.name.toLowerCase()} converter — fast, secure, no signup and no software to install.`;
-  } else {
-    const t = await getTranslations({ locale, namespace: 'tools' });
-    const name = t(`categoryNames.${category}`);
-    const converters = t('categoryPage.converters');
-    title = `${name} ${converters} — FlipMyFiles`;
-    // Pad with the (already-translated) tools subtitle so it isn't too short.
-    description = `${name} ${converters}. ${t('subtitle')}`;
-  }
-  description = clampMeta(description);
+  const t = await getTranslations({ locale, namespace: 'tools' });
+  const title = `${t(`categoryPage.titles.${category}`)} — FlipMyFiles`;
+  const description = t(`categoryPage.descriptions.${category}`);
   const path = `/tools/${category}`;
 
   return {
@@ -57,15 +46,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 interface ContentProps {
-  category: string;
+  category: FormatCategory;
 }
 
 function CategoryContent({ category }: ContentProps) {
   const t = useTranslations('tools');
-  const cat = categories.find(c => c.id === category);
-  if (!cat) return null;
+  const tConv = useTranslations('converter');
 
-  const conversions = getConversionsByCategory(category);
+  const conversions = getConversionsByCategory(category.id);
 
   return (
     <div>
@@ -82,22 +70,19 @@ function CategoryContent({ category }: ContentProps) {
         />
         <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <nav className="mb-6 flex justify-center gap-2 text-sm text-gray-500">
-            <Link href="/" className="hover:text-gray-300 transition-colors">{t('categoryPage.converters')}</Link>
-            <span>/</span>
-            <Link href="/tools" className="hover:text-gray-300 transition-colors">{t('titleHighlight')}</Link>
-            <span>/</span>
-            <span className="text-gray-300">{cat.name}</span>
+            <Link href="/" className="hover:text-gray-300 transition-colors">{tConv('home')}</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/tools" className="hover:text-gray-300 transition-colors">{tConv('tools')}</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" className="text-gray-300">{t(`categoryNames.${category.id}`)}</span>
           </nav>
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-3xl backdrop-blur-sm">
-            {cat.icon}
+          <div aria-hidden="true" className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-3xl backdrop-blur-sm">
+            {category.icon}
           </div>
           <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-            {cat.name}{' '}
-            <span className="bg-gradient-to-r from-primary-light to-cta bg-clip-text text-transparent">
-              {t('categoryPage.converters')}
-            </span>
+            {t(`categoryPage.titles.${category.id}`)}
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-gray-400">{cat.description}</p>
+          <p className="mx-auto mt-4 max-w-xl text-lg text-gray-400">{t(`categoryPage.descriptions.${category.id}`)}</p>
           <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-gray-400">
             <span className="h-1.5 w-1.5 rounded-full bg-cta" />
             {t('convertersAvailable', { count: conversions.length })}
@@ -117,9 +102,9 @@ function CategoryContent({ category }: ContentProps) {
                 >
                   <ConversionAppIcon from={c.from} to={c.to} />
                   <p className="mt-3 text-sm font-bold text-gray-900">
-                    {c.from} to {c.to}
+                    {c.from} {t('to')} {c.to}
                   </p>
-                  <p className="mt-1 text-xs text-text-muted line-clamp-2">{c.description}</p>
+                  <p className="mt-1 text-xs text-text-muted line-clamp-2">{t('convertGeneric', { from: c.from, to: c.to })}</p>
                 </Link>
               ))}
             </div>
@@ -157,7 +142,7 @@ export default async function CategoryPage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <CategoryContent category={category} />
+      <CategoryContent category={cat} />
     </>
   );
 }

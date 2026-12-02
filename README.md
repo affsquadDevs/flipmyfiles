@@ -1,6 +1,6 @@
 # FlipMyFiles
 
-A free, browser-based online file converter supporting 100+ formats across images, video, audio, documents, and archives. No signup required. Files are processed securely and never stored.
+A free online file converter for images, video, audio, documents, ebooks, and archives. No signup required. Files are processed securely and never stored.
 
 **Live:** [flipmyfiles.com](https://flipmyfiles.com)
 
@@ -73,7 +73,7 @@ npm start
 | Apple Touch Icon | `public/apple-touch-icon.png` |
 | OG Image | `public/og-image.png` |
 | Logo | `public/logo.png` |
-| robots.txt | `public/robots.txt` |
+| robots.txt | Generated at `src/app/robots.ts` |
 | sitemap.xml | Generated at `src/app/sitemap.ts` |
 | ads.txt | `public/ads.txt` |
 | Manifest | `public/manifest.json` |

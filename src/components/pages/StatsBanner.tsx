@@ -1,13 +1,14 @@
-'use client';
-
 import { useTranslations } from 'next-intl';
 import AnimatedCounter from '@/components/shared/AnimatedCounter';
+import { allConversions } from '@/config/formats.config';
+
+const formatCount = new Set(allConversions.flatMap(({ from, to }) => [from, to])).size;
 
 export default function StatsBanner() {
   const t = useTranslations('stats');
 
   const stats = [
-    { value: 50, suffix: '+', label: t('formatsSupported') },
+    { value: formatCount, suffix: '', label: t('formatsSupported') },
     { value: 100, suffix: '%', label: t('freeForever') },
     { value: 0, suffix: '', label: t('signupsRequired') },
     { value: 250, suffix: 'MB', label: t('maxFileSize') },

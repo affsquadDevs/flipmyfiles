@@ -133,10 +133,9 @@ function readBlogTs(src) {
     const insertAt = src.indexOf("\n];", anchor);
     if (insertAt < 0) throw new Error("Could not locate blogPosts array close in blog-posts.ts");
     const arrText = src.slice(anchor, insertAt);
-    // Existing slugs and categories from the literal source.
-    const slugs = [...arrText.matchAll(/^\s*slug:\s*['"]([^'"]+)['"]/gm)].map((m) => m[1]);
-    const categories = [...arrText.matchAll(/^\s*category:\s*['"]([^'"]+)['"]/gm)].map((m) => m[1]);
-    return { insertAt, slugs, categories };
+    // Both hand-written and generated entries contribute existing slugs.
+    const slugs = [...arrText.matchAll(/^ {4,6}(?:slug|"slug"):\s*['"]([^'"]+)['"]/gm)].map((m) => m[1]);
+    return { insertAt, slugs };
 }
 
 // Two recent posts as a style reference. We slice the raw text of the last two
@@ -160,7 +159,7 @@ function recentSamples(src, n = 2) {
 }
 
 // ─── Prompts ──────────────────────────────────────────────────────────────────
-function generationPrompt(samples, existingSlugs, categories) {
+function generationPrompt(samples, existingSlugs) {
     return `You are a senior writer for ${BRAND}, a free online file-conversion tool (image, video, document and archive formats). Write ${COUNT} brand-new English blog post(s) for the blog.
 
 Match the EXISTING posts exactly in voice, depth, structure, length, and on-page SEO. Here are ${samples.length} real example post objects from the source file (study their tone, body length ~1300-1800 words, practical explanatory voice, lightweight markdown, in-content links to converter pages, and the FAQ section format):
@@ -290,17 +289,20 @@ function toLocaleEntry(post) {
 // ─── Main ─────────────────────────────────────────────────────────────────────
 async function main() {
     const src = await readFile(BLOG_TS, "utf8");
-    const { slugs: existingSlugs, categories } = readBlogTs(src);
+    const { slugs: existingSlugs } = readBlogTs(src);
     const samples = recentSamples(src, 2);
 
     console.log(`→ Generating ${COUNT} new English post(s) with ${MODEL}…`);
-    const generated = await claudePosts(generationPrompt(samples, existingSlugs, categories), postsTool(GEN_POST_SCHEMA));
+    const generated = await claudePosts(generationPrompt(samples, existingSlugs), postsTool(GEN_POST_SCHEMA));
 
     const today = new Date().toISOString().slice(0, 10);
     const seen = new Set(existingSlugs);
     const newPosts = [];
-    for (const p of Array.isArray(generated) ? generated : [generated]) {
-        if (!p || !p.slug || !p.content) { console.warn("  ⚠ skipping malformed post", p?.slug); continue; }
+    for (const p of generated) {
+        if (!p || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug ?? "") || typeof p.content !== "string" || !p.content.trim()) {
+            console.warn("  ⚠ skipping malformed post", p?.slug);
+            continue;
+        }
         if (seen.has(p.slug)) { console.warn(`  ⚠ duplicate slug "${p.slug}" — skipping`); continue; }
         seen.add(p.slug);
         const post = {
@@ -322,10 +324,17 @@ async function main() {
         console.log(`→ Translating to ${LOCALE_NAMES[loc]} (${loc})…`);
         const arr = await claudePosts(translationPrompt(LOCALE_NAMES[loc], newPosts), postsTool(TR_POST_SCHEMA));
         const bySlug = {};
-        newPosts.forEach((en, i) => {
-            const tr = arr.find((t) => t && t.slug === en.slug) || arr[i] || {};
-            bySlug[en.slug] = toLocaleEntry({ ...en, ...tr });
-        });
+        for (const en of newPosts) {
+            const matches = arr.filter((post) => post?.slug === en.slug);
+            const entry = matches[0] && toLocaleEntry(matches[0]);
+            if (
+                matches.length !== 1 ||
+                !Object.values(entry).every((value) => typeof value === "string" && value.trim())
+            ) {
+                throw new Error(`Incomplete or ambiguous ${loc} translation for "${en.slug}"`);
+            }
+            bySlug[en.slug] = entry;
+        }
         translations[loc] = bySlug;
     }
 
@@ -337,19 +346,27 @@ async function main() {
 
     // Write English into blog-posts.ts (append before the array close "\n];").
     const freshSrc = await readFile(BLOG_TS, "utf8");
-    const { insertAt } = readBlogTs(freshSrc);
+    const { insertAt, slugs: currentSlugs } = readBlogTs(freshSrc);
+    const duplicate = newPosts.find((post) => currentSlugs.includes(post.slug));
+    if (duplicate) throw new Error(`Blog already contains "${duplicate.slug}"`);
+    const prefix = freshSrc.slice(0, insertAt).trimEnd();
     const tsBlock = newPosts.map(toTsElement).join(",\n");
-    const newSrc = freshSrc.slice(0, insertAt) + ",\n" + tsBlock + freshSrc.slice(insertAt);
-    await writeFile(BLOG_TS, newSrc);
-    console.log(`  ✓ wrote ${newPosts.length} post(s) to src/data/blog-posts.ts`);
+    const newSrc = prefix + (prefix.endsWith(",") ? "" : ",") + "\n" + tsBlock + "," + freshSrc.slice(insertAt);
 
-    // Write translations into each src/data/blog/<locale>.json (slug-keyed map).
-    for (const loc of LOCALES) {
+    // Prepare everything before writing so an unreadable translation file
+    // cannot leave newly published English posts without their translations.
+    const localeUpdates = await Promise.all(LOCALES.map(async (loc) => {
         const file = localeFile(loc);
         const map = JSON.parse(await readFile(file, "utf8"));
         Object.assign(map, translations[loc]);
+        return { file, map };
+    }));
+
+    await writeFile(BLOG_TS, newSrc);
+    console.log(`  ✓ wrote ${newPosts.length} post(s) to src/data/blog-posts.ts`);
+    for (const { file, map } of localeUpdates) {
         await writeFile(file, JSON.stringify(map, null, 2) + "\n");
-        console.log(`  ✓ ${loc}.json now has ${Object.keys(map).length} posts`);
+        console.log(`  ✓ ${path.basename(file)} now has ${Object.keys(map).length} posts`);
     }
 
     console.log("\n✅ Done.");
