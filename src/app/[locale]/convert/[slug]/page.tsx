@@ -2,10 +2,12 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { allConversions, popularConversions, getConversionBySlug, type ConversionPair } from '@/config/formats.config';
-import { getFormatInfo } from '@/lib/content';
+import { getFormatInfo, getConversionBenefits, getDetailedFaqs, getConversionIntro } from '@/lib/content';
 import { routing } from '@/i18n/routing';
 import { buildAlternates, localeUrl, OG_IMAGE } from '@/lib/seo';
 import ConversionPageTemplate from '@/components/pages/ConversionPageTemplate';
+
+export const dynamicParams = false;
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
@@ -24,17 +26,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const { from, to } = conversion;
   const t = await getTranslations({ locale, namespace: 'converter' });
+  const onlineTitle = t('howToConvertOnline', { from, to });
 
   // English keeps its strong, unique transactional title; other locales use the
   // already-translated converter strings so the title is in the user's language.
   const title = locale === routing.defaultLocale
     ? `Convert ${from} to ${to} — Free Online Converter | FlipMyFiles`
-    : `${t('howToConvert', { from, to })} ${t('online')} | FlipMyFiles`;
+    : `${onlineTitle} | FlipMyFiles`;
 
   // Description (all locales): lead with the localized target-format definition
   // (unique per format, already translated), capped so the CTA after it stays
   // within the ~160-char SERP window across languages, then the convert CTA.
-  const cta = `${t('howToConvert', { from, to })} ${t('online')} — ${t('freeSecure')}`;
+  const cta = `${onlineTitle} — ${t('freeSecure')}`;
   // Budget the lead against the (locale-dependent) CTA so the whole description
   // stays in the ~120-158 char SERP window — long enough to avoid Bing's
   // "too short" flag, short enough to avoid truncation. Pull in additional
@@ -72,6 +75,7 @@ export default async function ConversionPage({ params }: Props) {
 
   const conversion = getConversionBySlug(slug);
   if (!conversion) notFound();
+  const { from, to } = conversion;
 
   // Interlink for crawl discovery & relevance: reverse direction first
   // (X→Y links to Y→X), then same-category, then popular cross-category fillers.
@@ -114,7 +118,15 @@ export default async function ConversionPage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <ConversionPageTemplate conversion={conversion} related={related} />
+      <ConversionPageTemplate
+        conversion={conversion}
+        related={related}
+        fromInfo={getFormatInfo(from, locale)}
+        toInfo={getFormatInfo(to, locale)}
+        intro={getConversionIntro(from, to, locale)}
+        benefits={getConversionBenefits(from, to, locale)}
+        faqs={getDetailedFaqs(from, to, locale)}
+      />
     </>
   );
 }

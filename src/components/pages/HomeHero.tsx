@@ -56,7 +56,7 @@ export default function HomeHero() {
         {/* CTA button */}
         <div className="mt-10">
           <Link
-            href="/convert"
+            href="/tools"
             className="inline-flex items-center gap-2 rounded-xl bg-primary px-10 py-4 text-base font-semibold text-white shadow-lg shadow-primary/40 transition-all hover:bg-primary-dark hover:shadow-xl active:scale-[0.98]"
           >
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

@@ -1,9 +1,17 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from 'next-intl/plugin';
+import { routing } from './src/i18n/routing';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 const nextConfig: NextConfig = {
+  turbopack: {
+    resolveAlias: {
+      // The ESM entry's dynamic worker URL fails Turbopack resolution.
+      // The prebuilt browser entry can load our public worker URL directly.
+      '@ffmpeg/ffmpeg': { browser: './node_modules/@ffmpeg/ffmpeg/dist/umd/ffmpeg.js' },
+    },
+  },
   async redirects() {
     return [
       // Root → English home
@@ -13,7 +21,8 @@ const nextConfig: NextConfig = {
       { source: '/blog/:slug([^.]+)', destination: '/en/blog/:slug',    permanent: true },
       { source: '/tools',            destination: '/en/tools',         permanent: true },
       { source: '/tools/:cat',       destination: '/en/tools/:cat',    permanent: true },
-      { source: '/convert',          destination: '/en/convert',       permanent: true },
+      { source: '/convert',          destination: '/en/tools',         permanent: true },
+      { source: `/:locale(${routing.locales.join('|')})/convert`, destination: '/:locale/tools', permanent: true },
       { source: '/convert/:slug',    destination: '/en/convert/:slug', permanent: true },
       { source: '/about',            destination: '/en/about',         permanent: true },
       { source: '/contact',          destination: '/en/contact',       permanent: true },
@@ -24,15 +33,9 @@ const nextConfig: NextConfig = {
       { source: '/terms',            destination: '/en/terms-of-service', permanent: true },
     ];
   },
-  // COEP/COOP are required for FFmpeg WASM SharedArrayBuffer support, but
-  // they block AdSense iframes from loading. Scope them to ONLY the routes
-  // that actually need SharedArrayBuffer (conversion + media tools), so the
-  // rest of the site (home, blog, about, etc.) can display ads.
   async headers() {
-    const isolationHeaders = [
-      { key: 'Cross-Origin-Embedder-Policy', value: 'credentialless' },
-      { key: 'Cross-Origin-Opener-Policy',   value: 'same-origin'    },
-    ];
+    // The bundled single-threaded FFmpeg core runs without cross-origin isolation.
+    // COEP would block third-party frames that do not opt into embedding.
     // Baseline security/trust headers applied site-wide. Deliberately NO CSP and
     // NO Permissions-Policy restriction on ad-related features (e.g. browsing-topics),
     // so Google Tag Manager and AdSense keep working.
@@ -43,12 +46,7 @@ const nextConfig: NextConfig = {
       { key: 'Referrer-Policy',           value: 'strict-origin-when-cross-origin' },
       { key: 'Permissions-Policy',        value: 'camera=(), microphone=(), geolocation=()' },
     ];
-    return [
-      { source: '/(.*)',                            headers: securityHeaders },
-      { source: '/:locale/convert/:slug*',          headers: isolationHeaders },
-      { source: '/:locale/tools/metadata-eraser',   headers: isolationHeaders },
-      { source: '/:locale/tools/video-uniqualizer', headers: isolationHeaders },
-    ];
+    return [{ source: '/(.*)', headers: securityHeaders }];
   },
   // Externalize packages that have optional deps not available in browser/Vercel
   serverExternalPackages: ['archiver', 'unzipper'],

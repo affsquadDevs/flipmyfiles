@@ -13,15 +13,20 @@ import ConversionError from '@/components/conversion/ConversionError';
 import FAQAccordion from '@/components/pages/FAQAccordion';
 import RelatedConversions from '@/components/pages/RelatedConversions';
 import type { ConversionPair } from '@/config/formats.config';
-import { getFormatInfo, getConversionBenefits, getDetailedFaqs, getConversionIntro } from '@/lib/content';
+import type { getFormatInfo, getDetailedFaqs } from '@/lib/content';
 import { localeUrl, toBcp47 } from '@/lib/seo';
 
 interface Props {
   conversion: ConversionPair;
   related: ConversionPair[];
+  fromInfo: ReturnType<typeof getFormatInfo>;
+  toInfo: ReturnType<typeof getFormatInfo>;
+  intro: string;
+  benefits: string[];
+  faqs: ReturnType<typeof getDetailedFaqs>;
 }
 
-export default function ConversionPageTemplate({ conversion, related }: Props) {
+export default function ConversionPageTemplate({ conversion, related, fromInfo, toInfo, intro, benefits, faqs }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const t = useTranslations('converter');
   const locale = useLocale();
@@ -63,11 +68,7 @@ export default function ConversionPageTemplate({ conversion, related }: Props) {
     if (inputRef.current) inputRef.current.value = '';
   };
 
-  const fromInfo = getFormatInfo(conversion.from, locale);
-  const toInfo = getFormatInfo(conversion.to, locale);
-  const intro = getConversionIntro(conversion.from, conversion.to, locale);
-  const benefits = getConversionBenefits(conversion.from, conversion.to, locale);
-  const faqs = getDetailedFaqs(conversion.from, conversion.to, locale);
+  const onlineTitle = t('howToConvertOnline', { from: conversion.from, to: conversion.to });
 
   const isClientSide = ['MP4', 'AVI', 'MOV', 'MKV', 'WEBM', 'FLV', 'WMV', 'MP3', 'WAV', 'OGG', 'FLAC', 'AAC', 'WMA', 'M4A'].includes(conversion.from.toUpperCase()) ||
     ['MP4', 'AVI', 'MOV', 'MKV', 'WEBM', 'FLV', 'WMV', 'MP3', 'WAV', 'OGG', 'FLAC', 'AAC', 'WMA', 'M4A', 'GIF'].includes(conversion.to.toUpperCase());
@@ -114,7 +115,7 @@ export default function ConversionPageTemplate({ conversion, related }: Props) {
           </div>
 
           <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
-            {t('howToConvert', { from: conversion.from, to: conversion.to })} {t('online')}
+            {onlineTitle}
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-base text-gray-400">
             {conversion.description}. {t('freeSecure')}
@@ -385,7 +386,7 @@ export default function ConversionPageTemplate({ conversion, related }: Props) {
       {(() => {
         const lang = toBcp47(locale);
         const url = localeUrl(locale, `/convert/${conversion.slug}`);
-        const shortDesc = `${t('howToConvert', { from: conversion.from, to: conversion.to })} ${t('online')}. ${t('freeSecure')}`;
+        const shortDesc = `${onlineTitle}. ${t('freeSecure')}`;
         return (
           <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({

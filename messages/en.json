@@ -9,7 +9,7 @@
     "closeMenu": "Close menu"
   },
   "footer": {
-    "description": "Free online file converter supporting 100+ formats. No signup required. Your files are processed securely and never stored.",
+    "description": "Free online file converter. No signup required. Your files are processed securely and never stored.",
     "links": "Links",
     "followUs": "Follow Us",
     "rights": "All rights reserved.",
@@ -23,7 +23,8 @@
     "termsOfService": "Terms of Service"
   },
   "home": {
-    "badge": "100% Free · No Signup Required · 100+ Formats",
+    "metaTitle": "Free Online File Converter",
+    "badge": "100% Free · No Signup Required",
     "hero": {
       "title": "Convert Any File,",
       "titleHighlight": "Instantly",
@@ -93,7 +94,7 @@
       "noSignup": "No Signup",
       "maxSize": "Max 250 MB"
     },
-    "online": "Online",
+    "howToConvertOnline": "How to Convert {from} to {to} Online",
     "freeSecure": "Free, fast, and no account required."
   },
   "howItWorks": {
@@ -102,7 +103,7 @@
     "step1": {
       "label": "Step 1",
       "title": "Upload Your File",
-      "description": "Drag and drop your file or click to browse. We support 100+ file formats."
+      "description": "Drag and drop your file or click to browse."
     },
     "step2": {
       "label": "Step 2",
@@ -159,9 +160,9 @@
   },
   "tools": {
     "badge": "Free · No account needed · Instant results",
-    "title": "All Conversion",
+    "title": "All File Conversion",
     "titleHighlight": "Tools",
-    "subtitle": "Browse 100+ file format converters across images, video, audio, documents, and archives. Pick a tool and convert your file in seconds.",
+    "subtitle": "Convert images, video, audio, documents, ebooks, and archives online for free. No account needed.",
     "allCategory": "All",
     "searchPlaceholder": "Search conversions…",
     "noResults": "No converters in this category.",
@@ -181,6 +182,22 @@
       "archives": "Archives"
     },
     "categoryPage": {
+      "titles": {
+        "image": "Image Converters",
+        "video": "Video Converters",
+        "audio": "Audio Converters",
+        "document": "Document Converters",
+        "ebook": "Ebook Converters",
+        "archive": "Archive Converters"
+      },
+      "descriptions": {
+        "image": "Convert images online for free. Find converters for JPG, PNG, WebP, HEIC, AVIF, SVG, and other image formats.",
+        "video": "Convert MOV, AVI, or MKV to MP4, turn MP4 videos into GIFs, or extract audio. Video conversions run in your browser.",
+        "audio": "Convert WAV, FLAC, OGG, and other audio formats online. Choose an output format such as MP3 or WAV and convert in your browser.",
+        "document": "Convert Word documents to PDF or TXT, or switch between CSV and Excel. Use free online tools for documents and spreadsheets.",
+        "ebook": "Convert EPUB ebooks to PDF for easier sharing, or extract the text as a TXT file. No account needed.",
+        "archive": "Convert between ZIP, TAR, and GZ with free online archive tools. Choose your input and output formats to get started."
+      },
       "converters": "Converters",
       "noConversions": "No conversions available in this category yet. Check back soon!"
     },

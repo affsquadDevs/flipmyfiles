@@ -1,7 +1,10 @@
 import { Metadata } from 'next';
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
 import { buildAlternates, localeUrl, OG_IMAGE } from '@/lib/seo';
+import { Link } from '@/i18n/navigation';
+import { allConversions, categories } from '@/config/formats.config';
+import { LIMITS } from '@/config/limits.config';
 import ToolsGrid from '@/components/pages/ToolsGrid';
 
 interface Props {
@@ -10,8 +13,9 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const title = 'All File Conversion Tools — FlipMyFiles';
-  const description = 'Browse all available file conversion tools. Convert images, videos, audio, and documents between 100+ formats for free.';
+  const t = await getTranslations({ locale, namespace: 'tools' });
+  const title = `${t('title')} ${t('titleHighlight')} — FlipMyFiles`;
+  const description = t('subtitle');
 
   return {
     title,
@@ -30,20 +34,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function ToolsContent() {
   const t = useTranslations('tools');
+  const formatCount = new Set(allConversions.flatMap(({ from, to }) => [from, to])).size;
 
   const stats = [
-    { value: '100+', label: t('stats.formatsSupported') },
-    { value: '5', label: t('stats.categories') },
+    { value: formatCount, label: t('stats.formatsSupported') },
+    { value: categories.length, label: t('stats.categories') },
     { value: '0', label: t('stats.signupRequired') },
-    { value: '250MB', label: t('stats.maxFileSize') },
-  ];
-
-  const categories = [
-    { label: t('categories.images'), icon: '🖼️' },
-    { label: t('categories.video'), icon: '🎬' },
-    { label: t('categories.audio'), icon: '🎵' },
-    { label: t('categories.documents'), icon: '📄' },
-    { label: t('categories.archives'), icon: '🗜️' },
+    { value: LIMITS.maxFileSizeLabel, label: t('stats.maxFileSize') },
   ];
 
   return (
@@ -77,13 +74,14 @@ function ToolsContent() {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-2">
             {categories.map((cat) => (
-              <span
-                key={cat.label}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm font-medium text-gray-300"
+              <Link
+                key={cat.id}
+                href={`/tools/${cat.id}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm font-medium text-gray-300 transition-colors hover:border-primary-light hover:text-white"
               >
-                <span>{cat.icon}</span>
-                {cat.label}
-              </span>
+                <span aria-hidden="true">{cat.icon}</span>
+                {t(`categoryNames.${cat.id}`)}
+              </Link>
             ))}
           </div>
           <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 sm:grid-cols-4">

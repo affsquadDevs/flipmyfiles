@@ -22,7 +22,7 @@ export async function convertImage(
   const out = outputFormat.toLowerCase();
 
   // libvips can't read BMP — decode it ourselves and feed sharp raw RGBA pixels.
-  let pipeline: sharp.Sharp;
+  let pipeline: ReturnType<typeof sharp>;
   if (isBmp(buffer)) {
     const { data, width, height } = decodeBMP(buffer);
     pipeline = sharp(data, { raw: { width, height, channels: 4 } });

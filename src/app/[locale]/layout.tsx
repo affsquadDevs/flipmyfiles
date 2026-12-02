@@ -2,13 +2,13 @@ import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import Script from 'next/script';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
+import { getMessages, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import ErrorBoundary from '@/components/shared/ErrorBoundary';
 import { routing } from '@/i18n/routing';
-import { SITE_URL, buildAlternates, localeUrl, toBcp47, clampMeta } from '@/lib/seo';
+import { SITE_URL, toBcp47 } from '@/lib/seo';
 import '../globals.css';
 
 const inter = Inter({
@@ -23,49 +23,17 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'home' });
-  const title = 'FlipMyFiles — Free Online File Converter';
-  const description = clampMeta(`${t('hero.subtitle')} ${t('badge')}`);
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  manifest: '/manifest.json',
+  twitter: { card: 'summary_large_image', images: ['/og-image.png'] },
+  icons: {
+    icon: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
+  },
+};
 
-  return {
-    metadataBase: new URL(SITE_URL),
-    title,
-    description,
-    manifest: '/manifest.json',
-    alternates: buildAlternates(locale, ''),
-    openGraph: {
-      title,
-      description,
-      url: localeUrl(locale, ''),
-      siteName: 'FlipMyFiles',
-      type: 'website',
-      locale: toBcp47(locale),
-      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'FlipMyFiles — Free Online File Converter' }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: ['/og-image.png'],
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
-    icons: {
-      icon: [
-        { url: '/favicon.ico', sizes: '32x32' },
-        { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-        { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-      ],
-      apple: [
-        { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
-      ],
-    },
-  };
-}
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -89,6 +57,14 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   return (
     <html lang={toBcp47(locale)} suppressHydrationWarning>
+    <head>
+      {/* AdSense expects its native async tag in the initial document head. */}
+      <script
+        async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2980943706375055"
+        crossOrigin="anonymous"
+      />
+    </head>
     <body className={`${inter.variable} antialiased bg-white text-gray-900`}>
     <NextIntlClientProvider messages={messages}>
       {/* Resource hints for third-party origins (GTM + AdSense). React 19
@@ -109,12 +85,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-WPM68V79');`,
         }}
-      />
-      <Script
-        id="adsense-script"
-        strategy="afterInteractive"
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2980943706375055"
-        crossOrigin="anonymous"
       />
       {/* Organization Schema */}
       <script
@@ -160,29 +130,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               "email": "support@flipmyfiles.com",
               "availableLanguage": ["English"]
             }
-          }),
-        }}
-      />
-      {/* WebSite Schema — links the site entity to the Organization */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            "@id": "https://flipmyfiles.com/#website",
-            "url": "https://flipmyfiles.com/",
-            "name": "FlipMyFiles",
-            "inLanguage": toBcp47(locale),
-            "publisher": { "@id": "https://flipmyfiles.com/#organization" },
-            "potentialAction": {
-              "@type": "SearchAction",
-              "target": {
-                "@type": "EntryPoint",
-                "urlTemplate": `${localeUrl(locale, '/tools')}?q={search_term_string}`,
-              },
-              "query-input": "required name=search_term_string",
-            },
           }),
         }}
       />

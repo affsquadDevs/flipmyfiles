@@ -3,12 +3,13 @@ import Image from 'next/image';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
-import { buildAlternates, localeUrl, OG_IMAGE } from '@/lib/seo';
+import { buildAlternates, localeUrl, OG_IMAGE, toBcp47 } from '@/lib/seo';
 import { getBlogPostsForLocale } from '@/data/blog-i18n';
 import ProgressBadge from './ProgressBadge';
-import type { BlogPost } from '@/data/blog-posts';
+import { blogPosts } from '@/data/blog-posts';
 
 const PER_PAGE = 12;
+const TOTAL_PAGES = Math.max(1, Math.ceil(blogPosts.length / PER_PAGE));
 
 const categoryColors: Record<string, string> = {
   Guides:  'bg-violet-100 text-violet-700',
@@ -19,17 +20,17 @@ const categoryColors: Record<string, string> = {
 
 interface Props {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ page?: string }>;
+  searchParams: Promise<{ page?: string | string[] }>;
 }
 
 export function generateStaticParams() {
   return routing.locales.map(locale => ({ locale }));
 }
 
-function clampPage(value: string | undefined, totalPages: number): number {
-  const n = Number(value);
+function clampPage(value: string | string[] | undefined): number {
+  const n = typeof value === 'string' ? Number(value) : NaN;
   if (!Number.isFinite(n) || n < 1) return 1;
-  return Math.min(Math.floor(n), totalPages);
+  return Math.min(Math.floor(n), TOTAL_PAGES);
 }
 
 /** href for a given page: page 1 is the bare /blog, deeper pages carry ?page=N. */
@@ -41,30 +42,22 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const { locale } = await params;
   const { page: pageParam } = await searchParams;
   const t = await getTranslations({ locale, namespace: 'blog' });
-  const page = Math.max(1, Math.floor(Number(pageParam)) || 1);
+  const page = clampPage(pageParam);
+  const path = page > 1 ? `/blog?page=${page}` : '/blog';
 
   const title = page > 1
     ? `${t('title')} — ${t('page')} ${page} — FlipMyFiles`
     : `${t('title')} — FlipMyFiles`;
   const description = t('subtitle');
 
-  // Self-referential canonical + hreflang; paginated views carry ?page=N.
-  const alternates = buildAlternates(locale, '/blog');
-  if (page > 1) {
-    const q = `?page=${page}`;
-    alternates.canonical = `${alternates.canonical as string}${q}`;
-    const languages = alternates.languages as Record<string, string>;
-    for (const key of Object.keys(languages)) languages[key] = `${languages[key]}${q}`;
-  }
-
   return {
     title,
     description,
-    alternates,
+    alternates: buildAlternates(locale, path),
     openGraph: {
       title,
       description,
-      url: `${localeUrl(locale, '/blog')}${page > 1 ? `?page=${page}` : ''}`,
+      url: localeUrl(locale, path),
       siteName: 'FlipMyFiles',
       type: 'website',
       images: [OG_IMAGE],
@@ -77,17 +70,16 @@ export default async function BlogPage({ params, searchParams }: Props) {
   setRequestLocale(locale);
   const { page: pageParam } = await searchParams;
 
-  const posts: BlogPost[] = await getBlogPostsForLocale(locale);
+  const posts = await getBlogPostsForLocale(locale);
   const t = await getTranslations({ locale, namespace: 'blog' });
 
-  const totalPages = Math.max(1, Math.ceil(posts.length / PER_PAGE));
-  const page = clampPage(pageParam, totalPages);
+  const page = clampPage(pageParam);
   const pagePosts = posts.slice((page - 1) * PER_PAGE, page * PER_PAGE);
   const featured = pagePosts[0];
   const rest = pagePosts.slice(1);
 
   const dateFmt = (d: string, month: 'long' | 'short') =>
-    new Date(d).toLocaleDateString('en-US', { year: 'numeric', month, day: 'numeric' });
+    new Date(d).toLocaleDateString(toBcp47(locale), { year: 'numeric', month, day: 'numeric', timeZone: 'UTC' });
 
   return (
     <div>
@@ -166,7 +158,7 @@ export default async function BlogPage({ params, searchParams }: Props) {
                       <p className="mt-3 leading-relaxed text-text-muted">{featured.excerpt}</p>
                     </div>
                     <div className="mt-6 flex items-center justify-between border-t border-border pt-5">
-                      <time className="text-xs text-text-muted">{dateFmt(featured.date, 'long')}</time>
+                      <time dateTime={featured.date} className="text-xs text-text-muted">{dateFmt(featured.date, 'long')}</time>
                       <span className="flex items-center gap-2 text-sm font-semibold text-primary transition-all group-hover:gap-3">
                         {t('readMore')}
                         <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -216,7 +208,7 @@ export default async function BlogPage({ params, searchParams }: Props) {
                           {post.excerpt}
                         </p>
                         <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
-                          <time className="text-xs text-text-muted">{dateFmt(post.date, 'short')}</time>
+                          <time dateTime={post.date} className="text-xs text-text-muted">{dateFmt(post.date, 'short')}</time>
                           <span className="flex items-center gap-1.5 text-xs font-semibold text-primary transition-all group-hover:gap-2.5">
                             {t('readMore')}
                             <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -231,7 +223,7 @@ export default async function BlogPage({ params, searchParams }: Props) {
               )}
 
               {/* Pagination — real crawlable links */}
-              {totalPages > 1 && (
+              {TOTAL_PAGES > 1 && (
                 <nav className="mt-10 flex items-center justify-center gap-3" aria-label="Blog pagination">
                   {page > 1 ? (
                     <Link
@@ -247,9 +239,9 @@ export default async function BlogPage({ params, searchParams }: Props) {
                     </span>
                   )}
                   <span className="text-sm text-text-muted">
-                    {t('page')} {page} {t('of')} {totalPages}
+                    {t('page')} {page} {t('of')} {TOTAL_PAGES}
                   </span>
-                  {page < totalPages ? (
+                  {page < TOTAL_PAGES ? (
                     <Link
                       href={pageHref(page + 1)}
                       rel="next"
