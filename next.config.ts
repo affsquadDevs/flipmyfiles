@@ -1,10 +1,14 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from 'next-intl/plugin';
 import { routing } from './src/i18n/routing';
+import { isAdSenseBuildEnabled } from './src/lib/adsense.cjs';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 const nextConfig: NextConfig = {
+  env: {
+    ADSENSE_BUILD_ENABLED: String(isAdSenseBuildEnabled(process.env)),
+  },
   turbopack: {
     resolveAlias: {
       // The ESM entry's dynamic worker URL fails Turbopack resolution.

@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
-import { headers } from 'next/headers';
 import Script from 'next/script';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
@@ -9,7 +8,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import ErrorBoundary from '@/components/shared/ErrorBoundary';
 import { routing } from '@/i18n/routing';
-import { shouldLoadAdSense } from '@/lib/adsense';
+import { adSenseLoader } from '@/lib/adsense.cjs';
 import { SITE_URL, toBcp47 } from '@/lib/seo';
 import '../globals.css';
 
@@ -56,21 +55,15 @@ export default async function LocaleLayout({ children, params }: Props) {
   setRequestLocale(locale);
 
   const messages = await getMessages();
-  const loadAdSense = await shouldLoadAdSense(async () => (await headers()).get('host'));
 
   return (
     <html lang={toBcp47(locale)} suppressHydrationWarning>
     <head>
-      {loadAdSense && (
-        <>
-          <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
-          <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net" />
-          <script
-            async
-            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2980943706375055"
-            crossOrigin="anonymous"
-          />
-        </>
+      {process.env.ADSENSE_BUILD_ENABLED === 'true' && (
+        <script
+          id="flipmyfiles-adsense-loader"
+          dangerouslySetInnerHTML={{ __html: adSenseLoader }}
+        />
       )}
     </head>
     <body className={`${inter.variable} antialiased bg-white text-gray-900`}>
