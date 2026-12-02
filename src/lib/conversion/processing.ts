@@ -45,5 +45,5 @@ export function getConversionFileLimit(from: string, to?: string) {
   if (outputs.some(output => supportsLargeBrowserDocument(input, output))) {
     return { size: LIMITS.maxBrowserDocumentFileSize, label: LIMITS.maxBrowserDocumentFileSizeLabel };
   }
-  return { size: LIMITS.maxServerFileSize, label: LIMITS.maxServerFileSizeLabel };
+  return { size: LIMITS.serverConversionThreshold, label: LIMITS.serverConversionThresholdLabel };
 }

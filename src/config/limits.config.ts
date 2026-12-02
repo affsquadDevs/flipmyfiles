@@ -4,9 +4,9 @@ export const LIMITS = {
   maxBrowserImagePixels: 25_000_000,
   maxBrowserDocumentFileSize: 25 * 1024 * 1024,
   maxBrowserDocumentFileSizeLabel: '25 MB',
-  // Leave room for multipart headers below Vercel's 4.5 MB request ceiling.
-  maxServerFileSize: 4 * 1024 * 1024,
-  maxServerFileSizeLabel: '4 MB',
+  // The main converter keeps larger files on the user's device.
+  serverConversionThreshold: 4 * 1024 * 1024,
+  serverConversionThresholdLabel: '4 MB',
   rateLimitPerMinute: 10,
   rateLimitWindow: 60 * 1000, // 1 minute
 } as const;

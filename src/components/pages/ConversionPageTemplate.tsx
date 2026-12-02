@@ -36,7 +36,7 @@ export default function ConversionPageTemplate({ conversion, related, fromInfo, 
   const limit = getConversionFileLimit(from, to);
   const isBrowserMedia = supportsBrowserMediaConversion(from, to);
   const isBrowserImage = supportsLargeBrowserImage(from, to);
-  const hasBrowserFallback = limit.size > LIMITS.maxServerFileSize;
+  const hasBrowserFallback = limit.size > LIMITS.serverConversionThreshold;
 
   const {
     state: uploadState,

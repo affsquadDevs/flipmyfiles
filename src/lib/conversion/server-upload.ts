@@ -1,19 +1,19 @@
 import { NextResponse } from 'next/server';
-import { LIMITS } from '@/config/limits.config';
 import { attachmentHeader } from './download-name';
+import { getServerUploadLimits } from './server-upload-limits';
 
-const MAX_MULTIPART_BYTES = 4_500_000;
 const DOWNLOAD_CHUNK_BYTES = 64 * 1024;
 
-function fileTooLarge() {
+function fileTooLarge(fileSizeLabel: string) {
   return NextResponse.json(
-    { error: `File is too large to upload. Maximum size is ${LIMITS.maxServerFileSizeLabel}.` },
+    { error: `File is too large to upload. Maximum size is ${fileSizeLabel}.` },
     { status: 413 },
   );
 }
 
 export async function readServerUpload(request: Request) {
-  if (Number(request.headers.get('content-length')) > MAX_MULTIPART_BYTES) return fileTooLarge();
+  const { fileSize, fileSizeLabel, multipartSize } = getServerUploadLimits();
+  if (Number(request.headers.get('content-length')) > multipartSize) return fileTooLarge(fileSizeLabel);
 
   const contentType = request.headers.get('content-type');
   if (!request.body || !contentType?.toLowerCase().startsWith('multipart/form-data;')) {
@@ -25,7 +25,7 @@ export async function readServerUpload(request: Request) {
   const body = request.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
     transform(chunk, controller) {
       bytesRead += chunk.byteLength;
-      if (bytesRead > MAX_MULTIPART_BYTES) {
+      if (bytesRead > multipartSize) {
         controller.error(new Error('Multipart payload exceeds the upload limit.'));
         return;
       }
@@ -37,8 +37,8 @@ export async function readServerUpload(request: Request) {
   try {
     formData = await new Response(body, { headers: { 'Content-Type': contentType } }).formData();
   } catch {
-    return bytesRead > MAX_MULTIPART_BYTES
-      ? fileTooLarge()
+    return bytesRead > multipartSize
+      ? fileTooLarge(fileSizeLabel)
       : NextResponse.json({ error: 'Could not read the file upload.' }, { status: 400 });
   }
 
@@ -46,7 +46,7 @@ export async function readServerUpload(request: Request) {
   if (!(file instanceof File) || file.size === 0) {
     return NextResponse.json({ error: 'No file provided' }, { status: 400 });
   }
-  if (file.size > LIMITS.maxServerFileSize) return fileTooLarge();
+  if (file.size > fileSize) return fileTooLarge(fileSizeLabel);
 
   return { file, formData };
 }
