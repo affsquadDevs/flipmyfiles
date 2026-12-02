@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
+import { headers } from 'next/headers';
 import Script from 'next/script';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
@@ -8,6 +9,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import ErrorBoundary from '@/components/shared/ErrorBoundary';
 import { routing } from '@/i18n/routing';
+import { shouldLoadAdSense } from '@/lib/adsense';
 import { SITE_URL, toBcp47 } from '@/lib/seo';
 import '../globals.css';
 
@@ -54,25 +56,26 @@ export default async function LocaleLayout({ children, params }: Props) {
   setRequestLocale(locale);
 
   const messages = await getMessages();
+  const loadAdSense = await shouldLoadAdSense(async () => (await headers()).get('host'));
 
   return (
     <html lang={toBcp47(locale)} suppressHydrationWarning>
     <head>
-      {/* AdSense expects its native async tag in the initial document head. */}
-      <script
-        async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2980943706375055"
-        crossOrigin="anonymous"
-      />
+      {loadAdSense && (
+        <>
+          <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
+          <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net" />
+          <script
+            async
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2980943706375055"
+            crossOrigin="anonymous"
+          />
+        </>
+      )}
     </head>
     <body className={`${inter.variable} antialiased bg-white text-gray-900`}>
     <NextIntlClientProvider messages={messages}>
-      {/* Resource hints for third-party origins (GTM + AdSense). React 19
-          hoists these <link> tags into <head>. Fonts are self-hosted by
-          next/font, so no font-origin preconnect is needed. */}
       <link rel="preconnect" href="https://www.googletagmanager.com" />
-      <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
-      <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net" />
       <link rel="dns-prefetch" href="https://www.google-analytics.com" />
       {/* Google Tag Manager */}
       <Script
