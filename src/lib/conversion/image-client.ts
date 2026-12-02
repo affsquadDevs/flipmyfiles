@@ -1,10 +1,9 @@
 import type createAvifEncoder from '@jsquash/avif/codec/enc/avif_enc.js';
 import { LIMITS } from '@/config/limits.config';
 import type { ConversionOptions } from '@/types/formats';
-import { readAvifDimensions, readSvgDimensions, type ImageDimensions } from './image-headers';
+import { readAvifDimensions, readJpegDimensions, readSvgDimensions, type ImageDimensions } from './image-headers';
 import { encodeBmpPixels, encodeIcoFromPng, encodeTiffPixels } from './raster-output';
 
-const JPEG_HEADER_LIMIT = 1024 * 1024;
 const IMAGE_TYPES = {
   jpg: 'image/jpeg',
   png: 'image/png',
@@ -39,31 +38,8 @@ function getImageFormat(value: string): ImageSource | undefined {
   if (format === 'gif' || format === 'svg' || format === 'heic' || Object.hasOwn(IMAGE_TYPES, format)) return format as ImageSource;
 }
 
-function getJpegDimensions(header: DataView): ImageDimensions | undefined {
-  if (header.byteLength < 2 || header.getUint16(0) !== 0xffd8) return;
-
-  for (let offset = 2; offset + 4 <= header.byteLength;) {
-    if (header.getUint8(offset++) !== 0xff) return;
-    while (offset < header.byteLength && header.getUint8(offset) === 0xff) offset++;
-    if (offset + 3 > header.byteLength) return;
-
-    const marker = header.getUint8(offset++);
-    if (marker === 0xda || marker === 0xd9) return; // Scan or end before a frame header.
-    if (marker === 0x01) continue; // TEM marker has no segment body.
-
-    const length = header.getUint16(offset);
-    if (length < 2 || offset + length > header.byteLength) return;
-    if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc && length >= 8) {
-      return { width: header.getUint16(offset + 5), height: header.getUint16(offset + 3) };
-    }
-    offset += length;
-  }
-}
-
 async function getImageDimensions(file: File, format: ImageSource): Promise<ImageDimensions | undefined> {
-  if (format === 'jpg') {
-    return getJpegDimensions(new DataView(await file.slice(0, JPEG_HEADER_LIMIT).arrayBuffer()));
-  }
+  if (format === 'jpg') return readJpegDimensions(file);
   if (format === 'svg') return readSvgDimensions(file);
   if (format === 'avif') return readAvifDimensions(file);
 

@@ -3,6 +3,47 @@ export interface ImageDimensions {
   height: number;
 }
 
+const JPEG_READ_SIZE = 16 * 1024;
+
+export async function readJpegDimensions(file: Blob): Promise<ImageDimensions | undefined> {
+  let start = 0;
+  let header = new DataView(await file.slice(0, JPEG_READ_SIZE).arrayBuffer());
+  if (header.byteLength < 2 || header.getUint16(0) !== 0xffd8) return;
+
+  for (let offset = 2; offset + 2 <= file.size;) {
+    // Keep the marker and frame fields in one small read, even across a window boundary.
+    const end = start + header.byteLength;
+    if (offset + 10 > end && end < file.size) {
+      start = offset;
+      header = new DataView(await file.slice(start, start + JPEG_READ_SIZE).arrayBuffer());
+    }
+
+    const index = offset - start;
+    if (header.getUint8(index) !== 0xff) return;
+    const marker = header.getUint8(index + 1);
+    if (marker === 0xff) {
+      offset++; // Marker fill byte.
+      continue;
+    }
+    // Stuffed bytes, restart markers, a duplicate SOI, EOI, or SOS cannot precede the frame.
+    if (marker === 0x00 || (marker >= 0xd0 && marker <= 0xda)) return;
+    if (marker === 0x01) {
+      offset += 2; // TEM has no segment body.
+      continue;
+    }
+
+    const lengthOffset = index + 2;
+    if (lengthOffset + 2 > header.byteLength) return;
+    const length = header.getUint16(lengthOffset);
+    if (length < 2 || offset + 2 + length > file.size) return;
+    if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+      if (length < 8) return;
+      return { width: header.getUint16(lengthOffset + 5), height: header.getUint16(lengthOffset + 3) };
+    }
+    offset += 2 + length;
+  }
+}
+
 interface Box {
   type: number;
   content: number;
