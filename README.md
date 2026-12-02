@@ -96,6 +96,10 @@ npm start
 
 - Video and audio conversions run in the browser. Supported images and archives over 4 MB also stay in the browser, with a 250 MB file limit and a 25-megapixel limit for images.
 - Supported documents and ebooks over 4 MB are processed in a browser worker up to 25 MB.
-- Server conversions accept files up to 4 MB. They process files in memory and discard them after conversion.
+- Server conversions process files in memory and discard them after conversion.
+
+## API upload limits
+
+`POST /api/convert` and `POST /api/tools/metadata-eraser` accept multipart files up to **19 MiB** on Vercel deployments with Fluid compute, Performance (4 GB) function memory, and `VERCEL_SUPPORT_LARGE_REQUEST_BODY=1`. The request body, including multipart headers, is capped at **20 MiB**. Deployments without this setting accept files up to **4 MB**.
 - AdSense publisher ID: `ca-pub-2980943706375055`
 - GTM container: `GTM-WPM68V79`

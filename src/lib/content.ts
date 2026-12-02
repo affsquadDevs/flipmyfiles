@@ -410,7 +410,7 @@ export function getDetailedFaqs(from: string, to: string, locale: string = 'en')
   const isMedia = supportsBrowserMediaConversion(from, to);
   const isLargeBrowserImage = supportsLargeBrowserImage(from, to);
   const limit = getConversionFileLimit(from, to);
-  const hasBrowserFallback = limit.size > LIMITS.maxServerFileSize;
+  const hasBrowserFallback = limit.size > LIMITS.serverConversionThreshold;
   const nonMediaSizeAnswer = isLargeBrowserImage ? q.maxSizeLargeImageA
     : hasBrowserFallback ? q.maxSizeLargeFileA : q.maxSizeNonMediaA;
   const nonMediaPrivacyAnswer = hasBrowserFallback ? q.privacyLargeFileA : q.privacyNonMediaA;
@@ -425,7 +425,7 @@ export function getDetailedFaqs(from: string, to: string, locale: string = 'en')
     toStrengths: toInfo.strengths.slice(0, 3).join(', '),
     toUses: toInfo.commonUses.slice(0, 3).join(', '),
     browserLimit: limit.label,
-    serverLimit: LIMITS.maxServerFileSizeLabel,
+    serverLimit: LIMITS.serverConversionThresholdLabel,
     pixelLimit: String(LIMITS.maxBrowserImagePixels / 1_000_000),
   };
 

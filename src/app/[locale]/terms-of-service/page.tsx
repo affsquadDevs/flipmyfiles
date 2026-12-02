@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { routing } from '@/i18n/routing';
 import { buildAlternates } from '@/lib/seo';
 import { LIMITS } from '@/config/limits.config';
+import { getServerUploadLimits } from '@/lib/conversion/server-upload-limits';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -56,8 +57,8 @@ function TermsContent() {
             <p className="mt-3">
               Server-side conversions process files in memory and do not retain data after the
               conversion is complete. Video and audio conversions take place in the browser.
-              Supported images, documents, ebooks, and archives are also converted in the browser when the
-              file exceeds the server upload limit. Files converted on the device are never uploaded.
+              On converter pages, supported images, documents, ebooks, and archives larger than
+              {' '}{LIMITS.serverConversionThresholdLabel} are converted in the browser. Files converted on the device are never uploaded.
             </p>
           </section>
 
@@ -117,7 +118,7 @@ function TermsContent() {
               The Service operates under certain limitations:
             </p>
             <ul className="mt-3 list-disc pl-6 space-y-2">
-              <li>Server uploads are limited to {LIMITS.maxServerFileSizeLabel} per file</li>
+              <li>Server uploads are limited to {getServerUploadLimits().fileSizeLabel} per file</li>
               <li>In-browser conversions accept up to {LIMITS.maxBrowserFileSizeLabel} per file, depending on the format and device</li>
               <li>Documents and ebooks converted in the browser are limited to {LIMITS.maxBrowserDocumentFileSizeLabel} per file</li>
               <li>Images converted in the browser are limited to {LIMITS.maxBrowserImagePixels / 1_000_000} megapixels</li>

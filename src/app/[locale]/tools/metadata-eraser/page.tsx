@@ -5,6 +5,7 @@ import { LIMITS } from '@/config/limits.config';
 import { routing } from '@/i18n/routing';
 import { buildAlternates, localeUrl, OG_IMAGE } from '@/lib/seo';
 import MetadataEraserTool from '@/components/tools/MetadataEraserTool';
+import { getServerUploadLimits } from '@/lib/conversion/server-upload-limits';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -37,6 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function PageContent() {
   const t = useTranslations('metadataEraser');
+  const { fileSize, fileSizeLabel } = getServerUploadLimits();
 
   return (
     <div>
@@ -74,7 +76,7 @@ function PageContent() {
             <span className="flex items-center gap-1.5"><span>🗑️</span><span>{t('trust2')}</span></span>
             <span className="flex items-center gap-1.5"><span>✅</span><span>{t('trust3')}</span></span>
             <span className="flex items-center gap-1.5"><span>📦</span><span>{t('trust4', {
-              serverLimit: LIMITS.maxServerFileSizeLabel,
+              serverLimit: fileSizeLabel,
               browserLimit: LIMITS.maxBrowserFileSizeLabel,
             })}</span></span>
           </div>
@@ -83,7 +85,7 @@ function PageContent() {
 
       {/* Tool card */}
       <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
-        <MetadataEraserTool />
+        <MetadataEraserTool serverFileSize={fileSize} serverFileSizeLabel={fileSizeLabel} />
 
         {/* Privacy note */}
         <p className="mt-4 text-center text-xs text-text-muted">

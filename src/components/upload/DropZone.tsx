@@ -161,7 +161,7 @@ export default function DropZone() {
               </div>
 
               <p className="text-xs text-gray-500">
-                {t('dropzone.limitNote', { serverLimit: LIMITS.maxServerFileSizeLabel, browserLimit: LIMITS.maxBrowserFileSizeLabel })}
+                {t('dropzone.limitNote', { serverLimit: LIMITS.serverConversionThresholdLabel, browserLimit: LIMITS.maxBrowserFileSizeLabel })}
               </p>
             </div>
             <input

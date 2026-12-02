@@ -31,7 +31,13 @@ function getIcon(ext: string): string {
 
 const SUPPORTED_ALL = new Set([...IMAGE_EXTS, ...PDF_EXTS, ...VIDEO_EXTS, ...AUDIO_EXTS]);
 
-export default function MetadataEraserTool() {
+export default function MetadataEraserTool({
+  serverFileSize,
+  serverFileSizeLabel,
+}: {
+  serverFileSize: number;
+  serverFileSizeLabel: string;
+}) {
   const t = useTranslations('metadataEraser');
   const common = useTranslations('common');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -51,8 +57,8 @@ export default function MetadataEraserTool() {
       return;
     }
     const isServer = IMAGE_EXTS.has(ext) || PDF_EXTS.has(ext);
-    const size = isServer ? LIMITS.maxServerFileSize : LIMITS.maxBrowserFileSize;
-    const label = isServer ? LIMITS.maxServerFileSizeLabel : LIMITS.maxBrowserFileSizeLabel;
+    const size = isServer ? serverFileSize : LIMITS.maxBrowserFileSize;
+    const label = isServer ? serverFileSizeLabel : LIMITS.maxBrowserFileSizeLabel;
     if (f.size > size) {
       setError(common('fileTooLarge', { limit: label }));
       setState('error');
@@ -62,7 +68,7 @@ export default function MetadataEraserTool() {
     setState('ready');
     setError(null);
     setResult(null);
-  }, [common]);
+  }, [common, serverFileSize, serverFileSizeLabel]);
 
   const handleDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();
@@ -91,7 +97,7 @@ export default function MetadataEraserTool() {
         const res = await fetch('/api/tools/metadata-eraser', { method: 'POST', body: formData });
         setProgress(80);
         if (res.status === 413) {
-          throw new Error(common('fileTooLarge', { limit: LIMITS.maxServerFileSizeLabel }));
+          throw new Error(common('fileTooLarge', { limit: serverFileSizeLabel }));
         }
         if (!res.ok) {
           const data = await res.json().catch(() => ({}));

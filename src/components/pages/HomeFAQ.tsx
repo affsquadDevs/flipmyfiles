@@ -1,8 +1,7 @@
-'use client';
-
 import { useTranslations } from 'next-intl';
 import FAQAccordion from '@/components/pages/FAQAccordion';
 import { LIMITS } from '@/config/limits.config';
+import { getServerUploadLimits } from '@/lib/conversion/server-upload-limits';
 
 export default function HomeFAQ() {
   const t = useTranslations('faq');
@@ -15,7 +14,7 @@ export default function HomeFAQ() {
     {
       question: t('q5'),
       answer: t('a5', {
-        serverLimit: LIMITS.maxServerFileSizeLabel,
+        serverLimit: getServerUploadLimits().fileSizeLabel,
         browserLimit: LIMITS.maxBrowserFileSizeLabel,
       }),
     },

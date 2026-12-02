@@ -32,7 +32,7 @@ export async function convertFileForDownload(
     return convertMediaClientSide(file, output, options, progress => report(15 + Math.round(progress * 0.8)));
   }
 
-  if (file.size > LIMITS.maxServerFileSize) {
+  if (file.size > LIMITS.serverConversionThreshold) {
     report(15, 'Processing your file on your device...');
 
     if (supportsLargeBrowserImage(input, output)) {
@@ -58,7 +58,7 @@ export async function convertFileForDownload(
   report(30, 'Converting...');
   const response = await fetch('/api/convert', { method: 'POST', body: formData });
   if (response.status === 413) {
-    throw new Error(`File is too large to upload. Maximum size is ${LIMITS.maxServerFileSizeLabel}.`);
+    throw new Error(`File is too large to upload. Maximum size is ${LIMITS.serverConversionThresholdLabel}.`);
   }
   if (!response.ok) {
     const data = await response.json().catch(() => ({}));

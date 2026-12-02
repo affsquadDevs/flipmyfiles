@@ -5,6 +5,7 @@ import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { buildAlternates } from '@/lib/seo';
 import { LIMITS } from '@/config/limits.config';
+import { getServerUploadLimits } from '@/lib/conversion/server-upload-limits';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -72,7 +73,7 @@ function HowItWorksContent() {
     {
       q: t('faqs.q2'),
       a: t('faqs.a2', {
-        serverLimit: LIMITS.maxServerFileSizeLabel,
+        serverLimit: getServerUploadLimits().fileSizeLabel,
         browserLimit: LIMITS.maxBrowserFileSizeLabel,
       }),
     },

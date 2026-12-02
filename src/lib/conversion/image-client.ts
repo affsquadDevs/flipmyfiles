@@ -186,7 +186,7 @@ export async function convertImageClientSide(
     throw new Error('This image conversion is unavailable in the browser.');
   }
   if (options.stripMetadata === false) {
-    throw new Error(`To keep the image's original orientation, use a file up to ${LIMITS.maxServerFileSizeLabel} for server conversion.`);
+    throw new Error(`To keep the image's original orientation in this converter, choose a file up to ${LIMITS.serverConversionThresholdLabel}.`);
   }
   if (typeof createImageBitmap !== 'function') {
     throw new Error('This browser does not support large image conversion. Try an up-to-date browser.');
