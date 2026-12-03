@@ -25,7 +25,7 @@ export const categories: FormatCategory[] = [
 
 export const popularConversions: ConversionPair[] = [
   { from: 'PNG', to: 'JPG', slug: 'png-to-jpg', category: 'image', description: 'Convert PNG images to JPG format with adjustable quality', popular: true },
-  { from: 'JPG', to: 'PNG', slug: 'jpg-to-png', category: 'image', description: 'Convert JPG images to PNG with transparency support', popular: true },
+  { from: 'JPG', to: 'PNG', slug: 'jpg-to-png', category: 'image', description: 'Convert JPG images to PNG with lossless compression. Creating a transparent background requires a separate edit', popular: true },
   { from: 'WebP', to: 'PNG', slug: 'webp-to-png', category: 'image', description: 'Convert WebP images to widely-supported PNG format', popular: true },
   { from: 'PNG', to: 'WebP', slug: 'png-to-webp', category: 'image', description: 'Convert PNG to WebP for smaller file sizes', popular: true },
   { from: 'HEIC', to: 'JPG', slug: 'heic-to-jpg', category: 'image', description: 'Convert iPhone HEIC photos to JPG', popular: true },
