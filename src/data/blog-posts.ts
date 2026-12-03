@@ -196,7 +196,7 @@ PNG supports full alpha transparency, which allows images to have invisible back
 
 JPG does not support transparency. Any transparent area must be replaced with a solid color background.
 
-If you need an image with a transparent background for web design, presentations, or branding materials, PNG is usually the correct choice. Use the [JPG to PNG converter](https://flipmyfiles.com/convert/jpg-to-png) to add full transparency support to any existing image.
+If you need an image with a transparent background for web design, presentations, or branding materials, PNG is usually the correct choice. JPEG files have no alpha channel, so the [JPG to PNG converter](https://flipmyfiles.com/convert/jpg-to-png) keeps the existing background opaque. To make it transparent, remove the background in an image editor and save the result as PNG.
 
 ## File Size Considerations
 
@@ -236,7 +236,7 @@ This is particularly relevant for designers and content creators who work iterat
 
 There are many situations where conversion makes sense.
 
-You might convert JPG to PNG to add transparency or improve clarity for graphic design. You might convert PNG to JPG to reduce file size for faster website loading or easier sharing.
+You might convert JPG to PNG to make a lossless working copy for graphic design. You might convert PNG to JPG to reduce file size for faster website loading or easier sharing.
 
 Conversion does not always improve quality. Converting a low-quality JPG into PNG will not restore lost detail. It simply stores the existing image data in a lossless container. Understanding this prevents unrealistic expectations about what conversion can achieve.
 
@@ -6105,7 +6105,7 @@ JPEG has been the default photographic format for three decades, and its greates
 
 JPEG uses lossy compression: it discards high-frequency detail that human vision is least sensitive to, and stores the rest compactly. At high quality settings the loss is invisible; push the compression too far and you get blocky artifacts and halos around edges.
 
-Its limitations matter as much as its reach. JPEG has no transparency, so any transparent area becomes a solid background, and it struggles with sharp edges and text. Use JPEG when a photograph must open anywhere with no compatibility risk. If you have graphics or need transparency, [convert JPG to PNG](https://flipmyfiles.com/convert/jpg-to-png) instead.
+Its limitations matter as much as its reach. JPEG has no transparency, so any transparent area becomes a solid background, and it struggles with sharp edges and text. Use JPEG when a photograph must open anywhere with no compatibility risk. For graphics, [convert JPG to PNG](https://flipmyfiles.com/convert/jpg-to-png) to make a lossless working copy. To make a JPEG background transparent, remove it in an image editor and save the result as PNG.
 
 ## PNG: When You Need Transparency or Pixel-Perfect Detail
 
