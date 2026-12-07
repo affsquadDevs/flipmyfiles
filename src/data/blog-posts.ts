@@ -19,6 +19,45 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'how-to-convert-tar-gz-to-zip',
+    title: 'How to Convert TAR.GZ to ZIP and Check the Contents',
+    metaTitle: 'How to Convert TAR.GZ to ZIP and Check the Contents | FlipMyFiles',
+    metaDescription: 'Convert a .tar.gz or .tgz file to ZIP, choose the right tool for a plain .tar or .gz, and check that nested folders and files made it into the download.',
+    excerpt: 'Turn a tarball into a ZIP for sharing and check that the files and folders arrived intact. See what changes when the input is a single gzip-compressed file.',
+    date: '2026-12-07',
+    readTime: '3 min read',
+    category: 'Guides',
+    keywords: ['tar.gz to zip', 'tgz to zip', 'check zip contents', 'gzip to zip'],
+    schemas: [
+      { '@context': 'https://schema.org', '@type': 'BlogPosting' },
+    ],
+    content: `If a submission form asks for ZIP and you have a .tar.gz or .tgz file, open the [GZ to ZIP converter](/convert/gz-to-zip) and select the original file. Both extensions are used for gzip-compressed TAR archives. FlipMyFiles removes the gzip layer, reads the TAR entries and writes the regular files and folders into a ZIP. Changing the extension to .zip leaves the original bytes in place.
+
+## Choose the converter by what you received
+
+| Input | Where to start | What to look for in the ZIP |
+| --- | --- | --- |
+| handout.tar.gz or handout.tgz | [GZ to ZIP](/convert/gz-to-zip) | The files and folders that were inside the TAR archive |
+| handout.tar | [TAR to ZIP](/convert/tar-to-zip) | The same folder layout from the uncompressed TAR |
+| table.csv.gz | [GZ to ZIP](/convert/gz-to-zip) | One file named table.csv |
+
+A .gz suffix identifies the compression layer. The contents can be a whole TAR archive or a single file, such as a CSV. FlipMyFiles checks the decompressed data to decide which case it is. See [what a TAR file contains](/blog/what-is-tar) and [how GZ compression works](/blog/what-is-gz) for the format details.
+
+## Convert and verify a two-file handout
+
+Suppose handout.tar.gz contains handout/readme.txt and handout/figures/table.csv. Upload the archive to GZ to ZIP, run the conversion and download the result. For this input, FlipMyFiles names the output handout.tar.zip. The remaining .tar in the name is part of the filename. Open the download as a ZIP and look for the handout folder.
+
+- Within handout, open readme.txt and check the text.
+- Open figures/table.csv from the same folder and check a known row. In this example the header is name,score and the first row is Ada,7.
+- If you have the original files, extract the ZIP into a fresh folder and compare the extracted files with the originals. Comparing the sizes of the two archives tells you little about whether their contents match.
+
+If you expected several folders but see only table.csv, check the source filename and what it contains. With GNU tar, running tar -tzf handout.tar.gz lists entries from the source tarball before you extract anything. See the [GNU tar guide to compressed archives](https://www.gnu.org/software/tar/manual/tar.pdf#page=149).
+
+## Keep the original when file metadata matters
+
+Use the ZIP to share ordinary files and folders. Keep the TAR.GZ for restoring a Unix backup or distributing software that depends on executable permissions, ownership or symbolic links. FlipMyFiles writes regular files and directories to the ZIP and skips TAR link entries. A successful check of the file contents covers the handout example. Restoring a software tree also requires its original filesystem metadata.`,
+  },
+  {
     slug: 'jpg-vs-png-difference',
     title: "JPG vs PNG: What's the Difference and When to Use Each?",
     metaTitle: "JPG vs PNG: What's the Difference and When to Use Each? | FlipMyFiles",
