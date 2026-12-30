@@ -2,6 +2,7 @@ export const LIMITS = {
   maxBrowserFileSize: 250 * 1024 * 1024,
   maxBrowserFileSizeLabel: '250 MB',
   maxBrowserImagePixels: 25_000_000,
+  maxServerHeicPixels: 50_000_000,
   maxBrowserDocumentFileSize: 25 * 1024 * 1024,
   maxBrowserDocumentFileSizeLabel: '25 MB',
   // The main converter keeps larger files on the user's device.

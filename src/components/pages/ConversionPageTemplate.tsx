@@ -37,6 +37,7 @@ export default function ConversionPageTemplate({ conversion, related, fromInfo, 
   const isBrowserMedia = supportsBrowserMediaConversion(from, to);
   const isBrowserImage = supportsLargeBrowserImage(from, to);
   const hasBrowserFallback = limit.size > LIMITS.serverConversionThreshold;
+  const showHeicPhotoHelp = locale === 'en' && conversion.slug === 'heic-to-jpg';
 
   const {
     state: uploadState,
@@ -147,6 +148,39 @@ export default function ConversionPageTemplate({ conversion, related, fromInfo, 
       <div className="bg-white">
         <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
           <div className="relative z-20 -mt-20 rounded-2xl border border-border bg-white shadow-2xl">
+            {showHeicPhotoHelp && (
+              <details className="border-b border-border bg-gray-50 rounded-t-2xl text-sm text-gray-700">
+                <summary className="cursor-pointer rounded-t-2xl px-4 py-3 font-semibold text-gray-900 sm:px-6">
+                  {t('heicPhotoHelp.summary')}
+                </summary>
+                <div className="space-y-2 px-4 pb-4 leading-relaxed sm:px-6">
+                  <p>{t('heicPhotoHelp.limits', {
+                    fileLimitMiB: limit.size / (1024 * 1024),
+                    fileLimitBytes: limit.size,
+                    serverFileMiB: LIMITS.serverConversionThreshold / (1024 * 1024),
+                    serverMP: LIMITS.maxServerHeicPixels / 1_000_000,
+                    browserMP: LIMITS.maxBrowserImagePixels / 1_000_000,
+                  })}</p>
+                  <p>{t('heicPhotoHelp.example')}</p>
+                  <p>{t('heicPhotoHelp.fallback')}</p>
+                  <p>{t.rich('heicPhotoHelp.photos', {
+                    guide: (text) => (
+                      <a className="underline" href="https://support.apple.com/en-us/111762">{text}</a>
+                    ),
+                  })}</p>
+                  <p>{t.rich('heicPhotoHelp.iphone', {
+                    guide: (text) => (
+                      <a className="underline" href="https://support.apple.com/guide/iphone/iph61c20afe1/ios">{text}</a>
+                    ),
+                  })}</p>
+                  <p>{t.rich('heicPhotoHelp.mac', {
+                    guide: (text) => (
+                      <a className="underline" href="https://support.apple.com/en-us/116944#converting">{text}</a>
+                    ),
+                  })}</p>
+                </div>
+              </details>
+            )}
 
             {uploadState === 'idle' || uploadState === 'dragging' ? (
               <div
@@ -159,6 +193,8 @@ export default function ConversionPageTemplate({ conversion, related, fromInfo, 
                 tabIndex={0}
                 aria-label={t('dropzone.aria', { format: conversion.from })}
                 className={`cursor-pointer rounded-2xl p-10 text-center transition-all sm:p-14 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+                  showHeicPhotoHelp ? 'pt-6 sm:pt-10' : ''
+                } ${
                   uploadState === 'dragging'
                     ? 'bg-cta/5 ring-2 ring-cta ring-inset scale-[1.01]'
                     : 'hover:bg-gray-50/60'

@@ -83,6 +83,15 @@
     "securityServer": "Your file is transmitted over HTTPS and processed in server memory only. It is never saved to disk and is discarded immediately after the converted file is returned to you.",
     "securityAuto": "Larger files are converted on your device. Smaller uploads are processed in server memory.",
     "largeImageLimit": "Browser image limit: {pixelLimit} megapixels.",
+    "heicPhotoHelp": {
+      "summary": "High-resolution iPhone photo?",
+      "limits": "The file limit is {fileLimitMiB} MiB ({fileLimitBytes, number} bytes). HEIC files up to {serverFileMiB} MiB are converted on our server with a {serverMP}-megapixel limit. Larger files are converted in your browser with a {browserMP}-megapixel limit.",
+      "example": "An 8,064 × 6,048 photo is 48.8 megapixels, so a 5 MB file at that resolution exceeds the browser limit.",
+      "fallback": "If your photo exceeds its file size or pixel limit, export a JPEG copy on your device.",
+      "photos": "If the image is in Photos, use Share → Export Unmodified Original and save it to Files. <guide>Apple’s Photos export guide</guide>",
+      "iphone": "On an iPhone with iOS 26 or later, open the HEIC file in Preview. Tap the menu beside the filename, choose Export, select JPEG, then save. Use the size slider if you need a smaller file. <guide>Apple’s iPhone Preview guide</guide>",
+      "mac": "On a Mac, open the HEIC file in Preview, choose File → Export, select JPEG, and save a copy. <guide>Apple’s Mac export guide</guide>"
+    },
     "steps": {
       "uploadTitle": "Upload your {format} file",
       "uploadBody": "Drag and drop your {format} file into the upload area above, or click to open your file browser.",

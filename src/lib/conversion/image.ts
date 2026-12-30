@@ -1,4 +1,5 @@
 import sharp from 'sharp';
+import { LIMITS } from '@/config/limits.config';
 import { ConversionOptions } from '@/types/formats';
 import { isBmp, decodeBMP, encodeBMP, wrapPngInIco } from './bmp-ico';
 
@@ -29,7 +30,7 @@ export async function convertImage(
     pipeline = sharp(data, { raw: { width, height, channels: 4 } });
   } else if (inputFormat === 'heic' || inputFormat === 'heif') {
     const { decodeHeic } = await import('./heic');
-    const { data, width, height } = await decodeHeic(buffer, 50_000_000);
+    const { data, width, height } = await decodeHeic(buffer, LIMITS.maxServerHeicPixels);
     pipeline = sharp(Buffer.from(data.buffer, data.byteOffset, data.byteLength), { raw: { width, height, channels: 4 } });
   } else {
     pipeline = sharp(buffer);
